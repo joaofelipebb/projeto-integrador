@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Cadastro - CONDOSERVIÇOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#" class="btn-back" aria-label="Voltar para a página inicial">Voltar</a>
+
+<div class="box">
+    <header>
+        <h1 id="user-name">Bem-vindo, Carregando...</h1>
+        <p id="user-email"><strong>Email:</strong> Carregando...</p>
+    </header>
+
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <form id="updateForm">
+        <fieldset>
+            <legend>Atualizar Cadastro</legend>
+
+            <div class="info">
+                <p><strong>Nome ou Razão Social:</strong> <span id="info-nome"></span></p>
+                <p><strong>Tipo de Serviço:</strong> <span id="info-servico"></span></p>
+            </div>
+
+            <div class="inputBox">
+                <label for="nome_razao_social" class="labelinput">Nome ou Razão Social</label>
+                <input type="text" id="nome_razao_social" name="nome_razao_social" class="inputUser" required>
+            </div>
+
+            <div class="inputBox">
+                <label for="tipo_servico" class="labelinput">Tipo de Serviço</label>
+                <select id="tipo_servico" name="tipo_servico" class="inputUser" required>
+                    <option value="" disabled selected>Selecione o tipo de serviço</option>
+                    </select>
+            </div>
+
+            <div class="inputBox">
+                <label for="descricao" class="labelinput">Descrição do Serviço</label>
+                <textarea id="descricao" name="descricao" class="inputUser" rows="4" required></textarea>
+            </div>
+
+            <div class="inputBox">
+                <label for="telefone" class="labelinput">Telefone</label>
+                <input type="text" id="telefone" name="telefone" class="inputUser" required>
+            </div>
+
+            <div class="inputBox">
+                <label for="email" class="labelinput">Email</label>
+                <input type="email" id="email" name="email" class="inputUser" required>
+            </div>
+
+            <div class="inputBox">
+                <label for="disponibilidade" class="labelinput">Disponibilidade</label>
+                <textarea id="disponibilidade" name="disponibilidade" class="inputUser" rows="2" required></textarea>
+            </div>
+
+            <div class="inputBox">
+                <label for="referencias" class="labelinput">Referências</label>
+                <input type="text" id="referencias" name="referencias" class="inputUser">
+            </div>
+
+            <div class="inputBox">
+                <label for="senha" class="labelinput">Senha</label>
+                <input type="password" id="senha" name="senha" class="inputUser" required>
+            </div>
+
+            <button type="submit" id="submit" class="btn-submit">Atualizar</button>
+        </fieldset>
+    </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
