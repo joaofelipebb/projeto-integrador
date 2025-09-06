@@ -6,7 +6,7 @@
 <h3 align="center">📌 Projeto Integrador em Computação II - 2025</h3>
 
 <p align="center"><strong>Polo:</strong> DRP04</p>
-<p align="center"><strong>Orientadora do PI:</strong> Marcio de Oliveira Santiago Filho</p>
+<p align="center"><strong>Orientador do PI:</strong> Marcio de Oliveira Santiago Filho</p>
 
 ---
 
