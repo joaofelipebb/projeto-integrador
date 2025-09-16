@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Condoserviços</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff; /* Fundo branco */
+      color: #001f4d; /* Azul escuro */
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Link para pular para o conteúdo */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #001f4d;
+      color: #ffffff;
+      padding: 8px;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-top: 50px;
+    }
+    .header h1 {
+      font-size: 48px;
+      margin-bottom: 0;
+    }
+    .header h2 {
+      font-size: 28px;
+      margin-top: 10px;
+    }
+    .container {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 50px;
+    }
+    .box {
+      width: 45%;
+      max-width: 400px;
+      padding: 30px;
+      border: 2px solid #001f4d;
+      background-color: #f8f8f8;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .box h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .button {
+      display: block;
+      width: 80%;
+      margin: 20px auto;
+      padding: 15px;
+      background-color: #001f4d;
+      border-radius: 50px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      text-align: center;
+      border: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .button:hover, .button:focus {
+      background-color: #003080;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 16px;
+      color: #001f4d;
+      text-align: center;
+      width: 100%;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .box {
+        width: 80%;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        font-size: 36px;
+      }
+      .header h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Link de acessibilidade para pular direto ao conteúdo -->
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="header" role="banner">
+    <h1>Condoserviços</h1>
+    <h2>Produtos e Serviços</h2>
+    <!-- Exemplo de imagem com descrição acessível -->
+    <!-- <img src="logo.png" alt="Logotipo da plataforma Condoserviços"> -->
+  </header>
+  
+  <main id="conteudo" role="main" class="container">
+    <section class="box" aria-labelledby="cadastros">
+      <h3 id="cadastros">Cadastros</h3>
+      <a href="#" class="button">Cadastrar Morador</a>
+      <a href="#" class="button">Cadastrar Fornecedor</a>
+    </section>
+    
+    <section class="box" aria-labelledby="acesso">
+      <h3 id="acesso">Área de Acesso</h3>
+      <a href="#" class="button">Acesso de Morador</a>
+      <a href="#" class="button">Acesso de Fornecedor</a>
+    </section>
+  </main>
+  
+  <footer class="footer" role="contentinfo">
+    &copy; 2025 Condoserviços
+  </footer>
+</body>
+</html>

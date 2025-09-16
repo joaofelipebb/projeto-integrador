@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Fornecedor - Sistema Acessível</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #dceaf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Skip link para navegação por teclado */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        /* Título principal oculto para leitores de tela */
+        .sr-only {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .login-title {
+            background-color: #e6f3ff;
+            color: #2c5282;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            border: 2px solid #4a90e2;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .input-container {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c5282;
+            font-size: 14px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #4a5568;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #2c5282;
+            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+        }
+
+        .input-field:invalid {
+            border-color: #e53e3e;
+        }
+
+        .input-field:invalid:focus {
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.3);
+        }
+
+        /* Indicadores visuais para campos obrigatórios */
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        .field-help {
+            color: #2c5282;
+            font-size: 0.85em;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #2c5282;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #2c5282;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #1a365d;
+            border-color: #1a365d;
+        }
+
+        .submit-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        .back-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: #2c5282;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #2c5282;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .back-btn:hover {
+            background-color: #1a365d;
+            border-color: #1a365d;
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .forgot-password {
+            display: block;
+            margin-top: 15px;
+            color: #2c5282;
+            text-decoration: underline;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password:hover,
+        .forgot-password:focus {
+            color: #1a365d;
+            text-decoration: none;
+            outline: none;
+            background-color: rgba(44, 82, 130, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .error-message {
+            color: #c62828;
+            background-color: #ffebee;
+            border: 2px solid #f44336;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .success-message {
+            color: #2e7d32;
+            background-color: #e8f5e8;
+            border: 2px solid #4caf50;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .required-note {
+            color: #2c5282;
+            font-size: 0.9em;
+            margin-top: 15px;
+            font-style: italic;
+            text-align: left;
+        }
+
+        /* Melhorias para leitores de tela */
+        .login-form {
+            text-align: left;
+        }
+
+        /* Responsividade melhorada */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+            
+            .login-title {
+                font-size: 20px;
+                padding: 12px;
+            }
+            
+            .input-field,
+            .submit-btn,
+            .back-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+        }
+
+        /* Alto contraste para usuários com baixa visão */
+        @media (prefers-contrast: high) {
+            body {
+                background-color: #ffffff;
+            }
+            
+            .container {
+                background-color: #ffffff;
+                border: 3px solid #000000;
+            }
+            
+            .login-title {
+                background-color: #ffffff;
+                color: #000000;
+                border-color: #000000;
+            }
+            
+            .input-field {
+                border-color: #000000;
+            }
+            
+            .submit-btn,
+            .back-btn {
+                background-color: #000000;
+                border-color: #000000;
+            }
+        }
+
+        /* Redução de movimento para usuários sensíveis */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Estados de loading */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading .submit-btn::after {
+            content: " ...";
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link para navegação por teclado -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Título principal oculto para leitores de tela -->
+    <h1 class="sr-only">Sistema de Login para Fornecedores</h1>
+
+    <main id="main-content" class="container">
+        <div class="login-title" role="banner">
+            <h2 style="margin: 0; font-size: inherit;">Login Fornecedor</h2>
+        </div>
+
+        <!-- Área para mensagens de feedback -->
+        <div role="status" aria-live="polite" id="feedback-area">
+            <!-- Mensagens de erro ou sucesso aparecerão aqui -->
+        </div>
+
+        <form method="post" class="login-form" novalidate aria-describedby="form-help">
+            <div id="form-help" class="required-note">
+                Preencha seus dados de acesso para entrar no sistema.
+            </div>
+
+            <div class="form-section">
+                <div class="input-container">
+                    <label for="email" class="required">Email de Acesso</label>
+                    <input type="email" 
+                           id="email"
+                           name="email" 
+                           class="input-field"
+                           required 
+                           autocomplete="email"
+                           aria-describedby="email-help"
+                           placeholder="Digite seu email">
+                    <div id="email-help" class="field-help">
+                        Digite o email cadastrado no sistema
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <label for="senha" class="required">Senha de Acesso</label>
+                    <input type="password" 
+                           id="senha"
+                           name="senha" 
+                           class="input-field"
+                           required 
+                           autocomplete="current-password"
+                           aria-describedby="senha-help"
+                           placeholder="Digite sua senha"
+                           minlength="6">
+                    <div id="senha-help" class="field-help">
+                        Digite sua senha (mínimo 6 caracteres)
+                    </div>
+                </div>
+            </div>
+
+            <p class="required-note">
+                <strong>Campos marcados com (*) são obrigatórios.</strong>
+            </p>
+
+            <button type="submit" 
+                    class="submit-btn"
+                    aria-describedby="submit-help">
+                Entrar no Sistema
+            </button>
+            <div id="submit-help" class="field-help" style="text-align: center;">
+                Clique para acessar sua área do fornecedor
+            </div>
+        </form>
+
+        <a href="#" 
+           class="back-btn"
+           role="button"
+           aria-describedby="back-help">
+            Voltar à Página Inicial
+        </a>
+        <div id="back-help" class="field-help" style="text-align: center;">
+            Retornar para a página principal do site
+        </div>
+
+        <a href="#" 
+           class="forgot-password"
+           aria-describedby="forgot-help">
+            Esqueci minha senha
+        </a>
+        <div id="forgot-help" class="field-help" style="text-align: center;">
+            Clique para recuperar sua senha por email
+        </div>
+    </main>
+
+    <script>
+        // JavaScript para melhorar a acessibilidade
+        document.addEventListener('DOMContentLoaded', function() {
+            // Foco automático no primeiro campo após carregamento
+            const emailInput = document.getElementById('email');
+            if (emailInput) {
+                emailInput.focus();
+            }
+
+            // Validação em tempo real com feedback acessível
+            const form = document.querySelector('form');
+            const feedbackArea = document.getElementById('feedback-area');
+            const submitBtn = document.querySelector('.submit-btn');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Adiciona estado de loading
+                form.classList.add('loading');
+                submitBtn.textContent = 'Entrando...';
+                
+                // Validação básica
+                const email = document.getElementById('email').value.trim();
+                const senha = document.getElementById('senha').value;
+
+                let errors = [];
+
+                if (!email) {
+                    errors.push('Email é obrigatório');
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    errors.push('Email deve ter um formato válido');
+                }
+
+                if (!senha) {
+                    errors.push('Senha é obrigatória');
+                } else if (senha.length < 6) {
+                    errors.push('Senha deve ter pelo menos 6 caracteres');
+                }
+
+                // Remove estado de loading
+                form.classList.remove('loading');
+                submitBtn.textContent = 'Entrar no Sistema';
+
+                if (errors.length > 0) {
+                    feedbackArea.innerHTML = `
+                        <div class="error-message" role="alert">
+                            <strong>Erros encontrados:</strong>
+                            <ul style="margin: 10px 0; padding-left: 20px;">
+                                ${errors.map(error => `<li>${error}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                    
+                    // Foca no primeiro campo com erro
+                    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        emailInput.focus();
+                        emailInput.select();
+                    } else {
+                        document.getElementById('senha').focus();
+                        document.getElementById('senha').select();
+                    }
+                    
+                    // Scroll para a mensagem de erro
+                    feedbackArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    // Simula validação de login (substitua pela lógica real do PHP)
+                    feedbackArea.innerHTML = `
+                        <div class="success-message" role="status">
+                            <strong>Dados validados!</strong>
+                            <p>Verificando credenciais...</p>
+                        </div>
+                    `;
+
+                    // Simula redirecionamento após 2 segundos
+                    setTimeout(() => {
+                        feedbackArea.innerHTML = `
+                            <div class="success-message" role="status">
+                                <strong>Login realizado com sucesso!</strong>
+                                <p>Redirecionando para o sistema...</p>
+                            </div>
+                        `;
+                    }, 2000);
+                }
+            });
+
+            // Validação de email em tempo real
+            emailInput.addEventListener('blur', function() {
+                const email = this.value.trim();
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    this.setAttribute('aria-invalid', 'true');
+                    this.style.borderColor = '#e53e3e';
+                } else {
+                    this.setAttribute('aria-invalid', 'false');
+                    this.style.borderColor = '#4a5568';
+                }
+            });
+
+            // Limpeza de mensagens de erro ao focar nos campos
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    // Remove mensagens de erro quando o usuário começa a corrigir
+                    const errorMessages = feedbackArea.querySelectorAll('.error-message');
+                    if (errorMessages.length > 0) {
+                        setTimeout(() => {
+                            errorMessages.forEach(msg => msg.remove());
+                        }, 5000);
+                    }
+                });
+
+                // Melhora o feedback visual para campos inválidos
+                input.addEventListener('input', function() {
+                    if (this.validity.valid) {
+                        this.style.borderColor = '#4a5568';
+                        this.setAttribute('aria-invalid', 'false');
+                    }
+                });
+            });
+
+            // Navegação por teclado melhorada
+            document.addEventListener('keydown', function(e) {
+                // ESC para limpar mensagens
+                if (e.key === 'Escape') {
+                    const messages = feedbackArea.querySelectorAll('.success-message, .error-message');
+                    messages.forEach(msg => msg.remove());
+                }
+
+                // Enter no botão voltar
+                if (e.key === 'Enter' && e.target.classList.contains('back-btn')) {
+                    e.preventDefault();
+                    window.location.href = '#';
+                }
+            });
+
+            // Melhora a experiência com o botão voltar
+            const backBtn = document.querySelector('.back-btn');
+            backBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Tem certeza que deseja sair da página de login?')) {
+                    // Substitua pela URL real
+                    console.log('Redirecionando para home.php');
+                }
+            });
+
+            // Anúncio para leitores de tela sobre mudanças na página
+            const announceToScreenReader = (message) => {
+                const announcement = document.createElement('div');
+                announcement.setAttribute('aria-live', 'assertive');
+                announcement.setAttribute('aria-atomic', 'true');
+                announcement.className = 'sr-only';
+                announcement.textContent = message;
+                document.body.appendChild(announcement);
+                
+                setTimeout(() => {
+                    document.body.removeChild(announcement);
+                }, 1000);
+            };
+        });
+    </script>
+</body>
+</html>
