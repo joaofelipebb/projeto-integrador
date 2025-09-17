@@ -50,7 +50,7 @@
 Permitindo o acesso independente do lugar, pelos moradores quanto as funcionalidades de cadastro e consulta de prestadores; controle de documentação e da base de dados e de seus respectivos históricos e acesso por múltiplos dispositivos.
 
 <p align="center">
-  <img src="projeto_integrador_1/vitrine.jpg" width="600" alt="Imagem da Vitrine Web">
+<! --  <img src="projeto_integrador_1/vitrine.jpg" width="600" alt="Imagem da Vitrine Web">
 </p>
 
 </details>
