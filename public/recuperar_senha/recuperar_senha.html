@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Sistema de Condomínio</title>
+    <style>
+        /* Reset básico e configurações globais */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            color: #212529;
+        }
+
+        /* Skip link para navegação por teclado */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Header com navegação */
+        header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #004085;
+            text-decoration: underline;
+            font-weight: bold;
+            background-color: #e6f3ff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #004085;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .back-link:hover, 
+        .back-link:focus {
+            background-color: #004085;
+            color: #ffffff;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        /* Container principal */
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        /* Estilos dos fieldsets e legendas */
+        fieldset {
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0;
+        }
+
+        legend {
+            background-color: #004085;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+            text-align: center;
+        }
+        
+        .page-description {
+            color: #212529;
+            font-size: 0.95rem;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #212529;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .required::after {
+            content: " *";
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        select,
+        input[type="email"],
+        input[type="date"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 8px 8px 8px;
+            border: 2px solid #6c757d;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #212529;
+            transition: all 0.3s ease;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #004085;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
+        }
+
+        select:invalid,
+        input:invalid {
+            border-color: #dc3545;
+        }
+
+        /* Campo oculto acessível */
+        .hidden-accessible {
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .hidden-accessible.show {
+            opacity: 1;
+            height: auto;
+            pointer-events: auto;
+        }
+
+        /* Botão de submit */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #004085;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #002752;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:focus {
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Mensagens de erro e sucesso */
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .message.error {
+            background-color: #fff3f3;
+            color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+
+        .message.success {
+            background-color: #f0fff3;
+            color: #198754;
+            border: 2px solid #198754;
+        }
+
+        /* Instruções de ajuda */
+        .help-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Campo oculto acessível */
+        .sr-only {
+            position: absolute;
+            left: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        /* Responsividade melhorada */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+                margin: 0.5rem;
+            }
+            
+            legend {
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+    <script>
+        // Função para gerenciar acessibilidade do campo de data de nascimento
+        function toggleDataNascimento() {
+            const tipoUsuario = document.querySelector('select[name="tipo_usuario"]').value;
+            const dataNascimentoGroup = document.getElementById('data_nascimento_group');
+            const dataNascimentoInput = document.getElementById('data_nascimento');
+            const dataNascimentoLabel = document.getElementById('data_nascimento_label');
+            
+            if (tipoUsuario === 'morador') {
+                dataNascimentoGroup.classList.remove('hidden-accessible');
+                dataNascimentoGroup.classList.add('show');
+                dataNascimentoInput.required = true;
+                dataNascimentoInput.setAttribute('aria-hidden', 'false');
+                dataNascimentoLabel.classList.add('required');
+                
+                // Anuncia mudança para leitores de tela
+                announceToScreenReader('Campo de data de nascimento agora é obrigatório');
+            } else {
+                dataNascimentoGroup.classList.add('hidden-accessible');
+                dataNascimentoGroup.classList.remove('show');
+                dataNascimentoInput.required = false;
+                dataNascimentoInput.value = '';
+                dataNascimentoInput.setAttribute('aria-hidden', 'true');
+                dataNascimentoLabel.classList.remove('required');
+                
+                if (tipoUsuario === 'prestador') {
+                    announceToScreenReader('Campo de data de nascimento não é necessário para fornecedores');
+                }
+            }
+        }
+
+        // Função para anunciar informações para leitores de tela
+        function announceToScreenReader(message) {
+            const announcement = document.getElementById('sr-announcement');
+            announcement.textContent = message;
+            
+            // Limpa a mensagem após um tempo para não poluir o leitor de tela
+            setTimeout(() => {
+                announcement.textContent = '';
+            }, 3000);
+        }
+
+        // Validação em tempo real acessível
+        function validateField(field) {
+            const isValid = field.checkValidity();
+            const errorElement = document.getElementById(field.name + '_error');
+            
+            if (!isValid && field.value.length > 0) {
+                if (errorElement) {
+                    errorElement.textContent = field.validationMessage;
+                    errorElement.style.display = 'block';
+                }
+                field.setAttribute('aria-invalid', 'true');
+            } else {
+                if (errorElement) {
+                    errorElement.textContent = '';
+                    errorElement.style.display = 'none';
+                }
+                field.setAttribute('aria-invalid', 'false');
+            }
+        }
+
+        // Inicialização quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configura estado inicial
+            const dataNascimentoGroup = document.getElementById('data_nascimento_group');
+            const dataNascimentoInput = document.getElementById('data_nascimento');
+            
+            dataNascimentoGroup.classList.add('hidden-accessible');
+            dataNascimentoInput.setAttribute('aria-hidden', 'true');
+            
+            // Adiciona listeners de validação
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                input.addEventListener('blur', () => validateField(input));
+                input.addEventListener('input', () => {
+                    if (input.getAttribute('aria-invalid') === 'true') {
+                        validateField(input);
+                    }
+                });
+            });
+
+            // Foco no primeiro elemento do formulário
+            document.querySelector('select[name="tipo_usuario"]').focus();
+        });
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <header role="banner">
+        <nav aria-label="Navegação principal" role="navigation">
+            <a class="back-link" href="#" onclick="alert('Link para a página inicial'); return false;">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container" role="main">
+        <form method="post" action="" novalidate aria-label="Formulário de recuperação de senha">
+            <fieldset>
+                <legend>Recuperar Senha</legend>
+                <p class="page-description">
+                    Preencha os dados abaixo para recuperar o acesso à sua conta. 
+                    Todos os campos marcados com * são obrigatórios.
+                </p>
+
+                <div class="form-group">
+                    <label for="tipo_usuario" class="required">Tipo de usuário</label>
+                    <select 
+                        name="tipo_usuario" 
+                        id="tipo_usuario"
+                        required 
+                        onchange="toggleDataNascimento()"
+                        aria-describedby="tipo_usuario_help"
+                    >
+                        <option value="" disabled selected>Selecione o tipo de usuário</option>
+                        <option value="morador">Morador</option>
+                        <option value="prestador">Fornecedor</option>
+                    </select>
+                    <div id="tipo_usuario_help" class="help-text">
+                        Escolha se você é morador do condomínio ou um fornecedor de serviços
+                    </div>
+                    <div id="tipo_usuario_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email"
+                        required
+                        aria-describedby="email_help"
+                        autocomplete="email"
+                    >
+                    <div id="email_help" class="help-text">
+                        Digite o e-mail cadastrado no sistema
+                    </div>
+                    <div id="email_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group hidden-accessible" id="data_nascimento_group">
+                    <label for="data_nascimento" id="data_nascimento_label">Data de nascimento</label>
+                    <input 
+                        type="date" 
+                        name="data_nascimento" 
+                        id="data_nascimento"
+                        aria-describedby="data_nascimento_help"
+                        autocomplete="bday"
+                        aria-hidden="true"
+                    >
+                    <div id="data_nascimento_help" class="help-text">
+                        Campo obrigatório apenas para moradores
+                    </div>
+                    <div id="data_nascimento_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ultimos_4_digitos_telefone" class="required">Últimos 4 dígitos do telefone</label>
+                    <input 
+                        type="text" 
+                        name="ultimos_4_digitos_telefone" 
+                        id="ultimos_4_digitos_telefone"
+                        required 
+                        pattern="[0-9]{4}" 
+                        maxlength="4"
+                        minlength="4"
+                        title="Informe exatamente 4 dígitos numéricos"
+                        aria-describedby="telefone_help"
+                        autocomplete="tel"
+                    >
+                    <div id="telefone_help" class="help-text">
+                        Digite apenas os 4 últimos números do seu telefone cadastrado
+                    </div>
+                    <div id="ultimos_4_digitos_telefone_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <button 
+                    class="submit-btn" 
+                    type="submit"
+                    aria-describedby="submit_help"
+                >
+                    Verificar Informações
+                </button>
+                <div id="submit_help" class="help-text" style="text-align: center; margin-top: 0.5rem;">
+                    Clique para validar os dados informados e prosseguir
+                </div>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>

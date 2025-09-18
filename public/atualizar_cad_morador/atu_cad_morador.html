@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Cadastro - CONDOSERVIÇOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #212529;
+        }
+        
+        /* Skip link para navegação por teclado */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+        
+        /* Header com navegação */
+        header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #004085;
+            text-decoration: underline;
+            font-weight: bold;
+            background-color: #e6f3ff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #004085;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .back-link:hover, 
+        .back-link:focus {
+            background-color: #004085;
+            color: #ffffff;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
+        }
+
+        /* Estilos dos fieldsets e legendas */
+        fieldset {
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0;
+        }
+
+        legend {
+            background-color: #004085;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+        }
+
+        .user-info {
+            background-color: #e6f3ff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #212529;
+            border: 2px solid #004085;
+        }
+
+        .user-info h2 {
+            font-size: 1.1em;
+            margin: 0 0 8px 0;
+            font-weight: bold;
+            color: #004085;
+        }
+
+        .user-info p {
+            margin: 8px 0;
+            color: #212529;
+        }
+
+        /* Mensagens de status */
+        .status-message {
+            text-align: left;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+        }
+        
+        .success-message {
+            background-color: #f0fff3;
+            color: #198754;
+            border-color: #198754;
+        }
+
+        .error-message {
+            background-color: #fff3f3;
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        /* Campos de input */
+        .input-container {
+            margin-top: 25px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #212529;
+            font-size: 14px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 8px 8px 8px;
+            border: 2px solid #6c757d;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #212529;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #004085;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #004085;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #002752;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Acessibilidade extra */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+<header role="banner">
+    <nav role="navigation" aria-label="Navegação principal">
+        <a href="#" class="back-link" aria-label="Voltar para a página inicial" onclick="alert('Link para página inicial'); return false;">
+            ← Voltar
+        </a>
+    </nav>
+</header>
+
+<main id="main-content" class="container">
+    <form id="updateForm" autocomplete="on">
+        <fieldset>
+            <legend>Atualizar Cadastro - Morador</legend>
+            
+            <div class="user-info">
+                <h2 id="user-name">Bem-vindo, Carregando...</h2>
+                <p id="user-email"><strong>Email:</strong> Carregando...</p>
+            </div>
+
+            <div id="mensagem" class="status-message" role="status" aria-live="polite"></div>
+
+            <div class="input-container">
+                <label for="nome" class="input-label">Nome Completo</label>
+                <input type="text" id="nome" name="nome" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="email" class="input-label">Email</label>
+                <input type="email" id="email" name="email" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="senha" class="input-label">Senha de Acesso</label>
+                <input type="password" id="senha" name="senha" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="telefone" class="input-label">Telefone</label>
+                <input type="text" id="telefone" name="telefone" class="input-field" required aria-required="true" inputmode="tel">
+            </div>
+
+            <div class="input-container">
+                <label for="data_nascimento" class="input-label">Data de Nascimento</label>
+                <input type="date" id="data_nascimento" name="data_nascimento" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="condominio" class="input-label">Nome do Condomínio</label>
+                <input type="text" id="condominio" name="condominio" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="rua" class="input-label">Nome da Rua</label>
+                <input type="text" id="rua" name="rua" class="input-field" required aria-required="true">
+            </div>
+
+            <div class="input-container">
+                <label for="numero_casa" class="input-label">N° da Casa</label>
+                <input type="text" id="numero_casa" name="numero_casa" class="input-field" required aria-required="true">
+            </div>
+            
+            <button type="submit" id="submit" class="submit-btn">
+                Atualizar<span class="sr-only"> suas informações</span>
+            </button>
+        </fieldset>
+    </form>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('updateForm');
+        const mensagemDiv = document.getElementById('mensagem');
+
+        const showMessage = (message, isError = false) => {
+            mensagemDiv.textContent = message;
+            mensagemDiv.classList.add(isError ? 'error-message' : 'success-message');
+            mensagemDiv.classList.remove(isError ? 'success-message' : 'error-message');
+        };
+
+        const fetchUserData = async () => {
+            try {
+                // Simulação de dados do usuário para preencher o formulário
+                const data = {
+                    nome_completo: "João Silva",
+                    email: "joao.silva@condo.com",
+                    senha: "senha_segura123", // Em um cenário real, a senha não seria pré-preenchida
+                    telefone: "(11) 99876-5432",
+                    data_nascimento: "1990-05-20",
+                    condominio: "Condomínio Exemplo",
+                    rua: "Rua das Rosas",
+                    numero_casa: "456"
+                };
+                
+                document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_completo}!`;
+                document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
+                document.getElementById('nome').value = data.nome_completo || "";
+                document.getElementById('email').value = data.email || "";
+                document.getElementById('senha').value = data.senha || "";
+                document.getElementById('telefone').value = data.telefone || "";
+                document.getElementById('data_nascimento').value = data.data_nascimento || "";
+                document.getElementById('condominio').value = data.condominio || "";
+                document.getElementById('rua').value = data.rua || "";
+                document.getElementById('numero_casa').value = data.numero_casa || "";
+
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage(error.message, true);
+            }
+        };
+
+        const handleFormSubmit = async (event) => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            // Simulação de validação e envio
+            let isFormValid = true;
+            for (const key in data) {
+                if (form.elements[key].required && !data[key]) {
+                    isFormValid = false;
+                    break;
+                }
+            }
+            if (!isFormValid) {
+                showMessage('Por favor, preencha todos os campos obrigatórios.', true);
+                return;
+            }
+
+            try {
+                // Simulação de sucesso
+                const result = { message: 'Atualizado com sucesso!' };
+                
+                showMessage(result.message);
+                document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome}!`;
+                document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
+
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage('Erro ao conectar com o servidor.', true);
+            }
+        };
+
+        form.addEventListener('submit', handleFormSubmit);
+        fetchUserData();
+    });
+</script>
+</body>
+</html>

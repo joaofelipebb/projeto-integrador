@@ -5,84 +5,229 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Nova Senha</title>
     <style>
+        /* Reset e configurações base */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background-color: #dceaf5;
+            background: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
+            padding: 20px;
+            color: #212529;
+        }
+
+        /* Skip link para navegação por teclado */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Header com navegação */
+        header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #004085;
+            text-decoration: underline;
+            font-weight: bold;
+            background-color: #e6f3ff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #004085;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .back-link:hover, 
+        .back-link:focus {
+            background-color: #004085;
+            color: #ffffff;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
         }
 
         .container {
-            background-color: #f8fbfd;
-            padding: 50px 40px;
-            border-radius: 20px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            width: 350px;
-            text-align: center;
-        }
-
-        h2 {
-            background-color: #d1e3f3;
-            color: #2c3e50;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 24px;
-            margin-bottom: 30px;
-        }
-
-        input[type="password"] {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #bdd3e7;
-            border-radius: 8px;
-            font-size: 16px;
             background-color: #ffffff;
-            box-sizing: border-box;
-        }
-
-        input[type="submit"] {
+            padding: 40px;
+            border-radius: 20px;
             width: 100%;
-            padding: 14px;
-            background-color: #2c3e50;
-            color: white;
-            font-size: 16px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
+        }
+
+        /* Estilos dos fieldsets e legendas */
+        fieldset {
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0;
+        }
+
+        legend {
+            background-color: #004085;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
             border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 20px;
-            box-sizing: border-box;
         }
 
-        input[type="submit"]:hover {
-            background-color: #1a252f;
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .input-container {
+            margin-bottom: 20px;
+            text-align: left;
         }
 
-        .voltar {
+        .input-label {
             display: block;
-            margin-bottom: 15px;
-            color: #2c3e50;
-            text-decoration: none;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #212529;
             font-size: 14px;
         }
 
-        .voltar:hover {
-            text-decoration: underline;
+        .input-field {
+            width: 100%;
+            padding: 12px 8px 8px 8px;
+            border: 2px solid #6c757d;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #212529;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #004085;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
+        }
+
+        .input-field:invalid {
+            border-color: #dc3545;
+        }
+
+        .input-field:invalid:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #004085;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #002752;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Responsividade melhorada */
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+            
+            legend {
+                font-size: 1rem;
+                padding: 10px 16px;
+            }
+            
+            .input-field,
+            .submit-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a class="voltar" href="#" onclick="alert('Link para recuperar_senha.php')">← Voltar</a>
-        <h2>Cadastrar Nova Senha</h2>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" onclick="alert('Link para página inicial'); return false;" 
+               aria-label="Voltar para a página de login">
+                ← Voltar para o login
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
         <form method="post" action="">
-            <input type="password" name="senha" placeholder="Digite sua nova senha" required>
-            <input type="password" name="confirmar_senha" placeholder="Confirme sua nova senha" required>
-            <input type="submit" value="Cadastrar Nova Senha">
+            <fieldset>
+                <legend>Cadastrar Nova Senha</legend>
+                <div class="form-section">
+                    <div class="input-container">
+                        <label for="senha" class="input-label">Nova Senha</label>
+                        <input type="password" 
+                               name="senha" 
+                               id="senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                    <div class="input-container">
+                        <label for="confirmar_senha" class="input-label">Confirme a Senha</label>
+                        <input type="password" 
+                               name="confirmar_senha" 
+                               id="confirmar_senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Cadastrar Nova Senha
+                </button>
+            </fieldset>
         </form>
-    </div>
+    </main>
 </body>
 </html>

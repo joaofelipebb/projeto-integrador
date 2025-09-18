@@ -5,12 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inserir Produto ou Serviço - Sistema Acessível</title>
     <style>
+        /* Reset e configurações base */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(to bottom, #e3f2fd, #90caf9);
+            background: #ffffff;
             margin: 0;
             padding: 0;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         /* Skip link para navegação por teclado */
@@ -30,40 +38,42 @@
             top: 6px;
         }
 
-        .back-link {
+        /* Header com navegação */
+        header {
             position: absolute;
-            top: 15px;
+            top: 20px;
             left: 20px;
-            background-color: #f0f8ff;
-            padding: 12px 20px;
-            text-decoration: underline;
-            font-weight: bold;
-            border-radius: 8px;
-            color: #0056b3;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
+            padding: 20px;
         }
 
-        .back-link:hover,
+        .back-link {
+            color: #004085;
+            text-decoration: underline;
+            font-weight: bold;
+            background-color: #e6f3ff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #004085;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .back-link:hover, 
         .back-link:focus {
-            background-color: #d0e7f7;
-            border-color: #0056b3;
-            outline: none;
-            box-shadow: 0 0 0 2px #0056b3, 2px 2px 5px rgba(0,0,0,0.1);
+            background-color: #004085;
+            color: #ffffff;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
         }
 
         .container {
-            position: absolute;
-            top: 55%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             background-color: #ffffff;
-            padding: 30px;
-            border-radius: 15px;
+            padding: 40px;
+            border-radius: 20px;
             width: 90%;
             max-width: 500px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
         }
 
         /* Título principal oculto para leitores de tela */
@@ -74,21 +84,23 @@
             height: 1px;
             overflow: hidden;
         }
-
+        
+        /* Estilos dos fieldsets e legendas */
         fieldset {
-            border: 3px solid #2c5282;
-            padding: 25px;
-            border-radius: 10px;
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0;
         }
 
         legend {
-            background-color: #2c5282;
-            color: white;
+            background-color: #004085;
+            color: #ffffff;
             padding: 12px 20px;
             border-radius: 8px;
             font-weight: bold;
-            text-align: center;
-            font-size: 1.1em;
+            font-size: 1.1rem;
+            border: none;
         }
 
         .form-section {
@@ -96,76 +108,65 @@
         }
 
         .form-section h2 {
-            font-size: 1em;
+            font-size: 1.1em;
             margin: 0 0 8px 0;
             font-weight: bold;
-            color: #2c5282;
+            color: #004085;
         }
-
+        
         .user-info {
             background-color: #e6f3ff;
             padding: 18px;
             border-radius: 8px;
             margin-bottom: 25px;
-            color: #2c5282;
-            border: 2px solid #4a90e2;
+            color: #004085;
+            border: 2px solid #004085;
         }
 
         .user-info p {
             margin: 8px 0;
+            color: #212529;
         }
 
         .input-container {
             margin-top: 25px;
-            position: relative;
         }
 
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #212529;
+            font-size: 14px;
+        }
+        
         .input-field {
             width: 100%;
             padding: 12px 8px 8px 8px;
-            border: none;
-            border-bottom: 3px solid #2c5282;
-            background: none;
+            border: 2px solid #6c757d;
+            border-radius: 4px;
             font-size: 16px;
-            color: #000;
+            background-color: #ffffff;
+            color: #212529;
             box-sizing: border-box;
             transition: all 0.3s ease;
         }
-
+        
         .input-field:focus {
             outline: none;
-            border-bottom-color: #1a365d;
-            box-shadow: 0 2px 0 0 rgba(26, 54, 93, 0.3);
-        }
-
-        .floating-label {
-            position: absolute;
-            top: 12px;
-            left: 8px;
-            color: #666;
-            pointer-events: none;
-            transition: 0.3s ease;
-            font-weight: bold;
-        }
-
-        .input-field:focus ~ .floating-label,
-        .input-field:valid ~ .floating-label,
-        .input-field:not(:placeholder-shown) ~ .floating-label {
-            top: -8px;
-            font-size: 12px;
-            color: #2c5282;
-            font-weight: bold;
+            border-color: #004085;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
         }
 
         /* Indicadores visuais para campos obrigatórios */
         .required::after {
             content: " *";
-            color: #d32f2f;
+            color: #dc3545;
             font-weight: bold;
         }
 
         .field-help {
-            color: #2c5282;
+            color: #6c757d;
             font-size: 0.85em;
             margin-top: 5px;
             font-style: italic;
@@ -173,60 +174,61 @@
 
         .submit-btn {
             width: 100%;
-            padding: 15px;
-            background-color: #2c5282;
+            padding: 16px;
+            background-color: #004085;
             color: white;
-            border: 2px solid #2c5282;
-            border-radius: 8px;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
+            border: none;
+            border-radius: 8px;
             margin-top: 30px;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
         .submit-btn:hover {
-            background-color: #1a365d;
-            border-color: #1a365d;
+            background-color: #002752;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
         .submit-btn:focus {
             outline: none;
-            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
         }
 
         .submit-btn:active {
-            transform: translateY(1px);
+            transform: translateY(0);
         }
 
         .success-message {
-            color: #2e7d32;
-            background-color: #e8f5e8;
-            border: 2px solid #4caf50;
-            text-align: center;
+            color: #198754;
+            background-color: #f0fff3;
+            border: 2px solid #198754;
+            text-align: left;
             font-weight: bold;
             margin-top: 20px;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
         }
 
         .error-message {
-            color: #c62828;
-            background-color: #ffebee;
-            border: 2px solid #f44336;
-            text-align: center;
+            color: #dc3545;
+            background-color: #fff3f3;
+            border: 2px solid #dc3545;
+            text-align: left;
             font-weight: bold;
             margin-top: 20px;
-            padding: 15px;
+            padding: 12px;
             border-radius: 8px;
         }
 
         .required-note {
-            color: #2c5282;
+            color: #6c757d;
             font-size: 0.9em;
             margin-top: 15px;
             font-style: italic;
-            text-align: center;
+            text-align: left;
         }
 
         /* Responsividade melhorada */
@@ -234,7 +236,6 @@
             .container {
                 width: 95%;
                 padding: 20px;
-                top: 50%;
             }
             
             .back-link {
@@ -291,13 +292,17 @@
     </style>
 </head>
 <body>
-    <!-- Skip link para navegação por teclado -->
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     
-    <!-- Título principal oculto para leitores de tela -->
     <h1>Sistema de Cadastro de Produtos e Serviços</h1>
     
-    <a href="#" class="back-link" aria-label="Voltar para a página anterior">Voltar</a>
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
 
     <main id="main-content" class="container">
         <form method="POST" novalidate>
@@ -313,31 +318,29 @@
 
                 <div class="form-section">
                     <div class="input-container">
+                        <label for="produto_servico" class="input-label required">Nome do Produto ou Serviço</label>
                         <input type="text" 
                                name="produto_servico" 
                                id="produto_servico"
                                class="input-field" 
                                required 
-                               placeholder=" "
                                aria-describedby="produto-help"
                                maxlength="100">
-                        <label for="produto_servico" class="floating-label required">Nome do Produto ou Serviço</label>
                         <div id="produto-help" class="field-help">
                             Campo obrigatório. Digite o nome do produto ou serviço (máximo 100 caracteres).
                         </div>
                     </div>
 
                     <div class="input-container">
+                        <label for="valor" class="input-label required">Valor (R$)</label>
                         <input type="text" 
                                name="valor" 
                                id="valor"
                                class="input-field" 
                                required 
-                               placeholder=" "
                                aria-describedby="valor-help"
                                pattern="^\d+([.,]\d{2})?$"
                                title="Digite um valor válido (ex: 100,00 ou 100.00)">
-                        <label for="valor" class="floating-label required">Valor (R$)</label>
                         <div id="valor-help" class="field-help">
                             Campo obrigatório. Digite o valor no formato 00,00 ou 00.00
                         </div>
@@ -359,10 +362,8 @@
                 </div>
             </fieldset>
 
-            <!-- Área para mensagens de feedback -->
             <div role="status" aria-live="polite" id="feedback-area">
-                <!-- Mensagens de sucesso ou erro aparecerão aqui -->
-            </div>
+                </div>
         </form>
     </main>
 
@@ -440,36 +441,6 @@
                         form.reset();
                         firstInput.focus();
                     }, 2000);
-                }
-            });
-
-            // Melhora a acessibilidade dos labels flutuantes
-            const inputs = document.querySelectorAll('.input-field');
-            inputs.forEach(input => {
-                // Garante que o label se mova quando há conteúdo
-                input.addEventListener('blur', function() {
-                    if (this.value.trim() !== '') {
-                        this.setAttribute('data-has-content', 'true');
-                    } else {
-                        this.removeAttribute('data-has-content');
-                    }
-                });
-
-                // Anuncia mudanças para leitores de tela
-                input.addEventListener('invalid', function() {
-                    const label = this.nextElementSibling;
-                    if (label) {
-                        label.setAttribute('aria-live', 'assertive');
-                    }
-                });
-            });
-
-            // Navegação por teclado melhorada
-            document.addEventListener('keydown', function(e) {
-                // ESC para limpar mensagens
-                if (e.key === 'Escape') {
-                    const messages = feedbackArea.querySelectorAll('.success-message, .error-message');
-                    messages.forEach(msg => msg.remove());
                 }
             });
         });

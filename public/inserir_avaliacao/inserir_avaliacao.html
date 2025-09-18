@@ -5,12 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inserir Avaliação - Sistema Acessível</title>
     <style>
+        /* Reset e configurações base */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to bottom, #f3f3f3, #cde1f2);
+            background: #ffffff;
             margin: 0;
             padding: 0;
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         /* Skip link para navegação por teclado */
@@ -30,60 +38,46 @@
             top: 6px;
         }
 
-        .back-link {
-            color: #0056b3;
-            text-decoration: underline;
-            font-weight: bold;
+        /* Header com navegação */
+        header {
             position: absolute;
-            top: 15px;
+            top: 20px;
             left: 20px;
-            background-color: #e6f2fb;
-            padding: 12px 18px;
-            border-radius: 8px;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .back-link:hover,
-        .back-link:focus {
-            background-color: #d0e7f7;
-            border-color: #0056b3;
-            outline: none;
-            box-shadow: 0 0 0 2px #0056b3;
-        }
-
-        .container {
-            position: absolute;
-            top: 55%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 600px;
-            color: #333;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Melhor contraste para o fieldset */
-        fieldset {
-            border: 3px solid #2c5282;
-            border-radius: 10px;
             padding: 20px;
         }
 
-        legend {
-            background-color: #2c5282;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
+        .back-link {
+            color: #004085;
+            text-decoration: underline;
             font-weight: bold;
-            text-align: center;
-            font-size: 1.1em;
+            background-color: #e6f3ff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 2px solid #004085;
+            transition: all 0.3s ease;
+            display: inline-block;
         }
 
-        /* Hierarquia de títulos */
+        .back-link:hover, 
+        .back-link:focus {
+            background-color: #004085;
+            color: #ffffff;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 550px;
+            color: #212529;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border: 1px solid #dee2e6;
+        }
+
+        /* Título principal oculto para leitores de tela */
         h1 {
             position: absolute;
             left: -10000px;
@@ -91,45 +85,77 @@
             height: 1px;
             overflow: hidden;
         }
+        
+        /* Estilos dos fieldsets e legendas */
+        fieldset {
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0;
+        }
+
+        legend {
+            background-color: #004085;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: none;
+        }
 
         .form-section {
             margin-top: 25px;
         }
 
         .form-section h2 {
-            font-size: 1em;
+            font-size: 1.1em;
             margin: 0 0 8px 0;
             font-weight: bold;
-            color: #2c5282;
+            color: #004085;
+        }
+        
+        .user-info {
+            background-color: #e6f3ff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #212529;
+            border: 2px solid #004085;
         }
 
+        .user-info p {
+            margin: 8px 0;
+            color: #212529;
+        }
+        
         label {
             display: block;
             margin-bottom: 8px;
             font-weight: bold;
-            color: #2c5282;
-            cursor: pointer;
+            color: #212529;
+            font-size: 14px;
         }
 
-        /* Melhor contraste e foco visível */
-        select, textarea, input[type="date"] {
+        select, textarea, input[type="date"], input[type="text"] {
             width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 2px solid #4a5568;
+            padding: 12px 8px 8px 8px;
+            border-radius: 4px;
+            border: 2px solid #6c757d;
             box-sizing: border-box;
             font-size: 16px;
             background-color: #ffffff;
+            color: #212529;
             transition: all 0.3s ease;
         }
 
         select:focus, textarea:focus, input[type="date"]:focus,
-        input[type="radio"]:focus {
+        input[type="radio"]:focus, input[type="text"]:focus {
             outline: none;
-            border-color: #2c5282;
-            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+            border-color: #004085;
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
         }
-
+        
         .date-container {
             display: flex;
             gap: 15px;
@@ -164,86 +190,76 @@
             height: 18px;
             margin: 0;
             cursor: pointer;
+            accent-color: #004085;
         }
 
         .radio-option label {
             margin: 0;
             cursor: pointer;
             font-weight: normal;
-            color: #333;
+            color: #212529;
         }
-
+        
         .submit-btn {
-            background-color: #2c5282;
+            background-color: #004085;
             width: 100%;
-            border: 2px solid #2c5282;
-            padding: 18px;
+            border: none;
+            padding: 16px;
             color: white;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            border-radius: 10px;
+            border-radius: 8px;
             margin-top: 25px;
             transition: all 0.3s ease;
         }
 
         .submit-btn:hover {
-            background-color: #1a365d;
-            border-color: #1a365d;
+            background-color: #002752;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
 
         .submit-btn:focus {
             outline: none;
-            box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.3);
+            box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
         }
 
         .submit-btn:active {
-            transform: translateY(1px);
+            transform: translateY(0);
         }
 
         .success-message {
-            color: #155724;
-            background-color: #d4edda;
-            border: 1px solid #c3e6cb;
-            text-align: center;
-            margin-top: 20px;
+            color: #198754;
+            background-color: #f0fff3;
+            border: 2px solid #198754;
+            text-align: left;
             font-weight: bold;
+            margin-top: 20px;
             padding: 12px;
             border-radius: 8px;
         }
 
         .error-message {
-            color: #721c24;
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            text-align: center;
-            margin-top: 20px;
+            color: #dc3545;
+            background-color: #fff3f3;
+            border: 2px solid #dc3545;
+            text-align: left;
             font-weight: bold;
+            margin-top: 20px;
             padding: 12px;
             border-radius: 8px;
-        }
-
-        .user-info {
-            background: #e6f3ff;
-            padding: 18px;
-            border-radius: 10px;
-            color: #2c5282;
-            border: 2px solid #4a90e2;
-        }
-
-        .user-info p {
-            margin: 8px 0;
         }
 
         /* Indicadores visuais para campos obrigatórios */
         .required::after {
             content: " *";
-            color: #e53e3e;
+            color: #dc3545;
             font-weight: bold;
         }
-
+        
         .required-note {
-            color: #2c5282;
+            color: #6c757d;
             font-size: 0.9em;
             margin-top: 10px;
             font-style: italic;
@@ -254,7 +270,6 @@
             .container {
                 width: 95%;
                 padding: 20px;
-                top: 50%;
             }
             
             .date-container {
@@ -290,6 +305,10 @@
             legend {
                 background-color: #000000;
             }
+            
+            .input-field {
+                border-bottom-color: #000000;
+            }
         }
 
         /* Redução de movimento para usuários sensíveis */
@@ -303,19 +322,23 @@
     </style>
 </head>
 <body>
-    <!-- Skip link para navegação por teclado -->
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     
-    <!-- Título principal oculto para leitores de tela -->
     <h1>Sistema de Avaliação de Prestadores de Serviço</h1>
     
-    <a href="#" class="back-link" aria-label="Voltar para a página anterior">Voltar</a>
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
 
     <main id="main-content" class="container">
         <form action="" method="POST" novalidate>
             <fieldset>
                 <legend>Formulário de Avaliação de Prestador</legend>
-
+            
                 <div class="user-info" role="region" aria-label="Informações do usuário atual">
                     <h2>Dados do Usuário</h2>
                     <p><strong>Usuário:</strong> João Silva</p>
@@ -361,7 +384,7 @@
 
                 <div class="form-section rating-container">
                     <fieldset>
-                        <legend class="required">Avaliação do Serviço (1 a 5 estrelas)</legend>
+                        <legend>Avaliação do Serviço (1 a 5 estrelas)</legend>
                         <div class="rating-options" role="radiogroup" aria-describedby="rating-help">
                             <div class="radio-option">
                                 <input type="radio" name="nota" value="1" id="nota1" required>
@@ -413,10 +436,8 @@
                 </div>
             </fieldset>
 
-            <!-- Área para mensagens de feedback -->
             <div role="status" aria-live="polite" id="feedback-area">
-                <!-- Mensagens de sucesso ou erro aparecerão aqui -->
-            </div>
+                </div>
         </form>
     </main>
 
