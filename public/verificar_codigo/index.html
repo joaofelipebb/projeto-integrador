@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Código - Sistema de Condomínio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <header role="banner">
+        <nav aria-label="Navegação principal" role="navigation">
+            <a class="back-link" href="#">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container" role="main">
+        <form id="verificar-form" method="post" action="" novalidate aria-label="Formulário de verificação de código">
+            <fieldset>
+                <legend>Verificar Código</legend>
+                <p class="page-description">
+                    Digite o código de 6 dígitos que foi enviado para confirmar sua identidade.
+                </p>
+
+                <div class="security-note" role="note" aria-label="Informação de segurança">
+                    O código é válido por tempo limitado. Se não recebeu o código, volte e tente novamente.
+                </div>
+
+                <div class="form-group">
+                    <label for="codigo" class="required">Código de Verificação</label>
+                    <input 
+                        type="text" 
+                        name="codigo" 
+                        id="codigo"
+                        required 
+                        pattern="[0-9]{6}" 
+                        maxlength="6"
+                        minlength="6"
+                        aria-describedby="codigo_help codigo_error"
+                        autocomplete="one-time-code"
+                        inputmode="numeric"
+                    >
+                    <div id="codigo_help" class="help-text">
+                        Digite os 6 dígitos numéricos recebidos no seu dispositivo
+                    </div>
+                    <div id="codigo_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <button 
+                    class="submit-btn" 
+                    type="submit"
+                    aria-describedby="submit_help"
+                >
+                    Verificar Código
+                </button>
+                <div id="submit_help" class="help-text" style="text-align: center; margin-top: 0.5rem;">
+                    Clique para validar o código inserido
+                </div>
+            </fieldset>
+        </form>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Nova Senha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" id="back-link" 
+               aria-label="Voltar para a página de login">
+                ← Voltar para o login
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
+        <form method="post" action="">
+            <fieldset>
+                <legend>Cadastrar Nova Senha</legend>
+                <div class="form-section">
+                    <div class="input-container">
+                        <label for="senha" class="input-label">Nova Senha</label>
+                        <input type="password" 
+                               name="senha" 
+                               id="senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                    <div class="input-container">
+                        <label for="confirmar_senha" class="input-label">Confirme a Senha</label>
+                        <input type="password" 
+                               name="confirmar_senha" 
+                               id="confirmar_senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Cadastrar Nova Senha
+                </button>
+            </fieldset>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

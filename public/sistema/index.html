@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Condomínio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <main id="main-content" class="container" role="main">
+        <fieldset>
+            <legend>Bem-vindo ao Sistema</legend>
+
+            <section class="user-info" aria-label="Informações do usuário">
+                <p><strong>Usuário:</strong> João Silva</p>
+                <p class="user-email"><strong>Email:</strong> joao.silva@email.com</p>
+                <p><strong>Tipo:</strong> Morador</p>
+            </section>
+
+            <nav class="navigation" aria-label="Menu principal">
+                <section class="nav-section">
+                    <h3>Funcionalidades Gerais</h3>
+                    <div class="botoes">
+                        <a class="botao" 
+                           href="vitrine.php" 
+                           aria-label="Acessar vitrine de produtos e serviços disponíveis">
+                            Vitrine de Produtos e Serviços
+                        </a>
+                    </div>
+                </section>
+
+                <section class="nav-section">
+                    <h3>Suas Opções</h3>
+                    <div class="botoes">
+                        <a class="botao" 
+                           href="alterar_cadastro_morador.php"
+                           aria-label="Alterar seus dados cadastrais como morador">
+                            Alterar Cadastro
+                        </a>
+                        <a class="botao" 
+                           href="inserir_avaliacao.php"
+                           aria-label="Inserir nova avaliação de produto ou serviço">
+                            Inserir Avaliação
+                        </a>
+                        <a class="botao" 
+                           href="altera_cadastro_fornecedor.php"
+                           aria-label="Alterar seus dados cadastrais como fornecedor"
+                           style="display: none;">
+                            Alterar Cadastro
+                        </a>
+                        <a class="botao" 
+                           href="inserir_produto_servico.php"
+                           aria-label="Inserir novo produto ou serviço na vitrine"
+                           style="display: none;">
+                            Inserir Produto ou Serviço
+                        </a>
+                    </div>
+                </section>
+            </nav>
+
+            <section class="logout-section" aria-label="Sair do sistema">
+                <a class="botao botao-sair" 
+                   href="sair.php" 
+                   role="button"
+                   aria-label="Fazer logout e sair do sistema">
+                    Sair
+                </a>
+            </section>
+        </fieldset>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

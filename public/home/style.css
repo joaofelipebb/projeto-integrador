@@ -1,0 +1,128 @@
+/* Reset e configurações base */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff; /* Fundo branco */
+  color: #212529; /* Cor do texto padrão */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Link para pular para o conteúdo */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #ffffff;
+  padding: 8px;
+  z-index: 1000;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 6px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.header h1 {
+  font-size: 48px;
+  margin-bottom: 0;
+  color: #004085;
+}
+.header h2 {
+  font-size: 28px;
+  margin-top: 10px;
+  color: #004085;
+}
+.container {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px; /* Adiciona um respiro nas laterais */
+}
+.box {
+  width: 45%;
+  max-width: 400px;
+  padding: 30px;
+  border: 2px solid #004085;
+  background-color: #e6f3ff; /* Cor padrão para destaque */
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.box h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #004085;
+}
+.button {
+  display: block;
+  width: 80%;
+  margin: 20px auto;
+  padding: 15px;
+  background-color: #004085;
+  border-radius: 8px; /* Padrão dos botões */
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.button:hover, .button:focus {
+  background-color: #002752;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+.footer {
+  position: absolute;
+  bottom: 20px;
+  font-size: 16px;
+  color: #6c757d;
+  text-align: center;
+  width: 100%;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .header {
+    margin-bottom: 30px;
+  }
+  .header h1 {
+    font-size: 36px;
+  }
+  .header h2 {
+    font-size: 22px;
+  }
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .box {
+    width: 80%;
+    max-width: 500px; /* Aumenta um pouco para telas de tablet */
+    margin-bottom: 30px;
+  }
+  .footer {
+    position: static; /* Para não sobrepor o conteúdo em telas pequenas */
+    padding: 20px 0;
+  }
+  body {
+    height: auto; /* Permite que o body cresça com o conteúdo */
+  }
+}

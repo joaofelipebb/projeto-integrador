@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Morador - Sistema de Gestão Residencial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" aria-label="Voltar para a página inicial do sistema">← Voltar</a>
+        </nav>
+    </header>
+
+    <main role="main" id="main-content">
+        <div class="form-container">
+            <form action="" method="POST" role="form" aria-labelledby="form-title" novalidate>
+                <fieldset>
+                    <legend id="form-title">Cadastro de Morador</legend>
+                    
+                    <div class="field-group">
+                        <div class="input-container">
+                            <input 
+                                type="text" 
+                                name="nome" 
+                                id="nome" 
+                                class="form-input" 
+                                required 
+                                aria-required="true"
+                                aria-describedby="nome-error"
+                                placeholder=" "
+                                autocomplete="name"
+                            >
+                            <label for="nome" class="floating-label required">Nome Completo</label>
+                        </div>
+                        <div id="nome-error" class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="input-container">
+                            <input 
+                                type="password" 
+                                name="senha" 
+                                id="senha" 
+                                class="form-input" 
+                                required 
+                                aria-required="true"
+                                aria-describedby="senha-error senha-help"
+                                placeholder=" "
+                                autocomplete="new-password"
+                                minlength="6"
+                            >
+                            <label for="senha" class="floating-label required">Senha</label>
+                        </div>
+                        <div id="senha-help" class="field-help">Mínimo de 6 caracteres</div>
+                        <div id="senha-error" class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="field-group">
+                        <div class="input-container">

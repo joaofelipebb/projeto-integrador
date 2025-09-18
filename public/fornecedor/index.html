@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Prestadores de Serviços - Plataforma Acessível</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" id="back-link" class="back-link" aria-label="Voltar para a página inicial">
+                ← Voltar para o início
+            </a>
+        </nav>
+    </header>
+
+    <main role="main" id="main-content">
+        <div class="form-container">
+            <form method="POST" action="" novalidate aria-describedby="form-description">
+                
+                <fieldset>
+                    <legend>Cadastro de Fornecedor</legend>
+
+                    <p id="form-description">
+                        Complete todos os campos obrigatórios marcados com asterisco (*) para realizar seu cadastro como prestador de serviços.
+                    </p>
+
+                    <fieldset>
+                        <legend>Informações Pessoais e de Contato</legend>
+                        
+                        <div class="form-section">
+                            <div class="input-group">
+                                <input type="text" name="nome" id="nome" class="input-field" required aria-required="true" aria-describedby="nome-instruction" placeholder=" " autocomplete="name">
+                                <label for="nome" class="input-label">
+                                    Nome ou Razão Social<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="nome-instruction" class="field-instruction">
+                                    Digite seu nome completo ou razão social da empresa
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    Por favor, informe seu nome ou razão social
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="email" name="email" id="email" class="input-field" required aria-required="true" aria-describedby="email-instruction" placeholder=" " autocomplete="email">
+                                <label for="email" class="input-label">
+                                    E-mail<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="email-instruction" class="field-instruction">
+                                    Formato: exemplo@dominio.com
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    Por favor, informe um e-mail válido
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="tel" name="telefone" id="telefone" class="input-field" required aria-required="true" aria-describedby="telefone-instruction" placeholder=" " autocomplete="tel">
+                                <label for="telefone" class="input-label">
+                                    Telefone<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="telefone-instruction" class="field-instruction">
+                                    Formato: (11) 99999-9999 ou (11) 9999-9999
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    Por favor, informe um telefone válido
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="password" name="senha" id="senha" class="input-field" required aria-required="true" aria-describedby="senha-instruction" placeholder=" " autocomplete="new-password" minlength="6">
+                                <label for="senha" class="input-label">
+                                    Senha de Acesso<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="senha-instruction" class="field-instruction">
+                                    Mínimo de 6 caracteres. Use letras, números e símbolos para maior segurança
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    A senha deve ter pelo menos 6 caracteres
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Informações Profissionais</legend>
+                        
+                        <div class="form-section">
+                            <h2>Tipo de Serviço ou Produto</h2>
+                            
+                            <div class="input-group">
+                                <select name="produto_servico" id="produto_servico" class="input-field" required aria-required="true" aria-describedby="produto-instruction">
+                                    <option value="" disabled selected>Selecione o tipo de serviço ou produto</option>
+                                    <option value="Serviços Elétricos">Serviços Elétricos</option>
+                                    <option value="Serviços Hidráulicos">Serviços Hidráulicos</option>
+                                    <option value="Reforma em Geral">Reforma em Geral</option>
+                                    <option value="Jardinagem">Jardinagem</option>
+                                    <option value="Limpeza">Limpeza</option>
+                                    <option value="Pequenos Reparos (Marido de Aluguel)">Pequenos Reparos (Marido de Aluguel)</option>
+                                    <option value="Cabeleireira">Cabeleireira</option>
+                                    <option value="Barbearia">Barbearia</option>
+                                    <option value="Manicure e Pedicure">Manicure e Pedicure</option>
+                                    <option value="Massagem e Estética">Massagem e Estética</option>
+                                    <option value="Aulas Particulares">Aulas Particulares</option>
+                                    <option value="Personal Trainer">Personal Trainer</option>
+                                    <option value="Passeador de Cães / Pet Sitter">Passeador de Cães / Pet Sitter</option>
+                                    <option value="Técnico de Informática">Técnico de Informática</option>
+                                    <option value="Conserto de Eletrodomésticos">Conserto de Eletrodomésticos</option>
+                                    <option value="Costureira / Ajustes de Roupas">Costureira / Ajustes de Roupas</option>
+                                    <option value="Serviços de Pintura">Serviços de Pintura</option>
+                                    <option value="Montador de Móveis">Montador de Móveis</option>
+                                    <option value="Gesseiro">Gesseiro</option>
+                                    <option value="Encanador">Encanador</option>
+                                    <option value="Soldador">Soldador</option>
+                                    <option value="Fotografia e Filmagem">Fotografia e Filmagem</option>
+                                    <option value="Transporte / Frete / Carretos">Transporte / Frete / Carretos</option>
+                                    <option value="Serviços de Chaveiro">Serviços de Chaveiro</option>
+                                    <option value="Cuidador de Idosos">Cuidador de Idosos</option>
+                                    <option value="Babá / Cuidadora Infantil">Babá / Cuidadora Infantil</option>
+                                    <option value="Doces e Bolos">Doces e Bolos</option>
+                                    <option value="Marmitas / Comida Caseira">Marmitas / Comida Caseira</option>
+                                    <option value="Produtos Naturais / Fitoterápicos">Produtos Naturais / Fitoterápicos</option>
+                                    <option value="Artesanato / Produtos Artesanais">Artesanato / Produtos Artesanais</option>
+                                    <option value="Bijuterias / Acessórios">Bijuterias / Acessórios</option>
+                                    <option value="Cosméticos">Cosméticos</option>
+                                    <option value="Roupas e Calçados">Roupas e Calçados</option>
+                                    <option value="Produtos de Limpeza">Produtos de Limpeza</option>
+                                    <option value="Utensílios Domésticos">Utensílios Domésticos</option>
+                                    <option value="Plantas e Vasos">Plantas e Vasos</option>
+                                    <option value="Brinquedos Educativos">Brinquedos Educativos</option>
+                                </select>
+                                <label for="produto_servico" class="input-label">
+                                    Tipo de Serviço<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="produto-instruction" class="field-instruction">
+                                    Selecione a categoria que melhor descreve seu serviço ou produto
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    Por favor, selecione um tipo de serviço
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <textarea name="descricao" id="descricao" class="input-field" rows="4" required aria-required="true" aria-describedby="descricao-instruction" placeholder=" " maxlength="500"></textarea>
+                                <label for="descricao" class="input-label">
+                                    Descrição do Produto ou Serviço<span class="required-indicator" aria-label="obrigatório">*</span>
+                                </label>
+                                <small id="descricao-instruction" class="field-instruction">
+                                    Descreva detalhadamente seu serviço, experiência e diferenciais. Máximo 500 caracteres.
+                                </small>
+                                <div class="error-message" role="alert" aria-live="polite">
+                                    Por favor, descreva seu produto ou serviço
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Disponibilidade de Atendimento</legend>
+                        
+                        <div class="form-section">
+                            <div class="availability-section" role="group" aria-labelledby="availability-title">
+                                <h2 id="availability-title">Selecione os dias e horários disponíveis</h2>
+                                
+                                <h3>Dias da Semana:</h3>
+                                <div class="checkbox-group" role="group" aria-labelledby="dias-title">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Segunda-feira" id="seg">
+                                        <label for="seg">Segunda-feira</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Terça-feira" id="ter">
+                                        <label for="ter">Terça-feira</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Quarta-feira" id="qua">
+                                        <label for="qua">Quarta-feira</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Quinta-feira" id="qui">
+                                        <label for="qui">Quinta-feira</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Sexta-feira" id="sex">
+                                        <label for="sex">Sexta-feira</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Sábado" id="sab">
+                                        <label for="sab">Sábado</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="dias_disponiveis[]" value="Domingo" id="dom">
+                                        <label for="dom">Domingo</label>
+                                    </div>
+                                </div>
+
+                                <h3>Horários:</h3>
+                                <div class="checkbox-group" role="group" aria-labelledby="horarios-title">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="horarios_disponiveis[]" value="08h às 12h" id="manha">
+                                        <label for="manha">08h às 12h (Manhã)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="horarios_disponiveis[]" value="13h às 18h" id="tarde">
+                                        <label for="tarde">13h às 18h (Tarde)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="horarios_disponiveis[]" value="18h às 20h" id="noite">
+                                        <label for="noite">18h às 20h (Início da noite)</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Informações Adicionais</legend>
+                        
+                        <div class="form-section">
+                            <div class="input-group">
+                                <input type="text" name="referencias" id="referencias" class="input-field" aria-describedby="referencias-instruction" placeholder=" ">
+                                <label for="referencias" class="input-label">Referências ou Portfólio</label>
+                                <small id="referencias-instruction" class="field-instruction">
+                                    Links para trabalhos anteriores, redes sociais profissionais ou contatos de referência (opcional)
+                                </small>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="submit-button" aria-describedby="submit-instruction">
+                        Cadastrar Fornecedor
+                    </button>
+                    <small id="submit-instruction" class="field-instruction">
+                        Ao clicar em "Cadastrar", você concorda com nossos termos de uso
+                    </small>
+                </fieldset>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

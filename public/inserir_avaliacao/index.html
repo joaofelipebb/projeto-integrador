@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inserir Avaliação - Sistema Acessível</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <h1>Sistema de Avaliação de Prestadores de Serviço</h1>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" id="back-link" aria-label="Voltar para a página anterior">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
+        <form id="evaluation-form" action="" method="POST" novalidate>
+            <fieldset>
+                <legend>Formulário de Avaliação de Prestador</legend>
+            
+                <div class="user-info" role="region" aria-label="Informações do usuário atual">
+                    <h2>Dados do Usuário</h2>
+                    <p><strong>Usuário:</strong> João Silva</p>
+                    <p><strong>Email:</strong> joao.silva@email.com</p>
+                </div>
+
+                <div class="form-section">
+                    <label for="prestador_id" class="required">Selecione o Prestador (*)</label>
+                    <select name="prestador_id" id="prestador_id" required aria-describedby="prestador-help">
+                        <option value="">-- Escolha um prestador --</option>
+                        <option value="1">Maria Santos Ltda</option>
+                        <option value="2">Carlos Pereira Serviços</option>
+                        <option value="3">Ana Costa Consultoria</option>
+                        <option value="4">Pedro Oliveira & Associados</option>
+                    </select>
+                    <div id="prestador-help" class="help-note">
+                        Campo obrigatório. Selecione o prestador que você deseja avaliar.
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Período do Serviço</h2>
+                    <div class="date-container">
+                        <div class="date-field">
+                            <label for="data_inicio" class="required">Data de Início do Serviço (*)</label>
+                            <input type="date" name="data_inicio" id="data_inicio" required 
+                                   aria-describedby="data-inicio-help">
+                            <div id="data-inicio-help" class="help-note">
+                                Data em que o serviço foi iniciado.
+                            </div>
+                        </div>
+
+                        <div class="date-field">
+                            <label for="data_fim" class="required">Data de Término do Serviço (*)</label>
+                            <input type="date" name="data_fim" id="data_fim" required 
+                                   aria-describedby="data-fim-help">
+                            <div id="data-fim-help" class="help-note">
+                                Data em que o serviço foi concluído.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section rating-container">
+                    <fieldset>
+                        <legend class="required">Avaliação do Serviço (1 a 5 estrelas) (*)</legend>
+                        <div class="rating-options" role="radiogroup" aria-describedby="rating-help">
+                            <div class="radio-option">
+                                <input type="radio" name="nota" value="1" id="nota1" required>
+                                <label for="nota1">1 - Muito Ruim</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="nota" value="2" id="nota2" required>
+                                <label for="nota2">2 - Ruim</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="nota" value="3" id="nota3" required>
+                                <label for="nota3">3 - Regular</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="nota" value="4" id="nota4" required>
+                                <label for="nota4">4 - Bom</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="nota" value="5" id="nota5" required>
+                                <label for="nota5">5 - Excelente</label>
+                            </div>
+                        </div>
+                        <div id="rating-help" class="help-note">
+                             Selecione uma nota de 1 a 5 para avaliar o serviço prestado.
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="form-section">
+                    <label for="comentario">Comentário Adicional (opcional)</label>
+                    <textarea name="comentario" id="comentario" rows="4" 
+                              placeholder="Deixe aqui seus comentários sobre o serviço prestado..."
+                              aria-describedby="comentario-help" maxlength="500"></textarea>
+                    <div id="comentario-help" class="help-note">
+                        Máximo de 500 caracteres. Compartilhe detalhes sobre sua experiência.
+                    </div>
+                </div>
+
+                <p class="required-note">
+                    <strong>Campos marcados com (*) são obrigatórios.</strong>
+                </p>
+
+                <button type="submit" name="submit" class="submit-btn" 
+                        aria-describedby="submit-help">
+                    Enviar Avaliação
+                </button>
+                <div id="submit-help" class="help-note">
+                    Clique para enviar sua avaliação do prestador de serviço.
+                </div>
+            </fieldset>
+
+            <div role="status" aria-live="polite" id="feedback-area">
+                </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
