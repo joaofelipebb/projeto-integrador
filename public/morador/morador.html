@@ -12,7 +12,7 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to bottom, #d0e9f6, #a3cce4);
+            background: #ffffff;
             margin: 0;
             padding: 0;
             min-height: 100vh;
@@ -76,21 +76,21 @@
             border-radius: 20px;
             width: 100%;
             max-width: 600px;
-            color: #1a1a1a;
+            color: #003d82;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            border: 2px solid #4682B4;
+            border: 2px solid #003d82;
         }
 
         /* Fieldset e legend */
         fieldset {
-            border: 3px solid #4682B4;
+            border: 3px solid #003d82;
             border-radius: 12px;
             padding: 20px;
             margin: 0;
         }
 
         legend {
-            background-color: #4682B4;
+            background-color: #003d82;
             color: #ffffff;
             padding: 15px 20px;
             border-radius: 8px;
@@ -117,7 +117,7 @@
             border-radius: 6px;
             font-size: 16px;
             background-color: #ffffff;
-            color: #1a1a1a;
+            color: #003d82;
             transition: border-color 0.3s ease;
         }
 
@@ -136,7 +136,7 @@
             position: absolute;
             left: 8px;
             top: 12px;
-            color: #666666;
+            color: #003d82;
             font-size: 16px;
             pointer-events: none;
             transition: all 0.3s ease;
@@ -162,7 +162,7 @@
             border-radius: 6px;
             font-size: 16px;
             background-color: #ffffff;
-            color: #1a1a1a;
+            color: #003d82;
         }
 
         .date-field:focus,
@@ -177,7 +177,7 @@
             display: block;
             font-weight: bold;
             margin-bottom: 8px;
-            color: #1a1a1a;
+            color: #003d82;
             font-size: 16px;
         }
 
@@ -206,8 +206,23 @@
 
         .radio-label {
             font-size: 16px;
-            color: #1a1a1a;
+            color: #003d82;
             cursor: pointer;
+        }
+
+        /* Fieldset para Sexo com fundo azul */
+        .field-group fieldset {
+            background-color: #003d82;
+            border: 3px solid #003d82;
+        }
+
+        .field-group fieldset legend {
+            background-color: #003d82;
+            color: #ffffff;
+        }
+
+        .field-group fieldset .radio-label {
+            color: #ffffff;
         }
 
         /* Botão de envio */
@@ -255,6 +270,13 @@
             content: " *";
             color: #cc0000;
             font-weight: bold;
+        }
+
+        /* Texto de ajuda */
+        .field-help {
+            font-size: 14px;
+            color: #003d82;
+            margin-top: 4px;
         }
 
         /* Estilos para redução de movimento (acessibilidade) */
