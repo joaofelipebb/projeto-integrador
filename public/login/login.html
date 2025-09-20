@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Fornecedor - Sistema Acessível</title>
+    <title>Login - Condoserviços</title>
     <style>
         /* Reset e configurações base */
         * {
@@ -21,6 +21,7 @@
             padding: 20px;
             color: #212529;
             box-sizing: border-box;
+            position: relative;
         }
 
         /* Skip link para navegação por teclado */
@@ -34,6 +35,7 @@
             text-decoration: none;
             border-radius: 4px;
             z-index: 1000;
+            transition: top 0.3s ease;
         }
 
         .skip-link:focus {
@@ -121,6 +123,50 @@
             font-weight: bold;
             color: #212529;
             font-size: 14px;
+        }
+        
+        /* Estilo da caixa de seleção de tipo de usuário */
+        .user-type-section {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .user-type-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .user-type-option {
+            flex-grow: 1;
+        }
+
+        .user-type-label {
+            display: block;
+            background-color: #e6f3ff;
+            border: 2px solid #004085;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .user-type-input:checked + .user-type-label {
+            background-color: #004085;
+            color: #ffffff;
+        }
+        
+        .user-type-input:focus + .user-type-label {
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
         }
 
         .input-field {
@@ -242,6 +288,71 @@
             text-align: left;
         }
 
+        /* Estilo do menu de acessibilidade e da ferramenta de zoom */
+        .acessibility-box {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 999;
+        }
+    
+        .acessibility-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+    
+        .acessibility-menu button {
+            background-color: #004085;
+            color: white;
+            border: none;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .acessibility-menu button:hover,
+        .acessibility-menu button:focus {
+            background-color: #002752;
+            outline: 2px solid #ffd700;
+            outline-offset: 2px;
+        }
+    
+        .acessibility-content {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            width: 250px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: absolute;
+            top: 0;
+            right: 60px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        }
+
+        .acessibility-content p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #343a40;
+        }
+
+        .acessibility-box.active .acessibility-content {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
         /* Responsividade melhorada */
         @media (max-width: 480px) {
             .container {
@@ -314,7 +425,7 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" onclick="alert('Link para página inicial'); return false;" 
+            <a href="home.html" class="back-link" onclick="alert('Link para página inicial'); return false;" 
                aria-label="Voltar para a página inicial">
                 ← Voltar para o início
             </a>
@@ -323,13 +434,27 @@
 
     <main id="main-content" class="container">
         <fieldset>
-            <legend>Login Fornecedor</legend>
+            <legend>Login</legend>
             <div role="status" aria-live="polite" id="feedback-area">
-                </div>
-
+            </div>
+            
             <form method="post" class="login-form" novalidate aria-describedby="form-help">
                 <div id="form-help" class="required-note">
-                    Preencha seus dados de acesso para entrar no sistema.
+                    Selecione o seu tipo de conta e preencha os dados abaixo.
+                </div>
+                
+                <div class="user-type-section" role="group" aria-labelledby="user-type-heading">
+                    <h2 id="user-type-heading" class="sr-only">Selecione o seu tipo de usuário</h2>
+                    <div class="user-type-options">
+                        <div class="user-type-option">
+                            <input type="radio" id="type-morador" name="user_type" value="morador" class="user-type-input" checked>
+                            <label for="type-morador" class="user-type-label">Morador</label>
+                        </div>
+                        <div class="user-type-option">
+                            <input type="radio" id="type-fornecedor" name="user_type" value="fornecedor" class="user-type-input">
+                            <label for="type-fornecedor" class="user-type-label">Fornecedor</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-section">
@@ -375,11 +500,11 @@
                     Entrar no Sistema
                 </button>
                 <div id="submit-help" class="field-help" style="text-align: center;">
-                    Clique para acessar sua área do fornecedor
+                    Clique para acessar sua conta
                 </div>
             </form>
 
-            <a href="#" 
+            <a href="recuperar_senha.html" 
                class="forgot-password"
                aria-describedby="forgot-help">
                 Esqueci minha senha
@@ -389,6 +514,19 @@
             </div>
         </fieldset>
     </main>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta é a página de login. Selecione se você é um morador ou um fornecedor, e preencha seu e-mail e senha para acessar sua conta.</p>
+        </div>
+    </div>
 
     <script>
         // JavaScript para melhorar a acessibilidade
@@ -407,6 +545,9 @@
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
                 
+                const selectedType = document.querySelector('input[name="user_type"]:checked').value;
+                const userTypeDisplay = selectedType === 'morador' ? 'Morador' : 'Fornecedor';
+
                 // Adiciona estado de loading
                 form.classList.add('loading');
                 submitBtn.textContent = 'Entrando...';
@@ -459,7 +600,7 @@
                     feedbackArea.innerHTML = `
                         <div class="success-message" role="status">
                             <strong>Dados validados!</strong>
-                            <p>Verificando credenciais...</p>
+                            <p>Verificando credenciais de ${userTypeDisplay}...</p>
                         </div>
                     `;
 
@@ -467,7 +608,7 @@
                     setTimeout(() => {
                         feedbackArea.innerHTML = `
                             <div class="success-message" role="status">
-                                <strong>Login realizado com sucesso!</strong>
+                                <strong>Login de ${userTypeDisplay} realizado com sucesso!</strong>
                                 <p>Redirecionando para o sistema...</p>
                             </div>
                         `;
@@ -491,7 +632,6 @@
             const inputs = document.querySelectorAll('.input-field');
             inputs.forEach(input => {
                 input.addEventListener('focus', function() {
-                    // Remove mensagens de erro quando o usuário começa a corrigir
                     const errorMessages = feedbackArea.querySelectorAll('.error-message');
                     if (errorMessages.length > 0) {
                         setTimeout(() => {
@@ -500,7 +640,6 @@
                     }
                 });
 
-                // Melhora o feedback visual para campos inválidos
                 input.addEventListener('input', function() {
                     if (this.validity.valid) {
                         this.style.borderColor = '#6c757d';
@@ -511,13 +650,11 @@
 
             // Navegação por teclado melhorada
             document.addEventListener('keydown', function(e) {
-                // ESC para limpar mensagens
                 if (e.key === 'Escape') {
                     const messages = feedbackArea.querySelectorAll('.success-message, .error-message');
                     messages.forEach(msg => msg.remove());
                 }
 
-                // Enter no botão voltar
                 if (e.key === 'Enter' && e.target.classList.contains('back-btn')) {
                     e.preventDefault();
                     window.location.href = '#';
@@ -529,24 +666,37 @@
             backBtn.addEventListener('click', function(e) {
                 e.preventDefault();
                 if (confirm('Tem certeza que deseja sair da página de login?')) {
-                    // Substitua pela URL real
-                    console.log('Redirecionando para home.php');
+                    console.log('Redirecionando para home.html');
                 }
             });
 
-            // Anúncio para leitores de tela sobre mudanças na página
-            const announceToScreenReader = (message) => {
-                const announcement = document.createElement('div');
-                announcement.setAttribute('aria-live', 'assertive');
-                announcement.setAttribute('aria-atomic', 'true');
-                announcement.className = 'sr-only';
-                announcement.textContent = message;
-                document.body.appendChild(announcement);
-                
-                setTimeout(() => {
-                    document.body.removeChild(announcement);
-                }, 1000);
-            };
+            // Nova funcionalidade: Zoom e descrição de página
+            const acessibilityBox = document.getElementById("acessibilityBox");
+            const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+            const zoomInBtn = document.getElementById("zoomInBtn");
+            const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+            let zoomLevel = 1.0;
+
+            function adjustZoom(factor) {
+                zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+                document.body.style.zoom = zoomLevel;
+                document.body.style.fontSize = `${zoomLevel * 100}%`;
+            }
+
+            toggleButton.addEventListener("click", function() {
+                const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+                this.setAttribute("aria-expanded", !isExpanded);
+                acessibilityBox.classList.toggle("active");
+            });
+
+            zoomInBtn.addEventListener("click", function() {
+                adjustZoom(0.2);
+            });
+
+            zoomOutBtn.addEventListener("click", function() {
+                adjustZoom(-0.2);
+            });
         });
     </script>
 </body>

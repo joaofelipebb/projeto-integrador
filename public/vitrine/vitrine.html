@@ -34,6 +34,7 @@
         text-decoration: none;
         border-radius: 4px;
         z-index: 1000;
+        transition: top 0.3s ease;
     }
 
     .skip-link:focus {
@@ -208,6 +209,92 @@
         grid-template-columns: 1fr;
       }
     }
+    
+    /* CSS para o estilo da caixa de acessibilidade */
+    .acessibility-box {
+        position: fixed;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        z-index: 999;
+    }
+
+    .acessibility-toggle-btn {
+        background-color: #004085;
+        border: none;
+        color: white;
+        font-size: 24px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .acessibility-toggle-btn:hover {
+        background-color: #002752;
+    }
+
+    .acessibility-content {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 15px;
+        width: 250px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        position: absolute;
+        top: 0;
+        right: 60px;
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.95);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    .acessibility-content p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #343a40;
+    }
+
+    .acessibility-box.active .acessibility-content {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+
+    /* Novo: Estilo do menu de acessibilidade e da ferramenta de zoom */
+    .acessibility-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .acessibility-menu button {
+        background-color: #004085;
+        color: white;
+        border: none;
+        font-size: 20px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .acessibility-menu button:hover,
+    .acessibility-menu button:focus {
+        background-color: #002752;
+        outline: 2px solid #ffd700;
+        outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -226,14 +313,27 @@
       <p>Sua vitrine de soluções para condomínios</p>
     </header>
 
-    <main id="main-content" class="vitrine-container">
-      <h2 class="vitrine-header">Catálogo de Prestadores</h2>
+    <main id="main-content" class="vitrine-container" aria-labelledby="vitrine-heading">
+      <h2 id="vitrine-heading" class="vitrine-header">Catálogo de Prestadores</h2>
       <div class="produtos-grid" id="produtos-lista"></div>
     </main>
 
     <footer>
       <p>Condoserviços | © 2025 - Todos os direitos reservados</p>
     </footer>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é uma vitrine de soluções para condomínios, onde você pode encontrar e entrar em contato com prestadores de serviços como eletricistas, pintores e cabeleireiros, listados em cards com informações detalhadas e avaliações.</p>
+        </div>
+    </div>
 
     <script>
       const produtos = [
@@ -271,6 +371,10 @@
       produtos.forEach(prod => {
         const card = document.createElement("div");
         card.className = "produto-card";
+        
+        // Uso de aria-label para botões
+        const buttonText = `Entrar em contato com ${prod.nome}, prestador de ${prod.subcategoria}`;
+        
         card.innerHTML = `
           <div>
               <h4>${prod.subcategoria}</h4>
@@ -278,11 +382,45 @@
               <p><strong>Contato:</strong> ${prod.telefone} | ${prod.email}</p>
               <p><strong>Categoria:</strong> ${prod.categoria}</p>
               <p><strong>Valor:</strong> ${prod.valor}</p>
-              <p><strong>Avaliação:</strong> ⭐ ${prod.avaliacao}</p>
+              <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${prod.avaliacao} de 5 estrelas">⭐</span> ${prod.avaliacao}</p>
           </div>
-          <button class="action-btn">Entrar em Contato</button>
+          <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
         `;
         lista.appendChild(card);
+      });
+
+      // JavaScript para a funcionalidade de acessibilidade
+      document.addEventListener("DOMContentLoaded", function() {
+          const acessibilityBox = document.getElementById("acessibilityBox");
+          const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+          const zoomInBtn = document.getElementById("zoomInBtn");
+          const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+          // Variável para controlar o nível de zoom
+          let zoomLevel = 1.0;
+
+          // Função para ajustar o zoom
+          function adjustZoom(factor) {
+              zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+              document.body.style.zoom = zoomLevel; // Propriedade não-padrão, mas funcional
+              document.body.style.fontSize = `${zoomLevel * 100}%`; // Alternativa mais acessível
+          }
+
+          // Event listener para a caixa de descrição
+          toggleButton.addEventListener("click", function() {
+              const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+              this.setAttribute("aria-expanded", !isExpanded);
+              acessibilityBox.classList.toggle("active");
+          });
+
+          // Event listeners para os botões de zoom
+          zoomInBtn.addEventListener("click", function() {
+              adjustZoom(0.2); // Aumenta o zoom em 20%
+          });
+
+          zoomOutBtn.addEventListener("click", function() {
+              adjustZoom(-0.2); // Diminui o zoom em 20%
+          });
       });
     </script>
 </body>
