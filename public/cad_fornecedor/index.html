@@ -11,7 +11,8 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" id="back-link" class="back-link" aria-label="Voltar para a página inicial">
+            <a href="#" class="back-link" onclick="alert('Link para página inicial'); return false;" 
+               aria-label="Voltar para a página inicial">
                 ← Voltar para o início
             </a>
         </nav>
@@ -19,7 +20,9 @@
 
     <main role="main" id="main-content">
         <div class="form-container">
-            <form method="POST" action="" novalidate aria-describedby="form-description">
+            <form method="POST" action="" novalidate 
+                  onsubmit="alert('Formulário seria enviado para processamento PHP'); return false;"
+                  aria-describedby="form-description">
                 
                 <fieldset>
                     <legend>Cadastro de Fornecedor</legend>
@@ -33,7 +36,15 @@
                         
                         <div class="form-section">
                             <div class="input-group">
-                                <input type="text" name="nome" id="nome" class="input-field" required aria-required="true" aria-describedby="nome-instruction" placeholder=" " autocomplete="name">
+                                <input type="text" 
+                                       name="nome" 
+                                       id="nome" 
+                                       class="input-field" 
+                                       required 
+                                       aria-required="true"
+                                       aria-describedby="nome-instruction"
+                                       placeholder=" "
+                                       autocomplete="name">
                                 <label for="nome" class="input-label">
                                     Nome ou Razão Social<span class="required-indicator" aria-label="obrigatório">*</span>
                                 </label>
@@ -46,7 +57,15 @@
                             </div>
 
                             <div class="input-group">
-                                <input type="email" name="email" id="email" class="input-field" required aria-required="true" aria-describedby="email-instruction" placeholder=" " autocomplete="email">
+                                <input type="email" 
+                                       name="email" 
+                                       id="email" 
+                                       class="input-field" 
+                                       required 
+                                       aria-required="true"
+                                       aria-describedby="email-instruction"
+                                       placeholder=" "
+                                       autocomplete="email">
                                 <label for="email" class="input-label">
                                     E-mail<span class="required-indicator" aria-label="obrigatório">*</span>
                                 </label>
@@ -59,7 +78,15 @@
                             </div>
 
                             <div class="input-group">
-                                <input type="tel" name="telefone" id="telefone" class="input-field" required aria-required="true" aria-describedby="telefone-instruction" placeholder=" " autocomplete="tel">
+                                <input type="tel" 
+                                       name="telefone" 
+                                       id="telefone" 
+                                       class="input-field" 
+                                       required 
+                                       aria-required="true"
+                                       aria-describedby="telefone-instruction"
+                                       placeholder=" "
+                                       autocomplete="tel">
                                 <label for="telefone" class="input-label">
                                     Telefone<span class="required-indicator" aria-label="obrigatório">*</span>
                                 </label>
@@ -72,7 +99,16 @@
                             </div>
 
                             <div class="input-group">
-                                <input type="password" name="senha" id="senha" class="input-field" required aria-required="true" aria-describedby="senha-instruction" placeholder=" " autocomplete="new-password" minlength="6">
+                                <input type="password" 
+                                       name="senha" 
+                                       id="senha" 
+                                       class="input-field" 
+                                       required 
+                                       aria-required="true"
+                                       aria-describedby="senha-instruction"
+                                       placeholder=" "
+                                       autocomplete="new-password"
+                                       minlength="6">
                                 <label for="senha" class="input-label">
                                     Senha de Acesso<span class="required-indicator" aria-label="obrigatório">*</span>
                                 </label>
@@ -93,7 +129,12 @@
                             <h2>Tipo de Serviço ou Produto</h2>
                             
                             <div class="input-group">
-                                <select name="produto_servico" id="produto_servico" class="input-field" required aria-required="true" aria-describedby="produto-instruction">
+                                <select name="produto_servico" 
+                                        id="produto_servico" 
+                                        class="input-field" 
+                                        required 
+                                        aria-required="true"
+                                        aria-describedby="produto-instruction">
                                     <option value="" disabled selected>Selecione o tipo de serviço ou produto</option>
                                     <option value="Serviços Elétricos">Serviços Elétricos</option>
                                     <option value="Serviços Hidráulicos">Serviços Hidráulicos</option>
@@ -145,7 +186,15 @@
                             </div>
 
                             <div class="input-group">
-                                <textarea name="descricao" id="descricao" class="input-field" rows="4" required aria-required="true" aria-describedby="descricao-instruction" placeholder=" " maxlength="500"></textarea>
+                                <textarea name="descricao" 
+                                          id="descricao" 
+                                          class="input-field" 
+                                          rows="4" 
+                                          required 
+                                          aria-required="true"
+                                          aria-describedby="descricao-instruction"
+                                          placeholder=" "
+                                          maxlength="500"></textarea>
                                 <label for="descricao" class="input-label">
                                     Descrição do Produto ou Serviço<span class="required-indicator" aria-label="obrigatório">*</span>
                                 </label>
@@ -222,7 +271,12 @@
                         
                         <div class="form-section">
                             <div class="input-group">
-                                <input type="text" name="referencias" id="referencias" class="input-field" aria-describedby="referencias-instruction" placeholder=" ">
+                                <input type="text" 
+                                       name="referencias" 
+                                       id="referencias" 
+                                       class="input-field"
+                                       aria-describedby="referencias-instruction"
+                                       placeholder=" ">
                                 <label for="referencias" class="input-label">Referências ou Portfólio</label>
                                 <small id="referencias-instruction" class="field-instruction">
                                     Links para trabalhos anteriores, redes sociais profissionais ou contatos de referência (opcional)
@@ -241,6 +295,19 @@
             </form>
         </div>
     </main>
+    
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é um formulário de cadastro para prestadores de serviços. O formulário é dividido em seções de informações pessoais, profissionais e de disponibilidade. O usuário deve preencher os campos obrigatórios para se registrar na plataforma.</p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

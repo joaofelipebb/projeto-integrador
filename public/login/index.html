@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Fornecedor - Sistema Acessível</title>
+    <title>Login - Condoserviços</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,8 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" aria-label="Voltar para a página inicial">
+            <a href="home.html" class="back-link" onclick="alert('Link para página inicial'); return false;" 
+               aria-label="Voltar para a página inicial">
                 ← Voltar para o início
             </a>
         </nav>
@@ -19,13 +20,27 @@
 
     <main id="main-content" class="container">
         <fieldset>
-            <legend>Login Fornecedor</legend>
+            <legend>Login</legend>
             <div role="status" aria-live="polite" id="feedback-area">
-                </div>
-
+            </div>
+            
             <form method="post" class="login-form" novalidate aria-describedby="form-help">
                 <div id="form-help" class="required-note">
-                    Preencha seus dados de acesso para entrar no sistema.
+                    Selecione o seu tipo de conta e preencha os dados abaixo.
+                </div>
+                
+                <div class="user-type-section" role="group" aria-labelledby="user-type-heading">
+                    <h2 id="user-type-heading" class="sr-only">Selecione o seu tipo de usuário</h2>
+                    <div class="user-type-options">
+                        <div class="user-type-option">
+                            <input type="radio" id="type-morador" name="user_type" value="morador" class="user-type-input" checked>
+                            <label for="type-morador" class="user-type-label">Morador</label>
+                        </div>
+                        <div class="user-type-option">
+                            <input type="radio" id="type-fornecedor" name="user_type" value="fornecedor" class="user-type-input">
+                            <label for="type-fornecedor" class="user-type-label">Fornecedor</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-section">
@@ -71,11 +86,11 @@
                     Entrar no Sistema
                 </button>
                 <div id="submit-help" class="field-help" style="text-align: center;">
-                    Clique para acessar sua área do fornecedor
+                    Clique para acessar sua conta
                 </div>
             </form>
 
-            <a href="#" 
+            <a href="recuperar_senha.html" 
                class="forgot-password"
                aria-describedby="forgot-help">
                 Esqueci minha senha
@@ -85,6 +100,19 @@
             </div>
         </fieldset>
     </main>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta é a página de login. Selecione se você é um morador ou um fornecedor, e preencha seu e-mail e senha para acessar sua conta.</p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

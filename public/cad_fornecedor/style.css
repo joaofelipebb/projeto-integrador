@@ -339,3 +339,89 @@ textarea.input-field {
         animation: none !important;
     }
 }
+
+/* CSS para o estilo da caixa de acessibilidade */
+.acessibility-box {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.acessibility-toggle-btn {
+    background-color: #004085;
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acessibility-toggle-btn:hover {
+    background-color: #002752;
+}
+
+.acessibility-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    right: 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.acessibility-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.acessibility-box.active .acessibility-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Estilo do menu de acessibilidade e da ferramenta de zoom */
+.acessibility-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.acessibility-menu button {
+    background-color: #004085;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.acessibility-menu button:hover,
+.acessibility-menu button:focus {
+    background-color: #002752;
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
+}

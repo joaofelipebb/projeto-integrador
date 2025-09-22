@@ -73,23 +73,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Validação de telefone
     function isValidPhone(phone) {
-        // Aceita números, espaços, hifens e parênteses, com no mínimo 10 dígitos.
-        const phoneRegex = /^(?:(?:\+|00)?(55)\s?)?(?:\(?([1-9][0-9])\)?\s?)?(?:((?:9\d|[2-9])\d{3})-?(\d{4}))$/;
-        return phoneRegex.test(phone.replace(/[^\d]/g, ''));
+        const phoneRegex = /^[\(\)\s\-\+\d]{10,}$/;
+        return phoneRegex.test(phone);
     }
 
     // Validação do formulário no envio
     form.addEventListener('submit', function(e) {
         let isFormValid = true;
 
-        // Validar todos os campos de texto, select, etc.
+        // Validar todos os campos
         inputs.forEach(input => {
             if (!validateField(input)) {
                 isFormValid = false;
             }
         });
 
-        // Validar grupos de radio buttons
+        // Validar grupos de radio
         radioGroups.forEach(group => {
             const radios = group.querySelectorAll('input[type="radio"]');
             const isChecked = Array.from(radios).some(radio => radio.checked);
@@ -102,38 +101,60 @@ document.addEventListener('DOMContentLoaded', function() {
                     errorElement.setAttribute('aria-live', 'assertive');
                 }
                 isFormValid = false;
-            } else {
-                // Limpa o erro se uma opção for selecionada
-                const errorId = group.getAttribute('aria-describedby');
-                const errorElement = document.getElementById(errorId);
-                if (errorElement) {
-                    errorElement.textContent = '';
-                }
             }
         });
 
         if (!isFormValid) {
             e.preventDefault();
-            // Focar no primeiro campo com erro para facilitar a correção
-            const firstError = document.querySelector('[aria-invalid="true"], .error-message:not(:empty)');
+            // Focar no primeiro campo com erro
+            const firstError = document.querySelector('[aria-invalid="true"]');
             if (firstError) {
-                const fieldId = firstError.id.replace('-error', '');
-                const fieldToFocus = document.getElementById(fieldId) || firstError.closest('.field-group').querySelector('input, select');
-                if(fieldToFocus) {
-                    fieldToFocus.focus();
-                }
+                firstError.focus();
             }
-        } else {
-            // Se o formulário for válido, você pode adicionar uma mensagem de sucesso aqui.
-            alert('Cadastro realizado com sucesso!');
         }
     });
 
     // Melhorias de navegação por teclado
     document.addEventListener('keydown', function(e) {
-        // Esc para limpar o campo focado
+        // Esc para limpar campo focado
         if (e.key === 'Escape' && document.activeElement.classList.contains('form-input')) {
             document.activeElement.value = '';
         }
+    });
+
+    // Anunciar mudanças importantes para leitores de tela
+    const submitButton = document.querySelector('.submit-button');
+    submitButton.addEventListener('click', function() {
+        this.setAttribute('aria-pressed', 'true');
+        setTimeout(() => {
+            this.removeAttribute('aria-pressed');
+        }, 100);
+    });
+
+    // JavaScript para a funcionalidade de acessibilidade
+    const acessibilityBox = document.getElementById("acessibilityBox");
+    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+    let zoomLevel = 1.0;
+
+    function adjustZoom(factor) {
+        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+        document.body.style.fontSize = `${zoomLevel * 100}%`;
+    }
+
+    toggleButton.addEventListener("click", function() {
+        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+        this.setAttribute("aria-expanded", !isExpanded);
+        acessibilityBox.classList.toggle("active");
+    });
+
+    zoomInBtn.addEventListener("click", function() {
+        adjustZoom(0.2);
+    });
+
+    zoomOutBtn.addEventListener("click", function() {
+        adjustZoom(-0.2);
     });
 });

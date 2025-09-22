@@ -14,6 +14,7 @@ body {
     padding: 20px;
     color: #212529;
     box-sizing: border-box;
+    position: relative;
 }
 
 /* Skip link para navegação por teclado */
@@ -27,6 +28,7 @@ body {
     text-decoration: none;
     border-radius: 4px;
     z-index: 1000;
+    transition: top 0.3s ease;
 }
 
 .skip-link:focus {
@@ -114,6 +116,50 @@ label {
     font-weight: bold;
     color: #212529;
     font-size: 14px;
+}
+
+/* Estilo da caixa de seleção de tipo de usuário */
+.user-type-section {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.user-type-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.user-type-option {
+    flex-grow: 1;
+}
+
+.user-type-label {
+    display: block;
+    background-color: #e6f3ff;
+    border: 2px solid #004085;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.user-type-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.user-type-input:checked + .user-type-label {
+    background-color: #004085;
+    color: #ffffff;
+}
+
+.user-type-input:focus + .user-type-label {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
 }
 
 .input-field {
@@ -233,6 +279,71 @@ label {
     margin-top: 15px;
     font-style: italic;
     text-align: left;
+}
+
+/* Estilo do menu de acessibilidade e da ferramenta de zoom */
+.acessibility-box {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.acessibility-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.acessibility-menu button {
+    background-color: #004085;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.acessibility-menu button:hover,
+.acessibility-menu button:focus {
+    background-color: #002752;
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.acessibility-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    right: 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.acessibility-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.acessibility-box.active .acessibility-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
 }
 
 /* Responsividade melhorada */
