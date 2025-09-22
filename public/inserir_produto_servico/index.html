@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inserir Produto ou Serviço - Sistema Acessível</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <h1>Sistema de Cadastro de Produtos e Serviços</h1>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="#" class="back-link" aria-label="Voltar para a página anterior">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
+        <form method="POST" novalidate>
+            <fieldset>
+                <legend>Cadastro de Produto ou Serviço</legend>
+
+                <div class="user-info" role="region" aria-label="Informações do prestador atual">
+                    <h2>Dados do Prestador</h2>
+                    <p><strong>Nome:</strong> João Silva Serviços Ltda</p>
+                    <p><strong>Email:</strong> joao@servicosltda.com</p>
+                    <p><strong>Tipo:</strong> Consultoria em TI</p>
+                </div>
+
+                <div class="form-section">
+                    <div class="input-container">
+                        <label for="produto_servico" class="input-label required">Nome do Produto ou Serviço</label>
+                        <input type="text" 
+                               name="produto_servico" 
+                               id="produto_servico"
+                               class="input-field" 
+                               required 
+                               aria-describedby="produto-help"
+                               maxlength="100">
+                        <div id="produto-help" class="field-help">
+                            Campo obrigatório. Digite o nome do produto ou serviço (máximo 100 caracteres).
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label for="valor" class="input-label required">Valor (R$)</label>
+                        <input type="text" 
+                               name="valor" 
+                               id="valor"
+                               class="input-field" 
+                               required 
+                               aria-describedby="valor-help"
+                               pattern="^\d+([.,]\d{2})?$"
+                               title="Digite um valor válido (ex: 100,00 ou 100.00)">
+                        <div id="valor-help" class="field-help">
+                            Campo obrigatório. Digite o valor no formato 00,00 ou 00.00
+                        </div>
+                    </div>
+                </div>
+
+                <p class="required-note">
+                    <strong>Campos marcados com (*) são obrigatórios.</strong>
+                </p>
+
+                <button type="submit" 
+                        name="submit" 
+                        class="submit-btn"
+                        aria-describedby="submit-help">
+                    Salvar Produto/Serviço
+                </button>
+                <div id="submit-help" class="field-help" style="text-align: center;">
+                    Clique para salvar o produto ou serviço no sistema.
+                </div>
+            </fieldset>
+
+            <div role="status" aria-live="polite" id="feedback-area">
+                </div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

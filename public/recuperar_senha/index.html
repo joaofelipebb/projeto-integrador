@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - Sistema de Condomínio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <header role="banner">
+        <nav aria-label="Navegação principal" role="navigation">
+            <a class="back-link" href="#" onclick="alert('Link para a página inicial'); return false;">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container" role="main">
+        <form method="post" action="" novalidate aria-label="Formulário de recuperação de senha">
+            <fieldset>
+                <legend>Recuperar Senha</legend>
+                <p class="page-description">
+                    Preencha os dados abaixo para recuperar o acesso à sua conta. 
+                    Todos os campos marcados com * são obrigatórios.
+                </p>
+
+                <div class="form-group">
+                    <label for="tipo_usuario" class="required">Tipo de usuário</label>
+                    <select 
+                        name="tipo_usuario" 
+                        id="tipo_usuario"
+                        required 
+                        aria-describedby="tipo_usuario_help"
+                    >
+                        <option value="" disabled selected>Selecione o tipo de usuário</option>
+                        <option value="morador">Morador</option>
+                        <option value="prestador">Fornecedor</option>
+                    </select>
+                    <div id="tipo_usuario_help" class="help-text">
+                        Escolha se você é morador do condomínio ou um fornecedor de serviços
+                    </div>
+                    <div id="tipo_usuario_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email"
+                        required
+                        aria-describedby="email_help"
+                        autocomplete="email"
+                    >
+                    <div id="email_help" class="help-text">
+                        Digite o e-mail cadastrado no sistema
+                    </div>
+                    <div id="email_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group hidden-accessible" id="data_nascimento_group">
+                    <label for="data_nascimento" id="data_nascimento_label">Data de nascimento</label>
+                    <input 
+                        type="date" 
+                        name="data_nascimento" 
+                        id="data_nascimento"
+                        aria-describedby="data_nascimento_help"
+                        autocomplete="bday"
+                        aria-hidden="true"
+                    >
+                    <div id="data_nascimento_help" class="help-text">
+                        Campo obrigatório apenas para moradores
+                    </div>
+                    <div id="data_nascimento_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="ultimos_4_digitos_telefone" class="required">Últimos 4 dígitos do telefone</label>
+                    <input 
+                        type="text" 
+                        name="ultimos_4_digitos_telefone" 
+                        id="ultimos_4_digitos_telefone"
+                        required 
+                        pattern="[0-9]{4}" 
+                        maxlength="4"
+                        minlength="4"
+                        title="Informe exatamente 4 dígitos numéricos"
+                        aria-describedby="telefone_help"
+                        autocomplete="tel"
+                    >
+                    <div id="telefone_help" class="help-text">
+                        Digite apenas os 4 últimos números do seu telefone cadastrado
+                    </div>
+                    <div id="ultimos_4_digitos_telefone_error" class="message error" style="display: none;" role="alert"></div>
+                </div>
+
+                <button 
+                    class="submit-btn" 
+                    type="submit"
+                    aria-describedby="submit_help"
+                >
+                    Verificar Informações
+                </button>
+                <div id="submit_help" class="help-text" style="text-align: center; margin-top: 0.5rem;">
+                    Clique para validar os dados informados e prosseguir
+                </div>
+            </fieldset>
+        </form>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>

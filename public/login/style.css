@@ -1,0 +1,413 @@
+/* Reset e configurações base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: #212529;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Skip link para navegação por teclado */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Header com navegação */
+header {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 20px;
+}
+
+.back-link {
+    color: #004085;
+    text-decoration: underline;
+    font-weight: bold;
+    background-color: #e6f3ff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 2px solid #004085;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.back-link:hover, 
+.back-link:focus {
+    background-color: #004085;
+    color: #ffffff;
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+/* Título principal oculto para leitores de tela */
+.sr-only {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Estilos dos fieldsets e legendas */
+fieldset {
+    border: 2px solid #004085;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 0;
+}
+
+legend {
+    background-color: #004085;
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+}
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+.input-container {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #212529;
+    font-size: 14px;
+}
+
+/* Estilo da caixa de seleção de tipo de usuário */
+.user-type-section {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.user-type-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.user-type-option {
+    flex-grow: 1;
+}
+
+.user-type-label {
+    display: block;
+    background-color: #e6f3ff;
+    border: 2px solid #004085;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.user-type-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.user-type-input:checked + .user-type-label {
+    background-color: #004085;
+    color: #ffffff;
+}
+
+.user-type-input:focus + .user-type-label {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 8px 8px 8px;
+    border: 2px solid #6c757d;
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #004085;
+    box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
+}
+
+.input-field:invalid {
+    border-color: #dc3545;
+}
+
+.input-field:invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+}
+
+/* Indicadores visuais para campos obrigatórios */
+.required::after {
+    content: " *";
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.field-help {
+    color: #6c757d;
+    font-size: 0.85em;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: #004085;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #002752;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    color: #004085;
+    text-decoration: underline;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.forgot-password:hover,
+.forgot-password:focus {
+    color: #002752;
+    text-decoration: none;
+    outline: none;
+    background-color: rgba(0, 64, 133, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.error-message {
+    color: #dc3545;
+    background-color: #fff3f3;
+    border: 2px solid #dc3545;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.success-message {
+    color: #198754;
+    background-color: #f0fff3;
+    border: 2px solid #198754;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.required-note {
+    color: #6c757d;
+    font-size: 0.9em;
+    margin-top: 15px;
+    font-style: italic;
+    text-align: left;
+}
+
+/* Estilo do menu de acessibilidade e da ferramenta de zoom */
+.acessibility-box {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.acessibility-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.acessibility-menu button {
+    background-color: #004085;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.acessibility-menu button:hover,
+.acessibility-menu button:focus {
+    background-color: #002752;
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.acessibility-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    right: 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.acessibility-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.acessibility-box.active .acessibility-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Responsividade melhorada */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 25px;
+        margin: 10px;
+    }
+    
+    legend {
+        font-size: 1rem;
+        padding: 10px 16px;
+    }
+    
+    .input-field,
+    .submit-btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* Alto contraste para usuários com baixa visão */
+@media (prefers-contrast: high) {
+    body {
+        background-color: #ffffff;
+    }
+    
+    .container {
+        background-color: #ffffff;
+        border: 3px solid #000000;
+    }
+    
+    .login-title {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #000000;
+    }
+    
+    .input-field {
+        border-color: #000000;
+    }
+    
+    .submit-btn,
+    .back-btn {
+        background-color: #000000;
+        border-color: #000000;
+    }
+}
+
+/* Redução de movimento para usuários sensíveis */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Estados de loading */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.loading .submit-btn::after {
+    content: " ...";
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Cadastro - CONDOSERVIÇOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#" class="nav-link" aria-label="Voltar para a página inicial">Voltar</a>
+
+<div class="card-container">
+    <header class="card-header">
+        <h1 id="user-name">Bem-vindo, Carregando...</h1>
+        <p id="user-email" class="user-email"><strong>Email:</strong> Carregando...</p>
+    </header>
+
+    <div id="mensagem" class="status-message" role="status" aria-live="polite"></div>
+
+    <form id="updateForm" class="form-grid" autocomplete="on">
+        <fieldset class="form-fieldset">
+            <legend class="form-legend">Atualizar Cadastro</legend>
+
+            <div class="input-group">
+                <input type="text" id="nome" name="nome" class="input-field" placeholder=" " required aria-required="true" aria-describedby="nome-help">
+                <label for="nome" class="input-label">Nome Completo</label>
+                <span id="nome-help" class="sr-only">Este campo é obrigatório para atualização do cadastro.</span>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" name="email" class="input-field" placeholder=" " required aria-required="true" aria-describedby="email-help">
+                <label for="email" class="input-label">Email</label>
+                <span id="email-help" class="sr-only">Este campo é obrigatório e deve ser um e-mail válido.</span>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="senha" name="senha" class="input-field" placeholder=" " aria-describedby="senha-help">
+                <label for="senha" class="input-label">Nova Senha (deixe em branco para não alterar)</label>
+                <span id="senha-help" class="sr-only">Preencha apenas se desejar alterar sua senha atual.</span>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="telefone" name="telefone" class="input-field" placeholder=" " required aria-required="true" inputmode="tel">
+                <label for="telefone" class="input-label">Telefone</label>
+            </div>
+
+            <div class="input-group">
+                <input type="date" id="data_nascimento" name="data_nascimento" class="input-field" placeholder=" " required aria-required="true">
+                <label for="data_nascimento" class="input-label">Data de Nascimento</label>
+                <span class="calendar-hitbox" aria-hidden="true"></span>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="cidade" name="cidade" class="input-field" placeholder=" " required aria-required="true">
+                <label for="cidade" class="input-label">Cidade</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="estado" name="estado" class="input-field" placeholder=" " required aria-required="true">
+                <label for="estado" class="input-label">Estado</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="endereco" name="endereco" class="input-field" placeholder=" " required aria-required="true">
+                <label for="endereco" class="input-label">Endereço</label>
+            </div>
+            
+            <button type="submit" id="submit" class="submit-button">Atualizar<span class="sr-only"> suas informações</span></button>
+        </fieldset>
+    </form>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
