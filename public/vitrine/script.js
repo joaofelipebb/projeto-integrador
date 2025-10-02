@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Dados dos produtos/prestadores
+document.addEventListener("DOMContentLoaded", function() {
+    // Dados dos prestadores de serviço
     const produtos = [
         {
           nome: "João Silva",
@@ -32,34 +32,51 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const lista = document.getElementById("produtos-lista");
 
-    // Verifica se a lista de produtos existe na página antes de continuar
-    if (lista) {
-        produtos.forEach(prod => {
-            const card = document.createElement("div");
-            card.className = "produto-card";
-            card.innerHTML = `
-              <div>
-                  <h4>${prod.subcategoria}</h4>
-                  <p><strong>Prestador:</strong> ${prod.nome}</p>
-                  <p><strong>Contato:</strong> ${prod.telefone} | ${prod.email}</p>
-                  <p><strong>Categoria:</strong> ${prod.categoria}</p>
-                  <p><strong>Valor:</strong> ${prod.valor}</p>
-                  <p><strong>Avaliação:</strong> ⭐ ${prod.avaliacao}</p>
-              </div>
-              <button class="action-btn">Entrar em Contato</button>
-            `;
-            lista.appendChild(card);
-        });
+    // Cria e insere os cards na página
+    produtos.forEach(prod => {
+        const card = document.createElement("div");
+        card.className = "produto-card";
+        
+        const buttonText = `Entrar em contato com ${prod.nome}, prestador de ${prod.subcategoria}`;
+        
+        card.innerHTML = `
+          <div>
+              <h4>${prod.subcategoria}</h4>
+              <p><strong>Prestador:</strong> ${prod.nome}</p>
+              <p><strong>Contato:</strong> ${prod.telefone} | ${prod.email}</p>
+              <p><strong>Categoria:</strong> ${prod.categoria}</p>
+              <p><strong>Valor:</strong> ${prod.valor}</p>
+              <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${prod.avaliacao} de 5 estrelas">⭐</span> ${prod.avaliacao}</p>
+          </div>
+          <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
+        `;
+        lista.appendChild(card);
+    });
+
+    // --- Funcionalidade de Acessibilidade ---
+    const acessibilityBox = document.getElementById("acessibilityBox");
+    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+    let zoomLevel = 1.0;
+
+    function adjustZoom(factor) {
+        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+        document.body.style.fontSize = `${zoomLevel * 100}%`;
     }
-    
-    // Adiciona funcionalidade ao link "Voltar"
-    const backLink = document.querySelector('.back-link');
-    if (backLink) {
-        backLink.addEventListener('click', function(e) {
-            e.preventDefault(); // Impede a navegação padrão do link
-            alert('Link para painel de controle');
-            // Em uma aplicação real, você usaria:
-            // window.location.href = '/dashboard.html';
-        });
-    }
+
+    toggleButton.addEventListener("click", function() {
+        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+        this.setAttribute("aria-expanded", !isExpanded);
+        acessibilityBox.classList.toggle("active");
+    });
+
+    zoomInBtn.addEventListener("click", function() {
+        adjustZoom(0.2);
+    });
+
+    zoomOutBtn.addEventListener("click", function() {
+        adjustZoom(-0.2);
+    });
 });

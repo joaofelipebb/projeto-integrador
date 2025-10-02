@@ -8,7 +8,7 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-    
+
     <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
 
     <header role="banner">
@@ -24,16 +24,17 @@
             <fieldset>
                 <legend>Recuperar Senha</legend>
                 <p class="page-description">
-                    Preencha os dados abaixo para recuperar o acesso à sua conta. 
+                    Preencha os dados abaixo para recuperar o acesso à sua conta.
                     Todos os campos marcados com * são obrigatórios.
                 </p>
 
                 <div class="form-group">
                     <label for="tipo_usuario" class="required">Tipo de usuário</label>
-                    <select 
-                        name="tipo_usuario" 
+                    <select
+                        name="tipo_usuario"
                         id="tipo_usuario"
-                        required 
+                        required
+                        onchange="toggleDataNascimento()"
                         aria-describedby="tipo_usuario_help"
                     >
                         <option value="" disabled selected>Selecione o tipo de usuário</option>
@@ -48,9 +49,9 @@
 
                 <div class="form-group">
                     <label for="email" class="required">E-mail</label>
-                    <input 
-                        type="email" 
-                        name="email" 
+                    <input
+                        type="email"
+                        name="email"
                         id="email"
                         required
                         aria-describedby="email_help"
@@ -64,9 +65,9 @@
 
                 <div class="form-group hidden-accessible" id="data_nascimento_group">
                     <label for="data_nascimento" id="data_nascimento_label">Data de nascimento</label>
-                    <input 
-                        type="date" 
-                        name="data_nascimento" 
+                    <input
+                        type="date"
+                        name="data_nascimento"
                         id="data_nascimento"
                         aria-describedby="data_nascimento_help"
                         autocomplete="bday"
@@ -80,12 +81,12 @@
 
                 <div class="form-group">
                     <label for="ultimos_4_digitos_telefone" class="required">Últimos 4 dígitos do telefone</label>
-                    <input 
-                        type="text" 
-                        name="ultimos_4_digitos_telefone" 
+                    <input
+                        type="text"
+                        name="ultimos_4_digitos_telefone"
                         id="ultimos_4_digitos_telefone"
-                        required 
-                        pattern="[0-9]{4}" 
+                        required
+                        pattern="[0-9]{4}"
                         maxlength="4"
                         minlength="4"
                         title="Informe exatamente 4 dígitos numéricos"
@@ -98,8 +99,8 @@
                     <div id="ultimos_4_digitos_telefone_error" class="message error" style="display: none;" role="alert"></div>
                 </div>
 
-                <button 
-                    class="submit-btn" 
+                <button
+                    class="submit-btn"
                     type="submit"
                     aria-describedby="submit_help"
                 >
@@ -111,7 +112,20 @@
             </fieldset>
         </form>
     </main>
-    
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é um formulário de recuperação de senha. O usuário deve selecionar seu tipo de perfil, inserir o e-mail, data de nascimento (se for morador) e os últimos quatro dígitos do telefone para verificar sua identidade e recuperar o acesso à conta.</p>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

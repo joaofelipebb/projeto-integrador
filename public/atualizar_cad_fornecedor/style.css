@@ -1,172 +1,300 @@
-:root {
-    --primary-color: #1a73e8;
-    --secondary-color: #5f6368;
-    --background-color: #f0f2f5;
-    --card-background: #ffffff;
-    --border-color: #dadce0;
-    --shadow-color: rgba(60, 64, 67, 0.15);
+* {
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
-
 body {
-    font-family: 'Roboto', sans-serif;
-    background-color: var(--background-color);
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
     margin: 0;
     padding: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    color: #212121;
+    color: #212529;
+}
+    
+/* Skip link para navegação por teclado */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
 }
 
-.btn-back {
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Header com navegação */
+header {
     position: absolute;
     top: 20px;
     left: 20px;
-    padding: 10px 15px;
+    padding: 20px;
+}
+
+.back-link {
+    color: #004085;
+    text-decoration: underline;
+    font-weight: bold;
+    background-color: #e6f3ff;
+    padding: 10px 16px;
     border-radius: 8px;
-    background-color: var(--card-background);
-    color: var(--primary-color);
-    text-decoration: none;
-    font-weight: 500;
-    box-shadow: 0 1px 3px var(--shadow-color);
-    transition: background-color 0.3s, box-shadow 0.3s;
+    border: 2px solid #004085;
+    transition: all 0.3s ease;
+    display: inline-block;
 }
 
-.btn-back:hover {
-    background-color: #e8f0fe;
-    box-shadow: 0 2px 6px var(--shadow-color);
+.back-link:hover, 
+.back-link:focus {
+    background-color: #004085;
+    color: #ffffff;
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
 }
 
-.box {
-    background-color: var(--card-background);
+.container {
+    background-color: #ffffff;
     padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px var(--shadow-color);
+    border-radius: 20px;
     width: 90%;
     max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid #dee2e6;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-weight: 700;
-    color: var(--secondary-color);
-    margin: 0;
-    font-size: 28px;
-}
-
-#user-email {
-    color: var(--secondary-color);
-    font-size: 14px;
-    margin-top: 5px;
-}
-
-.mensagem {
-    text-align: center;
-    font-weight: 500;
-    margin-bottom: 20px;
-    padding: 10px;
-    border-radius: 6px;
-}
-
+/* Estilos dos fieldsets e legendas */
 fieldset {
-    border: 1px solid var(--border-color);
+    border: 2px solid #004085;
     border-radius: 8px;
     padding: 20px;
     margin: 0;
 }
 
 legend {
-    color: var(--primary-color);
-    font-weight: 500;
-    padding: 0 10px;
-    font-size: 18px;
-    text-align: left;
-}
-
-.info {
-    background-color: #f1f8ff;
-    padding: 15px;
+    background-color: #004085;
+    color: #ffffff;
+    padding: 12px 20px;
     border-radius: 8px;
-    margin-bottom: 20px;
-    color: #333;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
 }
 
-/* ====== INPUTS com rótulo flutuante ====== */
-.inputBox {
-    position: relative;
+.user-info {
+    background-color: #e6f3ff;
+    padding: 18px;
+    border-radius: 8px;
     margin-bottom: 25px;
-    padding-top: 6px;
+    color: #212529;
+    border: 2px solid #004085;
 }
 
-.inputUser {
+.user-info h2 {
+    font-size: 1.1em;
+    margin: 0 0 8px 0;
+    font-weight: bold;
+    color: #004085;
+}
+
+.user-info p {
+    margin: 8px 0;
+    color: #212529;
+}
+
+/* Mensagens de status */
+.mensagem {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+}
+
+.success-message {
+    background-color: #f0fff3;
+    color: #198754;
+    border-color: #198754;
+}
+
+.error-message {
+    background-color: #fff3f3;
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+/* Campos de input */
+.input-container {
+    margin-top: 25px;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #212529;
+    font-size: 14px;
+}
+
+.input-field {
     width: 100%;
-    padding: 16px 0 10px;
-    border: none;
-    border-bottom: 1px solid var(--border-color);
-    background: transparent;
+    padding: 12px 8px 8px 8px;
+    border: 2px solid #6c757d;
+    border-radius: 4px;
     font-size: 16px;
-    color: #212121;
-    transition: border-bottom-color 0.2s ease;
+    background-color: #ffffff;
+    color: #212529;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
 }
 
-.inputUser:focus {
+.input-field:focus {
     outline: none;
-    border-bottom-color: var(--primary-color);
-    box-shadow: 0 1px 0 0 var(--primary-color);
+    border-color: #004085;
+    box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.25);
 }
 
-.labelinput {
-    position: absolute;
-    left: 0;
-    top: 16px;
-    line-height: 1;
-    color: var(--secondary-color);
-    pointer-events: none;
-    transition: transform 0.2s ease, font-size 0.2s ease, color 0.2s ease, top 0.2s ease;
-    background: transparent;
+.input-field:invalid {
+    border-color: #dc3545;
 }
 
-.inputUser:focus + .labelinput,
-.inputUser:not(:placeholder-shown) + .labelinput {
-    top: -2px;
-    transform: translateY(-4px);
-    font-size: 12px;
-    color: var(--primary-color);
+.input-field:invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
 }
 
-textarea.inputUser {
-    resize: vertical;
-}
-
-.btn-submit {
+.submit-btn {
     width: 100%;
-    padding: 15px;
-    background-color: var(--primary-color);
+    padding: 16px;
+    background-color: #004085;
     color: white;
+    font-size: 18px;
+    font-weight: bold;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
-    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.3s, box-shadow 0.3s;
+    margin-top: 30px;
+    transition: all 0.3s ease;
 }
 
-.btn-submit:hover {
-    background-color: #1558b9;
-    box-shadow: 0 2px 6px var(--shadow-color);
+.submit-btn:hover {
+    background-color: #002752;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
 }
 
 /* Acessibilidade extra */
-.inputUser:focus {
-    outline: 2px solid transparent;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* CSS para o estilo da caixa de acessibilidade */
+.acessibility-box {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.acessibility-toggle-btn {
+    background-color: #004085;
+    border: none;
+    color: white;
+    font-size: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acessibility-toggle-btn:hover {
+    background-color: #002752;
+}
+
+.acessibility-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    right: 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.acessibility-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.acessibility-box.active .acessibility-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+/* Novo: Estilo do menu de acessibilidade e da ferramenta de zoom */
+.acessibility-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.acessibility-menu button {
+    background-color: #004085;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.acessibility-menu button:hover,
+.acessibility-menu button:focus {
+    background-color: #002752;
+    outline: 2px solid #ffd700;
     outline-offset: 2px;
 }

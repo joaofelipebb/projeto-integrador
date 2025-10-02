@@ -1,101 +1,103 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('updateForm');
     const mensagemDiv = document.getElementById('mensagem');
-    const dateHitboxes = document.querySelectorAll('.calendar-hitbox');
 
-    // Abre o seletor de datas ao clicar na área do ícone (compatibilidade extra)
-    dateHitboxes.forEach(h => {
-        // Encontra o input de data associado
-        const input = h.closest('.input-group').querySelector('input[type="date"]');
-        if (input) {
-            h.addEventListener('click', () => {
-                // Tenta abrir o seletor de data nativo do navegador
-                try {
-                    input.showPicker();
-                } catch (error) {
-                    console.info("Navegador não suporta showPicker(). O clique padrão funcionará.");
-                }
-            });
-        }
-    });
-
-    // Função para exibir mensagens de status para o usuário
     const showMessage = (message, isError = false) => {
         mensagemDiv.textContent = message;
-        mensagemDiv.style.backgroundColor = isError ? '#fbe5e5' : '#e8f5e9';
-        mensagemDiv.style.color = isError ? '#c0392b' : '#388e3c';
-        mensagemDiv.style.display = 'block'; // Mostra a mensagem
+        mensagemDiv.classList.add(isError ? 'error-message' : 'success-message');
+        mensagemDiv.classList.remove(isError ? 'success-message' : 'error-message');
     };
 
-    // Função para buscar os dados do usuário na API
     const fetchUserData = async () => {
         try {
-            const response = await fetch('/api/usuario');
-            if (!response.ok) {
-                if (response.status === 401) {
-                    throw new Error("Não autorizado. Por favor, faça login.");
-                }
-                throw new Error("Erro ao buscar seus dados.");
-            }
-            const data = await response.json();
+            // Simulação de dados do usuário para preencher o formulário
+            const data = {
+                nome_completo: "João Silva",
+                email: "joao.silva@condo.com",
+                senha: "senha_segura123", // Em um cenário real, a senha não seria pré-preenchida
+                telefone: "(11) 99876-5432",
+                data_nascimento: "1990-05-20",
+                condominio: "Condomínio Exemplo",
+                rua: "Rua das Rosas",
+                numero_casa: "456"
+            };
             
-            // Preenche os dados no cabeçalho e no formulário
-            document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome || "Usuário"}`;
+            document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_completo}!`;
             document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
-            document.getElementById('nome').value = data.nome || "";
+            document.getElementById('nome').value = data.nome_completo || "";
             document.getElementById('email').value = data.email || "";
+            document.getElementById('senha').value = data.senha || "";
             document.getElementById('telefone').value = data.telefone || "";
             document.getElementById('data_nascimento').value = data.data_nascimento || "";
-            document.getElementById('cidade').value = data.cidade || "";
-            document.getElementById('estado').value = data.estado || "";
-            document.getElementById('endereco').value = data.endereco || "";
-            
-            // **IMPORTANTE:** Nunca preencha o campo de senha com dados vindos da API por segurança.
-            // O campo serve apenas para o usuário digitar uma *nova* senha.
-            
+            document.getElementById('condominio').value = data.condominio || "";
+            document.getElementById('rua').value = data.rua || "";
+            document.getElementById('numero_casa').value = data.numero_casa || "";
+
         } catch (error) {
             console.error('Erro:', error);
             showMessage(error.message, true);
         }
     };
 
-    // Função para enviar os dados atualizados para a API
     const handleFormSubmit = async (event) => {
         event.preventDefault();
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
-        // **MELHORIA:** Só incluir a senha no envio se o usuário tiver digitado algo.
-        if (!data.senha) {
-            delete data.senha;
+        // Simulação de validação e envio
+        let isFormValid = true;
+        for (const key in data) {
+            if (form.elements[key].required && !data[key]) {
+                isFormValid = false;
+                break;
+            }
+        }
+        if (!isFormValid) {
+            showMessage('Por favor, preencha todos os campos obrigatórios.', true);
+            return;
         }
 
         try {
-            const response = await fetch('/api/usuario', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            });
+            // Simulação de sucesso
+            const result = { message: 'Atualizado com sucesso!' };
+            
+            showMessage(result.message);
+            document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome}!`;
+            document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
 
-            const result = await response.json();
-
-            if (response.ok) {
-                showMessage(result.message || 'Dados atualizados com sucesso!');
-                // Atualiza o cabeçalho com os novos dados
-                document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome}`;
-                document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
-                document.getElementById('senha').value = ''; // Limpa o campo de senha
-            } else {
-                throw new Error(result.message || 'Ocorreu um erro ao atualizar.');
-            }
         } catch (error) {
             console.error('Erro:', error);
-            showMessage(error.message, true);
+            showMessage('Erro ao conectar com o servidor.', true);
         }
     };
 
     form.addEventListener('submit', handleFormSubmit);
-    
-    // Inicia o processo buscando os dados do usuário
     fetchUserData();
+    
+    // JavaScript para a funcionalidade de acessibilidade
+    const acessibilityBox = document.getElementById("acessibilityBox");
+    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+    let zoomLevel = 1.0;
+
+    function adjustZoom(factor) {
+        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+        document.body.style.fontSize = `${zoomLevel * 100}%`;
+    }
+
+    toggleButton.addEventListener("click", function() {
+        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+        this.setAttribute("aria-expanded", !isExpanded);
+        acessibilityBox.classList.toggle("active");
+    });
+
+    zoomInBtn.addEventListener("click", function() {
+        adjustZoom(0.2);
+    });
+
+    zoomOutBtn.addEventListener("click", function() {
+        adjustZoom(-0.2);
+    });
 });

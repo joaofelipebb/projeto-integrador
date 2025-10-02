@@ -11,67 +11,86 @@
 </head>
 <body>
 
-<a href="#" class="nav-link" aria-label="Voltar para a página inicial">Voltar</a>
+<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+<header role="banner">
+    <nav role="navigation" aria-label="Navegação principal">
+        <a href="#" class="back-link" aria-label="Voltar para a página inicial" onclick="alert('Link para página inicial'); return false;">
+            ← Voltar
+        </a>
+    </nav>
+</header>
 
-<div class="card-container">
-    <header class="card-header">
-        <h1 id="user-name">Bem-vindo, Carregando...</h1>
-        <p id="user-email" class="user-email"><strong>Email:</strong> Carregando...</p>
-    </header>
+<main id="main-content" class="container">
+    <form id="updateForm" autocomplete="on">
+        <fieldset>
+            <legend>Atualizar Cadastro - Morador</legend>
+            
+            <div class="user-info">
+                <h2 id="user-name">Bem-vindo, Carregando...</h2>
+                <p id="user-email"><strong>Email:</strong> Carregando...</p>
+            </div>
 
-    <div id="mensagem" class="status-message" role="status" aria-live="polite"></div>
+            <div id="mensagem" class="status-message" role="status" aria-live="polite"></div>
 
-    <form id="updateForm" class="form-grid" autocomplete="on">
-        <fieldset class="form-fieldset">
-            <legend class="form-legend">Atualizar Cadastro</legend>
-
-            <div class="input-group">
-                <input type="text" id="nome" name="nome" class="input-field" placeholder=" " required aria-required="true" aria-describedby="nome-help">
+            <div class="input-container">
                 <label for="nome" class="input-label">Nome Completo</label>
-                <span id="nome-help" class="sr-only">Este campo é obrigatório para atualização do cadastro.</span>
+                <input type="text" id="nome" name="nome" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="email" id="email" name="email" class="input-field" placeholder=" " required aria-required="true" aria-describedby="email-help">
+            <div class="input-container">
                 <label for="email" class="input-label">Email</label>
-                <span id="email-help" class="sr-only">Este campo é obrigatório e deve ser um e-mail válido.</span>
+                <input type="email" id="email" name="email" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="password" id="senha" name="senha" class="input-field" placeholder=" " aria-describedby="senha-help">
-                <label for="senha" class="input-label">Nova Senha (deixe em branco para não alterar)</label>
-                <span id="senha-help" class="sr-only">Preencha apenas se desejar alterar sua senha atual.</span>
+            <div class="input-container">
+                <label for="senha" class="input-label">Senha de Acesso</label>
+                <input type="password" id="senha" name="senha" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="text" id="telefone" name="telefone" class="input-field" placeholder=" " required aria-required="true" inputmode="tel">
+            <div class="input-container">
                 <label for="telefone" class="input-label">Telefone</label>
+                <input type="text" id="telefone" name="telefone" class="input-field" required aria-required="true" inputmode="tel">
             </div>
 
-            <div class="input-group">
-                <input type="date" id="data_nascimento" name="data_nascimento" class="input-field" placeholder=" " required aria-required="true">
+            <div class="input-container">
                 <label for="data_nascimento" class="input-label">Data de Nascimento</label>
-                <span class="calendar-hitbox" aria-hidden="true"></span>
+                <input type="date" id="data_nascimento" name="data_nascimento" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="text" id="cidade" name="cidade" class="input-field" placeholder=" " required aria-required="true">
-                <label for="cidade" class="input-label">Cidade</label>
+            <div class="input-container">
+                <label for="condominio" class="input-label">Nome do Condomínio</label>
+                <input type="text" id="condominio" name="condominio" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="text" id="estado" name="estado" class="input-field" placeholder=" " required aria-required="true">
-                <label for="estado" class="input-label">Estado</label>
+            <div class="input-container">
+                <label for="rua" class="input-label">Nome da Rua</label>
+                <input type="text" id="rua" name="rua" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-group">
-                <input type="text" id="endereco" name="endereco" class="input-field" placeholder=" " required aria-required="true">
-                <label for="endereco" class="input-label">Endereço</label>
+            <div class="input-container">
+                <label for="numero_casa" class="input-label">N° da Casa</label>
+                <input type="text" id="numero_casa" name="numero_casa" class="input-field" required aria-required="true">
             </div>
             
-            <button type="submit" id="submit" class="submit-button">Atualizar<span class="sr-only"> suas informações</span></button>
+            <button type="submit" id="submit" class="submit-btn">
+                Atualizar<span class="sr-only"> suas informações</span>
+            </button>
         </fieldset>
     </form>
+</main>
+
+<div class="acessibility-box" id="acessibilityBox">
+    <div class="acessibility-menu">
+        <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+        <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+        <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+            <span aria-hidden="true">💡</span>
+        </button>
+    </div>
+    <div class="acessibility-content" id="acessibility-content">
+        <p>Esta página é um formulário de atualização de cadastro para moradores de condomínios. Ela permite editar informações pessoais, como nome, email, telefone, data de nascimento e dados do condomínio, como nome da rua e número da casa.</p>
+    </div>
 </div>
 
 <script src="script.js"></script>

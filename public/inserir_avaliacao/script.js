@@ -1,73 +1,103 @@
+// JavaScript para melhorar a acessibilidade
 document.addEventListener('DOMContentLoaded', function() {
-    
-    // Funcionalidade do botão "Voltar"
-    const backLink = document.getElementById('back-link');
-    if (backLink) {
-        backLink.addEventListener('click', function(event) {
-            event.preventDefault(); // Impede a navegação padrão do link
-            history.back(); // Retorna para a página anterior no histórico do navegador
-        });
+    // Foco automático no primeiro campo após carregamento
+    const firstInput = document.getElementById('prestador_id');
+    if (firstInput) {
+        firstInput.focus();
     }
 
-    // Manipulação do formulário
-    const form = document.getElementById('evaluation-form');
+    // Validação em tempo real com feedback acessível
+    const form = document.querySelector('form');
     const feedbackArea = document.getElementById('feedback-area');
 
-    if (form) {
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); // Impede o envio padrão do formulário
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validação básica
+        const prestador = document.getElementById('prestador_id').value;
+        const dataInicio = document.getElementById('data_inicio').value;
+        const dataFim = document.getElementById('data_fim').value;
+        const nota = document.querySelector('input[name="nota"]:checked');
 
-            // Limpa mensagens de feedback anteriores
-            feedbackArea.innerHTML = '';
-            feedbackArea.className = '';
+        let errors = [];
 
-            // Validação simples dos campos obrigatórios
-            let isValid = true;
-            const requiredFields = form.querySelectorAll('[required]');
+        if (!prestador) errors.push('Prestador deve ser selecionado');
+        if (!dataInicio) errors.push('Data de início é obrigatória');
+        if (!dataFim) errors.push('Data de término é obrigatória');
+        if (!nota) errors.push('Nota de avaliação é obrigatória');
+
+        if (dataInicio && dataFim && new Date(dataInicio) > new Date(dataFim)) {
+            errors.push('Data de início não pode ser posterior à data de término');
+        }
+
+        if (errors.length > 0) {
+            feedbackArea.innerHTML = `
+                <div class="error-message" role="alert">
+                    <strong>Erros encontrados:</strong>
+                    <ul style="text-align: left; margin: 10px 0;">
+                        ${errors.map(error => `<li>${error}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
             
-            requiredFields.forEach(field => {
-                let hasValue = false;
-                if (field.type === 'radio') {
-                    const radioGroup = document.querySelector(`input[name="${field.name}"]:checked`);
-                    if (radioGroup) {
-                        hasValue = true;
-                    }
-                } else if (field.value.trim() !== '') {
-                    hasValue = true;
-                }
+            // Foca no primeiro campo com erro
+            const firstErrorField = document.getElementById('prestador_id');
+            if (firstErrorField) {
+                firstErrorField.focus();
+                firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        } else {
+            feedbackArea.innerHTML = `
+                <div class="success-message" role="status">
+                    <strong>Avaliação enviada com sucesso!</strong>
+                    <p>Obrigado por compartilhar sua experiência.</p>
+                </div>
+            `;
+        }
+    });
 
-                if (!hasValue) {
-                    isValid = false;
-                    // Adiciona uma indicação visual de erro (opcional)
-                    const parentSection = field.closest('.form-section, .date-field');
-                    if (parentSection) {
-                        parentSection.style.border = '1px solid red';
-                        parentSection.style.borderRadius = '5px';
-                    }
-                } else {
-                     // Remove a indicação de erro se o campo for preenchido
-                    const parentSection = field.closest('.form-section, .date-field');
-                    if (parentSection) {
-                        parentSection.style.border = 'none';
-                    }
-                }
-            });
-
-            if (isValid) {
-                // Se o formulário for válido, exibe uma mensagem de sucesso
-                feedbackArea.textContent = 'Avaliação enviada com sucesso! Obrigado por sua contribuição.';
-                feedbackArea.classList.add('feedback-success');
-                
-                // Aqui você poderia adicionar o código para enviar os dados para um servidor (usando fetch, por exemplo)
-                // Ex: const formData = new FormData(form);
-                // fetch('sua-url-de-envio', { method: 'POST', body: formData });
-                
-                form.reset(); // Limpa o formulário após o envio
-            } else {
-                // Se houver erros, exibe uma mensagem de erro
-                feedbackArea.textContent = 'Por favor, preencha todos os campos obrigatórios (*) antes de enviar.';
-                feedbackArea.classList.add('feedback-error');
+    // Navegação por teclado melhorada para radio buttons
+    const radioButtons = document.querySelectorAll('input[name="nota"]');
+    radioButtons.forEach((radio, index) => {
+        radio.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                const nextIndex = (index + 1) % radioButtons.length;
+                radioButtons[nextIndex].focus();
+                radioButtons[nextIndex].checked = true;
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prevIndex = (index - 1 + radioButtons.length) % radioButtons.length;
+                radioButtons[prevIndex].focus();
+                radioButtons[prevIndex].checked = true;
             }
         });
+    });
+
+    // JavaScript para a funcionalidade de acessibilidade
+    const acessibilityBox = document.getElementById("acessibilityBox");
+    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+    let zoomLevel = 1.0;
+
+    function adjustZoom(factor) {
+        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+        document.body.style.fontSize = `${zoomLevel * 100}%`;
     }
+
+    toggleButton.addEventListener("click", function() {
+        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+        this.setAttribute("aria-expanded", !isExpanded);
+        acessibilityBox.classList.toggle("active");
+    });
+
+    zoomInBtn.addEventListener("click", function() {
+        adjustZoom(0.2);
+    });
+
+    zoomOutBtn.addEventListener("click", function() {
+        adjustZoom(-0.2);
+    });
 });
