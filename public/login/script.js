@@ -159,8 +159,6 @@ document.addEventListener('DOMContentLoaded', function() {
         acessibilityBox.classList.toggle("active");
     });
 
-
-
     zoomInBtn.addEventListener("click", function() {
         adjustZoom(0.2);
     });

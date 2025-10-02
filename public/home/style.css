@@ -3,8 +3,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #ffffff; /* Fundo branco */
-  color: #212529; /* Cor do texto padrão */
+  background-color: #ffffff;
+  color: #212529;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@ body {
   padding: 8px;
   z-index: 1000;
   border-radius: 4px;
-  text-decoration: none;
+  transition: top 0.3s ease;
 }
 .skip-link:focus {
   top: 6px;
@@ -48,14 +48,13 @@ body {
   justify-content: space-around;
   width: 100%;
   max-width: 1200px;
-  padding: 0 20px; /* Adiciona um respiro nas laterais */
 }
 .box {
   width: 45%;
   max-width: 400px;
   padding: 30px;
   border: 2px solid #004085;
-  background-color: #e6f3ff; /* Cor padrão para destaque */
+  background-color: #e6f3ff;
   text-align: center;
   border-radius: 15px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.15);
@@ -72,7 +71,7 @@ body {
   margin: 20px auto;
   padding: 15px;
   background-color: #004085;
-  border-radius: 8px; /* Padrão dos botões */
+  border-radius: 8px;
   text-decoration: none;
   color: #ffffff;
   font-weight: bold;
@@ -98,31 +97,85 @@ body {
   width: 100%;
 }
 
+/* Novo: Estilo do menu de acessibilidade e da ferramenta de zoom */
+.acessibility-box {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 999;
+}
+
+.acessibility-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.acessibility-menu button {
+    background-color: #004085;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.acessibility-menu button:hover,
+.acessibility-menu button:focus {
+    background-color: #002752;
+    outline: 2px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.acessibility-content {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    top: 0;
+    right: 60px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.acessibility-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #343a40;
+}
+
+.acessibility-box.active .acessibility-content {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
-  .header {
-    margin-bottom: 30px;
-  }
-  .header h1 {
-    font-size: 36px;
-  }
-  .header h2 {
-    font-size: 22px;
-  }
   .container {
     flex-direction: column;
     align-items: center;
   }
   .box {
     width: 80%;
-    max-width: 500px; /* Aumenta um pouco para telas de tablet */
-    margin-bottom: 30px;
+    margin-bottom: 20px;
   }
-  .footer {
-    position: static; /* Para não sobrepor o conteúdo em telas pequenas */
-    padding: 20px 0;
+  .header h1 {
+    font-size: 36px;
   }
-  body {
-    height: auto; /* Permite que o body cresça com o conteúdo */
+  .header h2 {
+    font-size: 22px;
   }
 }

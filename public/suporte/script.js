@@ -22,18 +22,20 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Lógica para FAQ (sanfona)
+    // Lógica para FAQ (sanfona/accordion)
     const faqQuestions = document.querySelectorAll('.faq-question');
     faqQuestions.forEach(question => {
         question.addEventListener('click', () => {
-            const expanded = question.getAttribute('aria-expanded') === 'true' || false;
-            question.setAttribute('aria-expanded', !expanded);
+            const isExpanded = question.getAttribute('aria-expanded') === 'true';
+            question.setAttribute('aria-expanded', !isExpanded);
             
             const answer = question.nextElementSibling;
-            if (expanded) {
+            if (isExpanded) {
+                // Colapsa a resposta
                 answer.style.height = '0';
                 answer.style.padding = '0 15px';
             } else {
+                // Expande a resposta
                 answer.style.height = answer.scrollHeight + 'px';
                 answer.style.padding = '15px';
             }
@@ -50,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // JavaScript para a funcionalidade de acessibilidade (Zoom)
+    // JavaScript para a funcionalidade de acessibilidade
     const acessibilityBox = document.getElementById("acessibilityBox");
     const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
     const zoomInBtn = document.getElementById("zoomInBtn");

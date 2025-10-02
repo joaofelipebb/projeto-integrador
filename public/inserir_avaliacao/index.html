@@ -13,14 +13,14 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" id="back-link" aria-label="Voltar para a página anterior">
+            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
                 ← Voltar
             </a>
         </nav>
     </header>
 
     <main id="main-content" class="container">
-        <form id="evaluation-form" action="" method="POST" novalidate>
+        <form action="" method="POST" novalidate>
             <fieldset>
                 <legend>Formulário de Avaliação de Prestador</legend>
             
@@ -31,7 +31,7 @@
                 </div>
 
                 <div class="form-section">
-                    <label for="prestador_id" class="required">Selecione o Prestador (*)</label>
+                    <label for="prestador_id" class="required">Selecione o Prestador</label>
                     <select name="prestador_id" id="prestador_id" required aria-describedby="prestador-help">
                         <option value="">-- Escolha um prestador --</option>
                         <option value="1">Maria Santos Ltda</option>
@@ -39,7 +39,7 @@
                         <option value="3">Ana Costa Consultoria</option>
                         <option value="4">Pedro Oliveira & Associados</option>
                     </select>
-                    <div id="prestador-help" class="help-note">
+                    <div id="prestador-help" class="required-note">
                         Campo obrigatório. Selecione o prestador que você deseja avaliar.
                     </div>
                 </div>
@@ -48,20 +48,20 @@
                     <h2>Período do Serviço</h2>
                     <div class="date-container">
                         <div class="date-field">
-                            <label for="data_inicio" class="required">Data de Início do Serviço (*)</label>
+                            <label for="data_inicio" class="required">Data de Início do Serviço</label>
                             <input type="date" name="data_inicio" id="data_inicio" required 
                                    aria-describedby="data-inicio-help">
-                            <div id="data-inicio-help" class="help-note">
-                                Data em que o serviço foi iniciado.
+                            <div id="data-inicio-help" class="required-note">
+                                Data em que o serviço foi iniciado
                             </div>
                         </div>
 
                         <div class="date-field">
-                            <label for="data_fim" class="required">Data de Término do Serviço (*)</label>
+                            <label for="data_fim" class="required">Data de Término do Serviço</label>
                             <input type="date" name="data_fim" id="data_fim" required 
                                    aria-describedby="data-fim-help">
-                            <div id="data-fim-help" class="help-note">
-                                Data em que o serviço foi concluído.
+                            <div id="data-fim-help" class="required-note">
+                                Data em que o serviço foi concluído
                             </div>
                         </div>
                     </div>
@@ -69,7 +69,7 @@
 
                 <div class="form-section rating-container">
                     <fieldset>
-                        <legend class="required">Avaliação do Serviço (1 a 5 estrelas) (*)</legend>
+                        <legend>Avaliação do Serviço (1 a 5 estrelas)</legend>
                         <div class="rating-options" role="radiogroup" aria-describedby="rating-help">
                             <div class="radio-option">
                                 <input type="radio" name="nota" value="1" id="nota1" required>
@@ -92,8 +92,8 @@
                                 <label for="nota5">5 - Excelente</label>
                             </div>
                         </div>
-                        <div id="rating-help" class="help-note">
-                             Selecione uma nota de 1 a 5 para avaliar o serviço prestado.
+                        <div id="rating-help" class="required-note">
+                            Campo obrigatório. Selecione uma nota de 1 a 5 para avaliar o serviço prestado.
                         </div>
                     </fieldset>
                 </div>
@@ -103,8 +103,8 @@
                     <textarea name="comentario" id="comentario" rows="4" 
                               placeholder="Deixe aqui seus comentários sobre o serviço prestado..."
                               aria-describedby="comentario-help" maxlength="500"></textarea>
-                    <div id="comentario-help" class="help-note">
-                        Máximo de 500 caracteres. Compartilhe detalhes sobre sua experiência.
+                    <div id="comentario-help" class="required-note">
+                        Campo opcional. Máximo de 500 caracteres. Compartilhe detalhes sobre sua experiência.
                     </div>
                 </div>
 
@@ -116,7 +116,7 @@
                         aria-describedby="submit-help">
                     Enviar Avaliação
                 </button>
-                <div id="submit-help" class="help-note">
+                <div id="submit-help" class="required-note">
                     Clique para enviar sua avaliação do prestador de serviço.
                 </div>
             </fieldset>
@@ -126,6 +126,19 @@
         </form>
     </main>
 
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é um formulário de avaliação de serviço. O usuário pode selecionar um prestador, informar as datas de início e término do serviço, atribuir uma nota de 1 a 5 estrelas e adicionar um comentário opcional sobre a sua experiência.</p>
+        </div>
+    </div>
+    
     <script src="script.js"></script>
 </body>
 </html>

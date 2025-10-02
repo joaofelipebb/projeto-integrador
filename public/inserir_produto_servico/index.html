@@ -13,7 +13,7 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" aria-label="Voltar para a página anterior">
+            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
                 ← Voltar
             </a>
         </nav>
@@ -81,6 +81,19 @@
                 </div>
         </form>
     </main>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é um formulário para que um prestador de serviços cadastre um novo produto ou serviço, informando o nome do item e o seu valor. Os campos marcados com asterisco são obrigatórios.</p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

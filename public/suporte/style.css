@@ -7,7 +7,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f4f6f9;
     margin: 0;
-    padding: 0;
+    padding: 20px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -39,7 +39,6 @@ header {
     position: absolute;
     top: 20px;
     left: 20px;
-    padding: 20px;
 }
 
 .back-link {
@@ -70,7 +69,7 @@ header {
     max-width: 800px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
     border: 1px solid #dee2e6;
-    margin: 20px;
+    margin: 90px 20px 20px 20px;
     text-align: center;
 }
 
@@ -149,21 +148,14 @@ h1 {
 }
 
 .faq-answer {
-    padding: 15px;
+    padding: 0 15px;
     background-color: #f8f9fa;
     border-left: 2px solid #004085;
     margin-top: 5px;
     border-radius: 0 0 8px 8px;
-    display: none;
-    /* Estilo para animação de show/hide */
     overflow: hidden;
     height: 0;
     transition: height 0.3s ease, padding 0.3s ease;
-}
-
-.faq-question[aria-expanded="true"] + .faq-answer {
-    height: auto;
-    padding: 15px;
 }
 
 /* Seção de formulário */
@@ -172,11 +164,11 @@ h1 {
     padding: 25px;
     border-radius: 12px;
     border: 1px solid #dee2e6;
+    margin-top: 25px;
 }
 
 .form-group {
     margin-bottom: 20px;
-    text-align: left;
 }
 
 label {
@@ -236,18 +228,6 @@ textarea:focus {
 
 .submit-btn:active {
     transform: translateY(0);
-}
-
-/* Estilos de acessibilidade */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
 }
 
 /* CSS para o estilo da caixa de acessibilidade */

@@ -1,14 +1,12 @@
 // Função para anunciar informações para leitores de tela
 function announceToScreenReader(message) {
     const announcement = document.getElementById('sr-announcement');
-    if (announcement) {
-        announcement.textContent = message;
-        
-        // Limpa a mensagem após um tempo para não poluir o leitor de tela
-        setTimeout(() => {
-            announcement.textContent = '';
-        }, 3000);
-    }
+    announcement.textContent = message;
+    
+    // Limpa a mensagem após um tempo
+    setTimeout(() => {
+        announcement.textContent = '';
+    }, 3000);
 }
 
 // Validação em tempo real acessível
@@ -16,17 +14,20 @@ function validateField(field) {
     const isValid = field.checkValidity();
     const errorElement = document.getElementById(field.name + '_error');
     
-    if (errorElement) {
-        if (!isValid && field.value.length > 0) {
+    if (!isValid && field.value.length > 0) {
+        if (errorElement) {
             errorElement.textContent = field.validationMessage || 'Código deve ter exatamente 6 dígitos numéricos';
             errorElement.setAttribute('aria-live', 'polite');
             errorElement.style.display = 'block';
-        } else {
+        }
+        field.setAttribute('aria-invalid', 'true');
+    } else {
+        if (errorElement) {
             errorElement.textContent = '';
             errorElement.style.display = 'none';
         }
+        field.setAttribute('aria-invalid', 'false');
     }
-    field.setAttribute('aria-invalid', String(!isValid));
 }
 
 // Função para formatar entrada de código
@@ -44,7 +45,7 @@ function formatCode(input) {
     // Valida em tempo real
     validateField(input);
     
-    // Anúncio para leitores de tela quando completo
+    // Anuncia quando completo
     if (value.length === 6) {
         announceToScreenReader('Código de 6 dígitos inserido. Pressione Enter ou clique em Verificar para continuar.');
     }
@@ -54,75 +55,78 @@ function formatCode(input) {
 document.addEventListener('DOMContentLoaded', function() {
     const codigoInput = document.getElementById('codigo');
     const form = document.getElementById('verificar-form');
-    const backLink = document.querySelector('.back-link');
-
-    if (codigoInput && form) {
-        // Foco no campo de código
-        codigoInput.focus();
+    
+    // Foco no campo de código
+    codigoInput.focus();
+    
+    // Adiciona listeners
+    codigoInput.addEventListener('input', () => formatCode(codigoInput));
+    codigoInput.addEventListener('blur', () => validateField(codigoInput));
+    
+    // Adiciona listener para o formulário
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const container = document.querySelector('.container');
+        container.classList.add('loading');
         
-        // Adiciona listeners de validação e formatação
-        codigoInput.addEventListener('input', () => formatCode(codigoInput));
-        codigoInput.addEventListener('blur', () => validateField(codigoInput));
-        
-        // Adiciona listener para o formulário
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
+        // Simulação de verificação
+        setTimeout(() => {
+            container.classList.remove('loading');
+            const isCodeValid = codigoInput.value === '123456'; // Código de teste
+            const feedbackDiv = document.createElement('div');
             
-            if (!codigoInput.checkValidity()) {
-                validateField(codigoInput);
-                announceToScreenReader('Por favor, corrija o erro no campo de código.');
-                return;
+            feedbackDiv.classList.add('message');
+            feedbackDiv.classList.add(isCodeValid ? 'success' : 'error');
+            feedbackDiv.textContent = isCodeValid ? 'Código verificado com sucesso! Redirecionando...' : 'Código incorreto. Tente novamente.';
+            
+            const existingMessage = document.querySelector('.message');
+            if (existingMessage) {
+                existingMessage.remove();
             }
+            form.parentElement.insertBefore(feedbackDiv, form);
 
-            const container = document.querySelector('.container');
-            container.classList.add('loading');
+            if (isCodeValid) {
+                announceToScreenReader('Código verificado com sucesso. Redirecionando.');
+                // Em um caso real, você faria o redirecionamento aqui:
+                // window.location.href = "cad_nov_senha.html"; 
+            } else {
+                announceToScreenReader('Código incorreto. Por favor, tente novamente.');
+            }
             
-            // Simulação de verificação
+            // Remove a mensagem após alguns segundos
             setTimeout(() => {
-                container.classList.remove('loading');
-                
-                // Exemplo de verificação (código correto é '123456')
-                const isCodeValid = codigoInput.value === '123456';
-                
-                const existingMessage = document.querySelector('.message-feedback');
-                if (existingMessage) {
-                    existingMessage.remove();
-                }
+               if (feedbackDiv.parentElement) {
+                   feedbackDiv.remove();
+               }
+            }, 5000);
 
-                const feedbackDiv = document.createElement('div');
-                feedbackDiv.classList.add('message', 'message-feedback');
-                feedbackDiv.classList.add(isCodeValid ? 'success' : 'error');
-                feedbackDiv.textContent = isCodeValid ? 'Código verificado com sucesso! Redirecionando...' : 'Código incorreto. Tente novamente.';
-                
-                form.parentElement.insertBefore(feedbackDiv, form);
+        }, 2000);
+    });
 
-                if (isCodeValid) {
-                    announceToScreenReader('Código verificado com sucesso. Redirecionando.');
-                    // Em uma aplicação real, você faria o redirecionamento:
-                    // window.location.href = "cad_nov_senha.html";
-                } else {
-                    announceToScreenReader('Código incorreto. Por favor, tente novamente.');
-                    codigoInput.focus();
-                }
-                
-                // Remove a mensagem de feedback após 5 segundos
-                setTimeout(() => {
-                   if (feedbackDiv.parentElement) {
-                       feedbackDiv.remove();
-                   }
-                }, 5000);
+    // JavaScript para a funcionalidade de acessibilidade
+    const acessibilityBox = document.getElementById("acessibilityBox");
+    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
 
-            }, 2000);
-        });
+    let zoomLevel = 1.0;
+
+    function adjustZoom(factor) {
+        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+        document.body.style.fontSize = `${zoomLevel * 100}%`;
     }
 
-    // Adiciona funcionalidade ao link "Voltar"
-    if (backLink) {
-        backLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Link para a página inicial');
-            // Em uma aplicação real, você usaria:
-            // window.location.href = 'index.html';
-        });
-    }
+    toggleButton.addEventListener("click", function() {
+        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+        this.setAttribute("aria-expanded", !isExpanded);
+        acessibilityBox.classList.toggle("active");
+    });
+
+    zoomInBtn.addEventListener("click", function() {
+        adjustZoom(0.2);
+    });
+
+    zoomOutBtn.addEventListener("click", function() {
+        adjustZoom(-0.2);
+    });
 });
