@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixa de Entrada - Condoserviços</title>
+    <link rel="stylesheet" href="/caixa_entrada/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="/" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container" role="main">
+        <h1>Caixa de Entrada</h1>
+        
+        <div class="chat-main">
+            <aside class="conversations-list" aria-label="Lista de conversas">
+                <h2>Conversas</h2>
+                <a href="#" class="conversation-item" data-id="1" tabindex="0">
+                    <span class="sr-only">Nova mensagem de </span>João Silva
+                    <span class="conversation-meta">Serviços Elétricos</span>
+                </a>
+                <a href="#" class="conversation-item active" data-id="2" tabindex="0" aria-current="true">
+                    Maria Santos
+                    <span class="conversation-meta">Consultoria em TI</span>
+                </a>
+                <a href="#" class="conversation-item" data-id="3" tabindex="0">
+                    Carlos Oliveira
+                    <span class="conversation-meta">Jardinagem</span>
+                </a>
+            </aside>
+            
+            <div class="chat-container">
+                <div class="chat-header" id="chat-header">
+                    Chat com Maria Santos
+                </div>
+                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                    <div class="chat-message message-received" tabindex="0" aria-label="Mensagem recebida de Maria Santos">
+                        <div class="message-content">Olá, como posso ajudar?</div>
+                    </div>
+                    <div class="chat-message message-sent" tabindex="0" aria-label="Mensagem enviada para Maria Santos">
+                        <div class="message-content">Olá! Gostaria de um orçamento para consultoria em TI.</div>
+                    </div>
+                </div>
+                <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
+                    <textarea 
+                        id="message-input" 
+                        class="chat-input-field" 
+                        placeholder="Digite sua mensagem..." 
+                        aria-label="Campo para digitar a mensagem"></textarea>
+                    <button 
+                        id="send-btn" 
+                        class="send-btn" 
+                        aria-label="Enviar mensagem">
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é uma interface de chat para troca de mensagens entre um cliente e diversos prestadores de serviços. À esquerda, há uma lista de conversas, e à direita, a conversa selecionada é exibida. O usuário pode enviar novas mensagens para o prestador ativo.</p>
+        </div>
+    </div>
+
+<script src="../config.js"></script>
+<script src="/caixa_entrada/script.js"></script>
+</body>
+</html>

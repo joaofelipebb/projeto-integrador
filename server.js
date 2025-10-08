@@ -2,28 +2,55 @@ import express from 'express'
 import bcrypt from 'bcrypt'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import session from 'express-session'
+import ejs from 'ejs'
 
+const port = 3000
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express()
 
+// configuração do ejs:
+
+app.engine('html', ejs.renderFile)
+app.set('view engine', 'html')
+app.set('views',path.join(__dirname,'/views'))
+
 app.use(express.json())
 app.use(express.static('public'))
+app.use(session({
+    secret: 'sessionkey$adw3332!',
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+        secure: true,
+        sameSite: 'strict'        
+    }
+}))
 
-const users = []
+const users = [{name:'Name',email:'e-mail',password: 'Password',role:'Admin'}]
+
+// Rotas do node:
 
 app.get('/home',(req,res)=>{
-    res.sendFile(path.join(__dirname,'public', 'home', 'index.html'))
+    res.render('home')
 })
 
 app.get('/',(req,res)=>{
     res.redirect('/home')
 })
 
-
 app.get('/cadastro-morador', (req,res)=>{
     res.sendFile(path.join(__dirname,'public', 'cad_morador','index.html'))
+})
+
+app.get('/cadastro-fornecedor', (req,res)=>{
+    res.sendFile(path.join(__dirname,'public', 'cad_fornecedor','index.html'))
+})
+
+app.get('/login',(req,res)=>{
+    res.sendFile(path.join(__dirname,'public','login','index.html'))
 })
 
 // ###########################################################
@@ -64,4 +91,6 @@ app.post('/login', async (req,res)=>{
     }
 })
 
-app.listen(3000)
+app.listen(port, ()=>{
+    console.log(`App rodando em http://localhost:${port}`)
+})

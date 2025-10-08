@@ -135,7 +135,8 @@ document.addEventListener('DOMContentLoaded', function() {
     backBtn.addEventListener('click', function(e) {
         e.preventDefault();
         if (confirm('Tem certeza que deseja sair da página de login?')) {
-            console.log('Redirecionando para home.html');
+            console.log('Redirecionando para home');
+            window.location.href = this.href;
         }
     });
 
