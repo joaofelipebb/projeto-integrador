@@ -38,6 +38,7 @@ jobs:
         with:
           app-name: 'condoservicos'
           slot-name: 'Production'
-          package: .
+          package: ./public
 
           
+
