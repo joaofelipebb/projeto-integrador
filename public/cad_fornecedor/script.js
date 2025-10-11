@@ -48,6 +48,7 @@ updateCounter();
 
 // Validação de formulário
 document.querySelector('form').addEventListener('submit', function(e) {
+    const form = document.querySelector('form');
     e.preventDefault();
     
     let isValid = true;
@@ -65,7 +66,8 @@ document.querySelector('form').addEventListener('submit', function(e) {
     });
 
     if (isValid) {
-        alert('Formulário preenchido corretamente! Seria enviado para processamento PHP.');
+        alert('Formulário preenchido corretamente! Usuário cadastrado.');
+        form.submit();
     } else {
         // Focar no primeiro campo com erro
         const firstError = this.querySelector('[aria-invalid="true"]');

@@ -93,6 +93,7 @@ app.post('/criar_morador', async (req,res)=>{
             email: req.body.email,
             senha: hashedPassword,
             telefone: req.body.telefone,
+            genero: req.body.genero,
             estado: req.body.estado,
             cidade: req.body.cidade,
             endereco: req.body.endereco,
@@ -102,7 +103,31 @@ app.post('/criar_morador', async (req,res)=>{
          }
         users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
         res.redirect('/login')
-        res.status(201).send()
+    } catch {
+        res.status(500).send()
+    }
+})
+
+//  criação de usuário tipo fornecedor
+
+app.post('/criar_fornecedor', async (req,res)=>{
+    try {
+        const salt = await bcrypt.genSalt(10)
+        const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+        const user = { 
+            nome: req.body.nome,
+            email: req.body.email,
+            senha: hashedPassword,
+            telefone: req.body.telefone,
+            produto_servico: req.body.produto_servico,
+            descricao: req.body.descricao,
+            dias_disponiveis: req.body.dias_disponiveis||[],
+            horarios_disponiveis: req.body.horarios_disponiveis||[],
+            referencias: req.body.referencias,
+            tipo: "Fornecedor"
+         }
+        users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
+        res.redirect('/login')
     } catch {
         res.status(500).send()
     }
