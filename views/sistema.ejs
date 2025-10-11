@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Sistema de Condomínio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/sistema/style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -16,9 +16,9 @@
             <legend>Bem-vindo ao Sistema</legend>
 
             <section class="user-info" aria-label="Informações do usuário">
-                <p><strong>Usuário:</strong> João Silva</p>
-                <p class="user-email"><strong>Email:</strong> joao.silva@email.com</p>
-                <p><strong>Tipo:</strong> Morador</p>
+                <p><strong>Usuário:</strong> <%= user.nome %></p>
+                <p class="user-email"><strong>Email:</strong> <%= user.email %></p>
+                <p><strong>Tipo:</strong> <%= user.tipo %></p>
             </section>
 
             <nav class="navigation" aria-label="Menu principal">
@@ -74,7 +74,7 @@
 
             <section class="logout-section" aria-label="Sair do sistema">
                 <a class="botao botao-sair" 
-                   href="sair.php" 
+                   href="/logout" 
                    role="button"
                    aria-label="Fazer logout e sair do sistema"
                    onclick="return confirm('Tem certeza que deseja sair do sistema?')">
@@ -97,7 +97,7 @@
         </div>
     </div>
 
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+<script src="/config.js"></script>
+<script src="/sistema/script.js"></script>
 </body>
 </html>

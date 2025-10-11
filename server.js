@@ -13,28 +13,33 @@ const app = express()
 
 // configuração do ejs:
 
-app.engine('html', ejs.renderFile)
-app.set('view engine', 'html')
+app.engine('ejs', ejs.renderFile)
+app.set('view engine', 'ejs')
 app.set('views',path.join(__dirname,'/views'))
 
+app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 app.use(express.static('public'))
 app.use(session({
     secret: 'sessionkey$adw3332!',
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: {
-        secure: true,
+        secure: false,
         sameSite: 'strict'        
     }
 }))
 
-const users = [{name:'Name',email:'e-mail',password: 'Password',role:'Admin'}]
+const users = [{nome:'Usuário da Silva' ,email: "user@service.com", senha: "$2b$10$9TvJe4RrSXEUAYRN8vGXLuvHzeYPVTkxJAPPPwvn3fuvYWSK9RVam", tipo:'Morador'}]
 
 // Rotas do node:
 
 app.get('/home',(req,res)=>{
-    res.render('home')
+    // Verificação de login realizado ou não
+    if (req.session.authorized){
+        res.render('home',{authorized:true})
+    }
+    else {res.render('home',{authorized:false})}
 })
 
 app.get('/',(req,res)=>{
@@ -42,49 +47,81 @@ app.get('/',(req,res)=>{
 })
 
 app.get('/cadastro-morador', (req,res)=>{
-    res.sendFile(path.join(__dirname,'public', 'cad_morador','index.html'))
+    res.render('cad_morador')
 })
 
 app.get('/cadastro-fornecedor', (req,res)=>{
-    res.sendFile(path.join(__dirname,'public', 'cad_fornecedor','index.html'))
+    res.render('cad_fornecedor')
 })
 
 app.get('/login',(req,res)=>{
-    res.sendFile(path.join(__dirname,'public','login','index.html'))
+    res.render('login')
 })
 
-// ###########################################################
+app.get('/sistema',(req,res)=>{
+    if (req.session.authorized){
+        res.render('sistema',{authorized:true,user:req.session.user})
+    }
+    else {res.render('home',{authorized:false})}
+})
 
-//IGNORAR ESSAS PRÓXIMAS LINHAS POR ENQUANTO, REFERENTES AO CREDENCIAMENTO
+app.get('/suporte',(req,res)=>{
+    res.render('suporte')
+})
 
-// ###########################################################
+app.get('/vitrine',(req,res)=>{
+    res.render('vitrine')
+})
 
 app.get('/users', (req,res)=>{
     res.json(users)
 })
 
-app.post('/users', async (req,res)=>{
+app.get('/logout',(req,res)=>{
+    req.session.destroy()
+    res.redirect('/home')
+})
+
+// criação de usuário tipo morador
+
+app.post('/criar_morador', async (req,res)=>{
     try {
         const salt = await bcrypt.genSalt(10)
-        const hashedPassword = await bcrypt.hash(req.body.password, salt)
-        const user = { name: req.body.name, password: hashedPassword }
-        users.push(user)
+        const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+        const user = { 
+            nome: req.body.nome,
+            email: req.body.email,
+            senha: hashedPassword,
+            telefone: req.body.telefone,
+            estado: req.body.estado,
+            cidade: req.body.cidade,
+            endereco: req.body.endereco,
+            interesse: req.body.interesse,
+            datanasc: req.body.datanasc,
+            tipo: "Morador"
+         }
+        users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
+        res.redirect('/login')
         res.status(201).send()
     } catch {
         res.status(500).send()
     }
 })
 
-app.post('/login', async (req,res)=>{
-    const user = users.find(user => user.name === req.body.name)
+// login de usuário
+
+app.post('/users/login', async (req,res)=>{
+    const user = users.find(user => user.email === req.body.email)
     if (user == null) {
         return res.status(400).send('Cannot find user.')
     }
     try {
-        if(await bcrypt.compare(req.body.password, user.password)){
-            res.send('Success')
+        if(await bcrypt.compare(req.body.senha, user.senha)){
+            req.session.user = user
+            req.session.authorized = true
+            res.redirect('/sistema')
         } else {
-            res.send('Not Allowed')
+            res.redirect('/login')
         }
     } catch {
         res.status(500).send()
