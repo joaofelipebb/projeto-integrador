@@ -2,10 +2,9 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "ejs": "^3.1.10",
-    "expres": "^0.0.5",
-    "express": "^5.1.0",
+    "express": "^4.19.2",
     "express-session": "^1.18.2",
-    "fastify": "^5.6.1",
+    "fastify": "^4.27.0",
     "dotenv": "^16.3.1",
     "mysql2": "^3.6.5"
   },
@@ -18,14 +17,14 @@
     "devStart": "nodemon server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-     "build": "echo 'Nada para compilar'"
-}
-
+    "build": "echo 'Nada para compilar'"
   },
-  "keywords": ["nodejs",
+  "keywords": [
+    "nodejs",
     "mysql",
     "azure",
-    "condominio"],
+    "condominio"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {
