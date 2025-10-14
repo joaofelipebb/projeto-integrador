@@ -4,12 +4,35 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import session from 'express-session'
 import ejs from 'ejs'
+import dotenv from 'dotenv'
+import mysql from 'mysql2/promise'
 
-const port = 3000
+dotenv.config()
+
+const port = process.env.PORT || 3000
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express()
+
+// configuração do mysql 
+const dbConfig = {
+    host: process.env.AZURE_MYSQL_HOST,
+    user: process.env.AZURE_MYSQL_USER,
+    password: process.env.AZURE_MYSQL_PASSWORD,
+    database: process.env.AZURE_MYSQL_DATABASE,
+    port: parseInt(process.env.AZURE_MYSQL_PORT) || 3306,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 0,
+    ssl: {
+        rejectUnauthorized: false  // Para desenvolvimento - aceita certificados auto-assinados
+    }
+}
+
+const pool = mysql.createPool(dbConfig)
 
 // configuração do ejs:
 
@@ -30,7 +53,28 @@ app.use(session({
     }
 }))
 
-const users = [{nome:'Usuário da Silva' ,email: "user@service.com", senha: "$2b$10$9TvJe4RrSXEUAYRN8vGXLuvHzeYPVTkxJAPPPwvn3fuvYWSK9RVam", tipo:'Morador'}]
+// verificar autenticação
+function isAuthenticated(req, res, next) {
+    if (req.session.user) {
+        return next()
+    }
+    res.redirect('/login')
+}
+
+// verificar conexão com banco
+async function checkDatabaseConnection(req, res, next) {
+    try {
+        const connection = await pool.getConnection()
+        connection.release()
+        next()
+    } catch (error) {
+        console.error('Erro de conexão com banco:', error.message)
+        return res.status(503).json({
+            success: false,
+            message: 'Serviço temporariamente indisponível. Tente novamente em instantes.'
+        })
+    }
+}
 
 // Rotas do node:
 
