@@ -38,10 +38,8 @@ jobs:
       
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
-        uses: azure/webapps-deploy@v4 # Versão atualizada para v4
+        uses: azure/webapps-deploy@v3
         with:
           app-name: 'condoservicos'
-          # slot-name é opcional, só inclua se estiver usando slots:
-          # slot-name: 'Production' 
-          package: . # Alterado para '.' para incluir todo o projeto após o npm install/build
-          # publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }} 
+          package: . 
+          
