@@ -1,42 +1,47 @@
-name: Deploy to Azure App Service
+name: Build and deploy Node.js app to Azure Web App - condoservicos
 
 on:
   push:
     branches:
       - full_branch
+  workflow_dispatch:
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # This is required for requesting the JWT
+      contents: read # This is required for actions/checkout
 
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - name: Configurar Node.js
-        uses: actions/setup-node@v2
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
         with:
-          node-version: '22'
-
-      - name: Instalar dependências
-        run: npm install
-
-      - name: Build do projeto
-        run: npm run build
-
-         # Cria dinamicamente o arquivo .env com os secrets
-      - name: Criar arquivo .env com secrets do GitHub
-        run: |
-          echo "AZURE_MYSQL_HOST=${{ secrets.AZURE_MYSQL_HOST }}" >> .env
-          echo "AZURE_MYSQL_USER=${{ secrets.AZURE_MYSQL_USER }}" >> .env
-          echo "AZURE_MYSQL_PASSWORD=${{ secrets.AZURE_MYSQL_PASSWORD }}" >> .env
-          echo "AZURE_MYSQL_DATABASE=${{ secrets.AZURE_MYSQL_DATABASE }}" >> .env
-          echo "AZURE_MYSQL_PORT=${{ secrets.AZURE_MYSQL_PORT }}" >> .env
-          echo "PORT=8080" >> .env
-          echo "NODE_ENV=production" >> .env
-          echo "SESSION_SECRET=${{ secrets.SESSION_SECRET }}" >> .env
+          node-version: '22.x'
           
-      - name: Deploy para Azure
-        uses: azure/webapps-deploy@v2
+     
+      - name: Install dependencies and build
+        run: |
+          npm install
+          npm run build --if-present
+
+      
+      - name: Login to Azure
+        uses: azure/login@v2
         with:
-          app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
-          publish-profile: ${{ secrets.AZURE_CREDENTIALS }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_708D2CE473AE4C57B4856953CA8596D7 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_0E2862F53A454FAC9E47ED79BBF5A574 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_FE7F58AE552444C88D33F2C14349D32A }}
+
+      
+      - name: 'Deploy to Azure Web App'
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v4 # Versão atualizada para v4
+        with:
+          app-name: 'condoservicos'
+          # slot-name é opcional, só inclua se estiver usando slots:
+          # slot-name: 'Production' 
+          package: . # Alterado para '.' para incluir todo o projeto após o npm install/build
+          # publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }} 
