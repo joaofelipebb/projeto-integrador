@@ -3,7 +3,7 @@ name: Build and deploy Node.js app to Azure Web App - condoservicos
 on:
   push:
     branches:
-      - full_branch
+      - main
   workflow_dispatch:
 
 jobs:
