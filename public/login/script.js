@@ -72,7 +72,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     <p>Verificando credenciais de ${userTypeDisplay}...</p>
                 </div>
             `;
-
+            
+            submitBtn.disabled = true;
             // Simula redirecionamento após 2 segundos
             setTimeout(() => {
                 feedbackArea.innerHTML = `
@@ -82,6 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                 `;
             }, 2000);
+            form.submit();
         }
     });
 
@@ -135,7 +137,8 @@ document.addEventListener('DOMContentLoaded', function() {
     backBtn.addEventListener('click', function(e) {
         e.preventDefault();
         if (confirm('Tem certeza que deseja sair da página de login?')) {
-            console.log('Redirecionando para home.html');
+            console.log('Redirecionando para home');
+            window.location.href = this.href;
         }
     });
 

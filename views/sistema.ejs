@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Condomínio</title>
+    <link rel="stylesheet" href="/sistema/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <div id="sr-announcement" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <main id="main-content" class="container" role="main">
+        <fieldset>
+            <legend>Bem-vindo ao Sistema</legend>
+
+            <section class="user-info" aria-label="Informações do usuário">
+                <p><strong>Usuário:</strong> <%= user.nome %></p>
+                <p class="user-email"><strong>Email:</strong> <%= user.email %></p>
+                <p><strong>Tipo:</strong> <%= user.tipo %></p>
+            </section>
+
+            <nav class="navigation" aria-label="Menu principal">
+                <section class="nav-section">
+                    <h3>Funcionalidades Gerais</h3>
+                    <div class="botoes">
+                        <a class="botao" 
+                           href="vitrine.php" 
+                           aria-label="Acessar vitrine de produtos e serviços disponíveis">
+                            Vitrine de Produtos e Serviços
+                        </a>
+                        <a class="botao botao-caixa-entrada"
+                           href="caixa_entrada.php"
+                           aria-label="Acessar caixa de entrada para mensagens">
+                            Caixa de Entrada
+                        </a>
+                        <a class="botao botao-suporte"
+                           href="suporte.php"
+                           aria-label="Acessar a página de suporte e ajuda">
+                            Suporte e Ajuda
+                        </a>
+                    </div>
+                </section>
+
+                <section class="nav-section">
+                    <h3>Suas Opções</h3>
+                    <div class="botoes">
+                        <a class="botao" 
+                           href="alterar_cadastro_morador.php"
+                           aria-label="Alterar seus dados cadastrais como morador">
+                            Alterar Cadastro
+                        </a>
+                        <a class="botao" 
+                           href="inserir_avaliacao.php"
+                           aria-label="Inserir nova avaliação de produto ou serviço">
+                            Inserir Avaliação
+                        </a>
+                        <a class="botao" 
+                           href="altera_cadastro_fornecedor.php"
+                           aria-label="Alterar seus dados cadastrais como fornecedor"
+                           style="display: none;">
+                            Alterar Cadastro
+                        </a>
+                        <a class="botao" 
+                           href="inserir_produto_servico.php"
+                           aria-label="Inserir novo produto ou serviço na vitrine"
+                           style="display: none;">
+                            Inserir Produto ou Serviço
+                        </a>
+                    </div>
+                </section>
+            </nav>
+
+            <section class="logout-section" aria-label="Sair do sistema">
+                <a class="botao botao-sair" 
+                   href="/logout" 
+                   role="button"
+                   aria-label="Fazer logout e sair do sistema"
+                   onclick="return confirm('Tem certeza que deseja sair do sistema?')">
+                    Sair
+                </a>
+            </section>
+        </fieldset>
+    </main>
+    
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é o painel principal do sistema. Nela, você pode acessar a vitrine de serviços, alterar seu cadastro, enviar avaliações, e entrar em contato com o suporte. Os botões de navegação e as informações do seu perfil estão dispostos de forma clara e organizada para facilitar o acesso.</p>
+        </div>
+    </div>
+
+<script src="/config.js"></script>
+<script src="/sistema/script.js"></script>
+</body>
+</html>

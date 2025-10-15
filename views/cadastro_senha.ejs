@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Nova Senha</title>
+    <link rel="stylesheet" href="/cadastro_senha/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="/" class="back-link" onclick="alert('Link para página inicial'); return false;" 
+               aria-label="Voltar para a página de login">
+                ← Voltar para o login
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
+        <form method="post" action="">
+            <fieldset>
+                <legend>Cadastrar Nova Senha</legend>
+                <div class="form-section">
+                    <div class="input-container">
+                        <label for="senha" class="input-label">Nova Senha</label>
+                        <input type="password" 
+                               name="senha" 
+                               id="senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                    <div class="input-container">
+                        <label for="confirmar_senha" class="input-label">Confirme a Senha</label>
+                        <input type="password" 
+                               name="confirmar_senha" 
+                               id="confirmar_senha"
+                               class="input-field" 
+                               required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Cadastrar Nova Senha
+                </button>
+            </fieldset>
+        </form>
+    </main>
+    
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página é um formulário para criar uma nova senha. É necessário inserir a nova senha e confirmá-la para prosseguir. Esta funcionalidade é usada para redefinir senhas esquecidas.</p>
+        </div>
+    </div>
+
+<script src="/config.js"></script>
+<script src="/cadastro_senha/script.js"></script>
+</body>
+</html>
