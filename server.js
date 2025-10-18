@@ -53,6 +53,22 @@ app.use(session({
     }
 }))
 
+
+// Middlewares
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
+app.use(express.static('public'))
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'sessionkey$adw3332!',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict'
+    }
+}))
+
+
 // verificar autenticação
 function isAuthenticated(req, res, next) {
     if (req.session.user) {
