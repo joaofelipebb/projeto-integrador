@@ -132,23 +132,30 @@ app.post('/criar_morador', async (req,res)=>{
     try {
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
-        const user = { 
-            nome: req.body.nome,
-            email: req.body.email,
-            senha: hashedPassword,
-            telefone: req.body.telefone,
-            genero: req.body.genero,
-            estado: req.body.estado,
-            cidade: req.body.cidade,
-            endereco: req.body.endereco,
-            interesse: req.body.interesse,
-            datanasc: req.body.datanasc,
-            tipo: "Morador"
-         }
-        users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
-        res.redirect('/login')
-    } catch {
-        res.status(500).send()
+
+        const query = `INSERT INTO usuarios 
+            (nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        
+       await connection.execute(query, [ 
+          req.body.nome,
+            req.body.email,
+            hashedPassword,
+            req.body.telefone,
+            req.body.genero,
+            req.body.datanasc,
+            req.body.cidade,
+            req.body.estado,
+            req.body.endereco,
+            req.body.interesse
+         })
+        
+          res.redirect('/login')
+    } catch (error) {
+        console.error('Erro ao criar morador:', error)
+        res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
+    } finally {
+        connection.release()
     }
 })
 
@@ -158,42 +165,66 @@ app.post('/criar_fornecedor', async (req,res)=>{
     try {
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
-        const user = { 
-            nome: req.body.nome,
-            email: req.body.email,
-            senha: hashedPassword,
-            telefone: req.body.telefone,
-            produto_servico: req.body.produto_servico,
-            descricao: req.body.descricao,
-            dias_disponiveis: req.body.dias_disponiveis||[],
-            horarios_disponiveis: req.body.horarios_disponiveis||[],
-            referencias: req.body.referencias,
-            tipo: "Fornecedor"
-         }
-        users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
+          const query = `INSERT INTO prestadores 
+            (nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        
+        await connection.execute(query, [
+            req.body.nome,
+            req.body.produto_servico,
+            req.body.descricao,
+            req.body.telefone,
+            req.body.email,
+            JSON.stringify(req.body.dias_disponiveis) || '[]',
+            req.body.referencias,
+            hashedPassword
+        ])
+        
         res.redirect('/login')
-    } catch {
-        res.status(500).send()
+    } catch (error) {
+        console.error('Erro ao criar fornecedor:', error)
+        res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
+    } finally {
+        connection.release()
     }
 })
-
 // login de usuário
 
-app.post('/users/login', async (req,res)=>{
-    const user = users.find(user => user.email === req.body.email)
-    if (user == null) {
-        return res.status(400).send('Cannot find user.')
-    }
+app.post('/users/login', async (req, res) => {
+    const connection = await pool.getConnection()
     try {
-        if(await bcrypt.compare(req.body.senha, user.senha)){
+        // Buscar em usuários (moradores)
+        let [usuarios] = await connection.execute(
+            'SELECT * FROM usuarios WHERE email = ?',
+            [req.body.email]
+        )
+        
+        if (usuarios.length === 0) {
+            // Buscar em prestadores (fornecedores)
+            [usuarios] = await connection.execute(
+                'SELECT * FROM prestadores WHERE email = ?',
+                [req.body.email]
+            )
+        }
+        
+        if (usuarios.length === 0) {
+            return res.status(400).render('login', { erro: 'Email ou senha incorretos' })
+        }
+        
+        const user = usuarios[0]
+        
+        if (await bcrypt.compare(req.body.senha, user.senha)) {
             req.session.user = user
             req.session.authorized = true
             res.redirect('/sistema')
         } else {
-            res.redirect('/login')
+            res.status(400).render('login', { erro: 'Email ou senha incorretos' })
         }
-    } catch {
-        res.status(500).send()
+    } catch (error) {
+        console.error('Erro no login:', error)
+        res.status(500).send('Erro ao realizar login.')
+    } finally {
+        connection.release()
     }
 })
 
