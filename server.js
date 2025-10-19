@@ -240,7 +240,7 @@ app.post('/criar_morador', async (req,res)=>{
             (nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         
-       await connection.execute(query, { 
+       await connection.execute(query, [ 
             req.body.nome,
             req.body.email,
             hashedPassword,
@@ -251,7 +251,7 @@ app.post('/criar_morador', async (req,res)=>{
             req.body.estado,
             req.body.endereco,
             req.body.interesse
-         })
+         ])
         
           res.redirect('/login')
     } catch (error) {
