@@ -30,7 +30,48 @@ app.use(session({
     }
 }))
 
-const users = [{nome:'Usuário da Silva' ,email: "user@service.com", senha: "$2b$10$9TvJe4RrSXEUAYRN8vGXLuvHzeYPVTkxJAPPPwvn3fuvYWSK9RVam", tipo:'Morador'}]
+// Variáveis de teste
+
+const users = [{nome:'Fornecedor da Silva' ,
+    email: "fornecedor@service.com", 
+    senha: "$2b$10$9TvJe4RrSXEUAYRN8vGXLuvHzeYPVTkxJAPPPwvn3fuvYWSK9RVam",
+    telefone: '(11) 99999-1111',
+    produto_servico: 'Serviços Elétricos',
+    descricao: 'Manutenção elétrica predial',
+    dias_disponiveis: ['terça-feira','quarta-feira','quinta-feira'],
+    horarios_disponiveis: ['Manhã','Tarde'],
+    referencias: [],
+    tipo: "Fornecedor"}]
+
+const produtos = [
+        {
+          nome: "Usuário da Silva",
+          email: "fornecedor@service.com",
+          telefone: "(11) 99999-1111",
+          categoria: "Manutenção",
+          subcategoria: "Serviços Elétricos",
+          valor: "R$ 150,00",
+          avaliacao: "4.5"
+        },
+        {
+          nome: "Maria Souza",
+          email: "maria@email.com",
+          telefone: "(11) 98888-2222",
+          categoria: "Beleza",
+          subcategoria: "Cabeleireira",
+          valor: "R$ 80,00",
+          avaliacao: "4.8"
+        },
+        {
+          nome: "Carlos Pereira",
+          email: "carlos@email.com",
+          telefone: "(11) 97777-3333",
+          categoria: "Reforma",
+          subcategoria: "Serviços de Pintura",
+          valor: "R$ 500,00",
+          avaliacao: "4.7"
+        }
+    ];
 
 // Rotas do node:
 
@@ -43,7 +84,11 @@ app.get('/home',(req,res)=>{
 })
 
 app.get('/',(req,res)=>{
-    res.redirect('/home')
+    if (req.session.authorized){
+        res.redirect('/sistema',)
+    } else {
+        res.redirect('/home')
+    }
 })
 
 app.get('/cadastro-morador', (req,res)=>{
@@ -55,7 +100,11 @@ app.get('/cadastro-fornecedor', (req,res)=>{
 })
 
 app.get('/login',(req,res)=>{
-    res.render('login')
+    if (req.session.authorized){
+        res.redirect('/sistema')
+    } else {
+        res.render('login')
+    }
 })
 
 app.get('/sistema',(req,res)=>{
@@ -65,16 +114,81 @@ app.get('/sistema',(req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
-app.get('/suporte',(req,res)=>{
-    res.render('suporte')
+
+app.get('/inserir_prod_serv',(req,res)=>{
+
+    let user = req.session.user
+    if (req.session.authorized){
+        res.render('inserir_prod_serv', { user })
+    } else {
+        res.redirect('/')
+    }
 })
+
+app.post('/new_prod_serv',(req,res)=>{
+    try {
+        let user = req.session.user
+        let valorRaw = req.body.valor
+        let prod = {
+            nome : user.nome,
+            email: user.email,
+            telefone : user.telefone,
+            categoria : user.produto_servico,
+            subcategoria : req.body.produto_servico,
+            valor: `R$ ${valorRaw.toString()}`}
+        produtos.push(prod)
+        console.log(produtos)
+        res.redirect('/vitrine')
+    } catch(e) {
+        res.status(902).send()
+    }
+})
+
+app.get('/suporte',(req,res)=>{
+    if(req.session.authorized){
+        res.render('suporte')
+    } else {
+        res.redirect('/')
+    }
+})
+
+
+// Cria os elementos da lista no html:
+
+function listarProdutos(res){
+    try{
+        let lista = ''
+        produtos.forEach(item =>{
+        let buttonText = `Entrar em contato com ${item.nome}, prestador de ${item.subcategoria}`;
+        let novoitem = `<div class="produto-card">
+                        <div>
+                            <h4>${item.subcategoria}</h4>
+                            <p><strong>Prestador:</strong> ${item.nome}</p>
+                            <p><strong>Contato:</strong> ${item.telefone} | ${item.email}</p>
+                            <p><strong>Categoria:</strong> ${item.categoria}</p>
+                            <p><strong>Valor:</strong> ${item.valor}</p>
+                            <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>
+                        </div>
+                        <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
+                        </div>
+                        `
+        lista = lista + novoitem
+    })
+    return res, lista
+
+    } catch (error) {
+        console.error('💥 Erro:', error);
+        res.status(509).send()
+    }
+
+    }
 
 app.get('/vitrine',(req,res)=>{
-    res.render('vitrine')
-})
-
-app.get('/users', (req,res)=>{
-    res.json(users)
+    if(req.session.authorized){
+        res.render('vitrine', { lista_produtos: listarProdutos(res) })
+    } else {
+        res.redirect('/')
+    }
 })
 
 app.get('/logout',(req,res)=>{
@@ -82,10 +196,26 @@ app.get('/logout',(req,res)=>{
     res.redirect('/home')
 })
 
+// Função de erro: (não vai possuir route para evitar bugs ou quedas)
+
+function error_page(res, nxt_page, display_error) {
+    res.render('error', {res, nxt_page , display_error })
+}
+
 // criação de usuário tipo morador
 
 app.post('/criar_morador', async (req,res)=>{
     try {
+        console.log('🎯 Rota /criar_morador foi chamada!');
+        console.log('📦 Body recebido:', req.body);
+        const emailExists = users.find(user => user.email === req.body.email);
+        if (emailExists) {
+            return res.status(400).json({ 
+                error: 'Email já cadastrado',
+                message: 'Este email já está em uso. Tente fazer login ou use outro email.'
+            });
+        }
+
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
         const user = { 
@@ -103,7 +233,8 @@ app.post('/criar_morador', async (req,res)=>{
          }
         users.push(user) // Quando o BD estiver integrado, deve ser alterada para a função de criação de registro
         res.redirect('/login')
-    } catch {
+    } catch (error) {
+        console.error('💥 Erro:', error);
         res.status(500).send()
     }
 })
@@ -112,6 +243,14 @@ app.post('/criar_morador', async (req,res)=>{
 
 app.post('/criar_fornecedor', async (req,res)=>{
     try {
+        const emailExists = users.find(user => user.email === req.body.email);
+        if (emailExists) {
+            return res.status(400).json({ 
+                error: 'Email já cadastrado',
+                message: 'Este email já está em uso. Tente fazer login ou use outro email.'
+            });
+        }
+
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
         const user = { 
@@ -133,12 +272,20 @@ app.post('/criar_fornecedor', async (req,res)=>{
     }
 })
 
+// Verificação de duplicação
+
+app.post('/check-email', (req, res) => {
+    const emailExists = users.find(user => user.email === req.body.email)
+    res.json({ available: !emailExists })
+})
+
+
 // login de usuário
 
 app.post('/users/login', async (req,res)=>{
     const user = users.find(user => user.email === req.body.email)
-    if (user == null) {
-        return res.status(400).send('Cannot find user.')
+    if (!user) {
+        return error_page(res,'/','Usuário não encontrado')
     }
     try {
         if(await bcrypt.compare(req.body.senha, user.senha)){
@@ -146,7 +293,7 @@ app.post('/users/login', async (req,res)=>{
             req.session.authorized = true
             res.redirect('/sistema')
         } else {
-            res.redirect('/login')
+            return error_page(res, '/login', 'Senha incorreta');
         }
     } catch {
         res.status(500).send()

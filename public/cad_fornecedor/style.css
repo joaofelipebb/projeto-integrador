@@ -117,6 +117,33 @@ legend {
 }
 
 /* Campos de input */
+
+/* Feedback visual para email válido/inválido */
+.input-field[aria-invalid="false"]:not(:placeholder-shown) {
+    border-color: #28a745 !important;
+}
+
+.input-field[aria-invalid="true"] {
+    border-color: #dc3545 !important;
+}
+
+/* Indicador visual de campo sendo verificado */
+.input-field.checking {
+    border-color: #ffc107;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23ffc107"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+}
+
+.success-message {
+    color: #28a745;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+    font-weight: bold;
+}
+
 .input-group {
     position: relative;
     margin-bottom: 25px;

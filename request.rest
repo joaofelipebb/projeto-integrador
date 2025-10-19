@@ -2,13 +2,7 @@ GET http://localhost:3000/users
 
 ###
 
-POST http://localhost:3000/create_user
-Content-Type: application/json
-
-{
-    "email": "user@service.com",
-    "password": "password"
-}
+GET http://localhost:3000/produtos
 
 ###
 
@@ -16,7 +10,16 @@ POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-    "name": "user",
-    "email":"user@service.com",
-    "password": "password"
+    "email":"fornecedor@service.com",
+    "senha": "password"
+}
+
+###
+
+POST http://localhost:3000/new_prod_serv
+Content-Type: application/json
+
+{
+    "produto_servico" : "Banana",
+    "valor" : "50,00"
 }

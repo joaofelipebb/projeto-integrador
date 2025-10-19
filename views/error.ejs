@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="3;url=<%= nxt_page %>" />
+  <title>Condoserviços</title>
+  <link rel="stylesheet" type="text/css" href="/error/style.css">
+</head>
+<body>
+    <h1>Erro:</h1>
+    <section class="box">
+        <h1 class="erro"><%= display_error %></h1>
+    </section>
+    <h2>Você será redirecionado em 3 segundos, aguarde...</h2>
+  <footer class="footer" role="contentinfo">
+    &copy; 2025 Condoserviços
+  </footer>
+
+  <div class="acessibility-box" id="acessibilityBox">
+    <div class="acessibility-menu">
+        <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+        <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+        <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+            <span aria-hidden="true">💡</span>
+        </button>
+    </div>
+    <div class="acessibility-content" id="acessibility-content">
+        <p>Esta é uma página de erro de: <%= display_error %>.</p>
+    </div>
+  </div>
+
+<script src="/config.js" type="text/javascript"></script>
+
+<script src="/error/script.js" type="text/javascript"></script>
+</body>
+</html>

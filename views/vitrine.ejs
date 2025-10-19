@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Condoserviços - Vitrine de Soluções</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/vitrine/style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
     <header>
       <div class="header-nav">
-          <a href="#" class="back-link" aria-label="Voltar para o painel de controle" onclick="alert('Link para painel de controle'); return false;">
+          <a href="/" class="back-link" aria-label="Voltar para o painel de controle" onclick="alert('Link para painel de controle');">
               ← Voltar
           </a>
       </div>
@@ -25,6 +25,7 @@
     <main id="main-content" class="vitrine-container" aria-labelledby="vitrine-heading">
       <h2 id="vitrine-heading" class="vitrine-header">Catálogo de Prestadores</h2>
       <div class="produtos-grid" id="produtos-lista">
+            <%- lista_produtos %>
         </div>
     </main>
 
@@ -46,6 +47,6 @@
     </div>
 
 <script src="../../config.js"></script>
-<script src="script.js"></script>
+<script src="/vitrine/script.js"></script>
 </body>
 </html>

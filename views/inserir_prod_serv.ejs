@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inserir Produto ou Serviço - Sistema Acessível</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/inserir_prod_serv/style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -13,22 +13,23 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+            <a href="/sistema" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
                 ← Voltar
             </a>
         </nav>
     </header>
 
     <main id="main-content" class="container">
-        <form method="POST" novalidate>
+        <form method="POST" action="/new_prod_serv" novalidate>
             <fieldset>
                 <legend>Cadastro de Produto ou Serviço</legend>
 
                 <div class="user-info" role="region" aria-label="Informações do prestador atual">
                     <h2>Dados do Prestador</h2>
-                    <p><strong>Nome:</strong> João Silva Serviços Ltda</p>
-                    <p><strong>Email:</strong> joao@servicosltda.com</p>
-                    <p><strong>Tipo:</strong> Consultoria em TI</p>
+                    
+                    <p><strong>Nome:</strong> <%= user.nome %> </p>
+                    <p><strong>Email:</strong> <%= user.email %> </p>
+                    <p><strong>Tipo:</strong> <%= user.produto_servico %> </p>
                 </div>
 
                 <div class="form-section">
@@ -66,8 +67,8 @@
                     <strong>Campos marcados com (*) são obrigatórios.</strong>
                 </p>
 
-                <button type="submit" 
-                        name="submit" 
+                <button type="enviar" 
+                        name="enviar" 
                         class="submit-btn"
                         aria-describedby="submit-help">
                     Salvar Produto/Serviço
@@ -95,7 +96,7 @@
         </div>
     </div>
 
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+<script src="config.js"></script>
+<script src="/inserir_prod_serv/script.js"></script>
 </body>
 </html>

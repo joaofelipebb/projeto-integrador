@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.querySelector('form');
     const feedbackArea = document.getElementById('feedback-area');
 
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('enviar', function(e) {
         e.preventDefault();
         
         // Validação básica
@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Scroll para a mensagem de erro
             feedbackArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
+            form.submit();
             feedbackArea.innerHTML = `
                 <div class="success-message" role="status">
                     <strong>Produto ou serviço cadastrado com sucesso!</strong>
