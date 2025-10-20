@@ -6,6 +6,7 @@ import session from 'express-session'
 import ejs from 'ejs'
 import dotenv from 'dotenv'
 import mysql from 'mysql2/promise'
+import 'dotenv/config';
 
 dotenv.config()
 
@@ -40,20 +41,6 @@ app.engine('ejs', ejs.renderFile)
 app.set('view engine', 'ejs')
 app.set('views',path.join(__dirname,'/views'))
 
-app.use(express.urlencoded({ extended: true }))
-app.use(express.json())
-app.use(express.static('public'))
-app.use(session({
-    secret: 'sessionkey$adw3332!',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        secure: false,
-        sameSite: 'strict'        
-    }
-}))
-
-
 // Middlewares
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
@@ -64,7 +51,8 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'strict'
+        httpOnly: true,
+        sameSite: 'lax'
     }
 }))
 
@@ -174,8 +162,10 @@ app.get('/suporte',(req,res)=>{
 
 // Cria os elementos da lista no html:
 
-function listarProdutos(res){
+async function listarProdutos(res){
+    let conn = await pool.getConnection()
     try{
+        let [produtos] = await conn.execute('SELECT * FROM produtos LIMIT 10')
         let lista = ''
         produtos.forEach(item =>{
         let buttonText = `Entrar em contato com ${item.nome}, prestador de ${item.subcategoria}`;
@@ -193,6 +183,7 @@ function listarProdutos(res){
                         `
         lista = lista + novoitem
     })
+
     return res, lista
 
     } catch (error) {
@@ -224,14 +215,9 @@ function error_page(res, nxt_page, display_error) {
 // criação de usuário tipo morador
 
 app.post('/criar_morador', async (req,res)=>{
+    let conn
     try {
-        const emailExists = users.find(user => user.email === req.body.email);
-        if (emailExists) {
-            return res.status(400).json({ 
-                error: 'Email já cadastrado',
-                message: 'Este email já está em uso. Tente fazer login ou use outro email.'
-            });
-        }
+        conn = await pool.getConnection()
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
@@ -240,7 +226,7 @@ app.post('/criar_morador', async (req,res)=>{
             (nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         
-       await connection.execute(query, [ 
+       await conn.execute(query, [ 
             req.body.nome,
             req.body.email,
             hashedPassword,
@@ -258,21 +244,16 @@ app.post('/criar_morador', async (req,res)=>{
         console.error('Erro ao criar morador:', error)
         res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
     } finally {
-        connection.release()
+        conn.release()
     }
 })
 
 //  criação de usuário tipo fornecedor
 
 app.post('/criar_fornecedor', async (req,res)=>{
+    let conn
     try {
-        const emailExists = users.find(user => user.email === req.body.email);
-        if (emailExists) {
-            return res.status(400).json({ 
-                error: 'Email já cadastrado',
-                message: 'Este email já está em uso. Tente fazer login ou use outro email.'
-            });
-        }
+        conn = await pool.getConnection()
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
@@ -280,7 +261,7 @@ app.post('/criar_fornecedor', async (req,res)=>{
             (nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
         
-        await connection.execute(query, [
+        await conn.execute(query, [
             req.body.nome,
             req.body.produto_servico,
             req.body.descricao,
@@ -296,15 +277,25 @@ app.post('/criar_fornecedor', async (req,res)=>{
         console.error('Erro ao criar fornecedor:', error)
         res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
     } finally {
-        connection.release()
+        conn.release()
     }
 })
 
 // Verificação de duplicação
 
-app.post('/check-email', (req, res) => {
-    const emailExists = users.find(user => user.email === req.body.email)
-    res.json({ available: !emailExists })
+app.post('/check-email', async (req, res) => {
+    let conn
+    try{
+        conn = await pool.getConnection()
+        const [rows] = await conn.execute('SELECT EMAIL FROM usuarios WHERE EMAIL = ?',[req.body.email])
+        const emailExists = rows.length > 0
+        res.json({ available: !emailExists })
+    } catch(e) {
+        console.log(e)
+        res.status(489).send(e)
+    } finally {
+        if (conn) conn.release()
+    }
 })
 
 
@@ -336,6 +327,13 @@ app.post('/users/login', async (req, res) => {
         if (await bcrypt.compare(req.body.senha, user.senha)) {
             req.session.user = user
             req.session.authorized = true
+
+            req.session.save((err) => {
+                if (err) {
+                    console.error('Erro ao salvar sessão:', err)
+                    return res.status(500).send('Erro ao criar sessão')}
+                })
+
             res.redirect('/sistema')
         } else {
             return error_page(res, '/login', 'Senha incorreta');

@@ -10,7 +10,7 @@ POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-    "email":"fornecedor@service.com",
+    "email":"morador@morador.com",
     "senha": "password"
 }
 
