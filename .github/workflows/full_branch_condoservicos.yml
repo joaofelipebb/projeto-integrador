@@ -26,9 +26,10 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_708D2CE473AE4C57B4856953CA8596D7 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_0E2862F53A454FAC9E47ED79BBF5A574 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_FE7F58AE552444C88D33F2C14349D32A }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_6B46F9429B8244CFB1032CD2664A9710 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_31CEAA0E49CA4EA0B79C6988534B9297 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_4D0906B9BAD64077B71B638810F4B8B4 }}
+
 
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
@@ -37,3 +38,4 @@ jobs:
           app-name: 'condoservicos'
           slot-name: 'Production'
           package: ./public
+
