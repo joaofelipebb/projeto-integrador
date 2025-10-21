@@ -1,1 +1,0 @@
-Este e um teste de validação para identificar onde esta subindo os arquivos apos commits no GitHub.
