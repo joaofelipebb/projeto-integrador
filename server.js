@@ -132,20 +132,24 @@ app.get('/inserir_prod_serv',(req,res)=>{
     }
 })
 
-app.post('/new_prod_serv',(req,res)=>{
+app.post('/new_prod_serv',async (req,res)=>{
+    let conn = await pool.getConnection()
     try {
-        let user = req.session.user
-        let valorRaw = req.body.valor
-        let prod = {
-            nome : user.nome,
-            email: user.email,
-            telefone : user.telefone,
-            categoria : user.produto_servico,
-            subcategoria : req.body.produto_servico,
-            valor: `R$ ${valorRaw.toString()}`}
-        produtos.push(prod)
-        console.log(produtos)
-        res.redirect('/vitrine')
+            let user = req.session.user
+            let valorRaw = req.body.valor
+
+            let prod = {
+                email: user.email,
+                subcategoria : req.body.produto_servico,
+                valor: `R$ ${valorRaw.toString()}`}
+            let [produto_existe] = await conn.execute('SELECT email,subcategoria FROM produtos WHERE email = ? AND subcategoria = ?',[prod.email, prod.subcategoria])
+            
+            if (produto_existe.length === 0){
+                await conn.execute('INSERT INTO produtos (email, subcategoria, valor) VALUES (?, ?, ?)',[prod.email, prod.subcategoria, prod.valor])
+                res.redirect('/vitrine')
+            } else {
+                return error_page(res, '/inserir_prod_serv', 'Produto já cadastrado!');
+            }
     } catch(e) {
         res.status(902).send()
     }
@@ -162,40 +166,65 @@ app.get('/suporte',(req,res)=>{
 
 // Cria os elementos da lista no html:
 
-async function listarProdutos(res){
-    let conn = await pool.getConnection()
-    try{
-        let [produtos] = await conn.execute('SELECT * FROM produtos LIMIT 10')
-        let lista = ''
-        produtos.forEach(item =>{
-        let buttonText = `Entrar em contato com ${item.nome}, prestador de ${item.subcategoria}`;
-        let novoitem = `<div class="produto-card">
+async function listarProdutos(req,res) {
+    let conn;
+    try {
+        conn = await pool.getConnection();
+        let produtos = []
+        let user = req.session.user
+        if (user.tipo === 'Morador'){
+            [produtos] = await conn.execute('SELECT * FROM produtos LIMIT 10;');
+        } else {
+            [produtos] = await conn.execute('SELECT * FROM produtos WHERE email = ? LIMIT 10;', [user.email]);
+        }
+        
+        let lista = '';
+
+        
+        if (produtos && produtos.length > 0) {
+            
+            for (const item of produtos) {
+                let [prestadores] = await conn.execute('SELECT * FROM prestadores WHERE email = ?;',[item.email]);
+
+                
+                if (prestadores && prestadores.length > 0) {
+                    const prest = prestadores[0];
+                    
+                    let buttonText = `Entrar em contato com ${prest.nome_razao_social}, prestador de ${item.subcategoria}`;
+                    let novoitem = `<div class="produto-card">
                         <div>
                             <h4>${item.subcategoria}</h4>
-                            <p><strong>Prestador:</strong> ${item.nome}</p>
-                            <p><strong>Contato:</strong> ${item.telefone} | ${item.email}</p>
-                            <p><strong>Categoria:</strong> ${item.categoria}</p>
+                            <p><strong>Prestador:</strong> ${prest.nome_razao_social}</p>
+                            <p><strong>Contato:</strong> ${prest.telefone} | ${item.email}</p>
+                            <p><strong>Categoria:</strong> ${prest.tipo_servico}</p>
                             <p><strong>Valor:</strong> ${item.valor}</p>
                             <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>
                         </div>
                         <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
-                        </div>
-                        `
-        lista = lista + novoitem
-    })
-
-    return res, lista
-
+                    </div>`;
+                    
+                    lista += novoitem;
+                } else {
+                    console.warn(`Prestador não encontrado para email: ${item.email}`);
+                }
+            }
+        } else {
+            lista = '<p>Nenhum produto encontrado.</p>';
+        }
+        
+        return res, lista;
+        
     } catch (error) {
-        console.error('💥 Erro:', error);
-        res.status(509).send()
+        console.error('💥 Erro ao listar produtos:', error);
+        throw error;
+    } finally {
+        if (conn) conn.release();
     }
+}
 
-    }
-
-app.get('/vitrine',(req,res)=>{
+app.get('/vitrine',async (req,res)=>{
     if(req.session.authorized){
-        res.render('vitrine', { lista_produtos: listarProdutos(res) })
+        res.render('vitrine', { lista_produtos: await listarProdutos(req, res) , user:req.session.user})
     } else {
         res.redirect('/')
     }
@@ -304,22 +333,24 @@ app.post('/check-email', async (req, res) => {
 app.post('/users/login', async (req, res) => {
     const connection = await pool.getConnection()
     try {
-        // Buscar em usuários (moradores)
-        let [usuarios] = await connection.execute(
-            'SELECT * FROM usuarios WHERE email = ?',
-            [req.body.email]
-        )
         
+        // Buscar em usuários (moradores)
+        let [usuarios] = await connection.execute('SELECT * FROM usuarios WHERE email = ?',[req.body.email])
+        
+        if (usuarios.length > 0){
+            usuarios[0].tipo = "Morador"                
+        }
+        
+        // Buscar em prestadores (fornecedores)
         if (usuarios.length === 0) {
-            // Buscar em prestadores (fornecedores)
-            [usuarios] = await connection.execute(
-                'SELECT * FROM prestadores WHERE email = ?',
-                [req.body.email]
-            )
+            [usuarios] = await connection.execute('SELECT * FROM prestadores WHERE email = ?',[req.body.email])
+            if (usuarios.length > 0) {
+                usuarios[0].tipo = "Fornecedor"
+            }
         }
         
         if (usuarios.length === 0) {
-            return res.status(400).render('login', { erro: 'Email ou senha incorretos' })
+            return error_page(res, '/', 'Usuário não encontrado!')
         }
         
         const user = usuarios[0]
@@ -335,7 +366,9 @@ app.post('/users/login', async (req, res) => {
                 })
 
             res.redirect('/sistema')
-        } else {
+        } 
+
+        else {
             return error_page(res, '/login', 'Senha incorreta');
         }
     } catch (error) {

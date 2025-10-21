@@ -16,7 +16,13 @@
             <legend>Bem-vindo ao Sistema</legend>
 
             <section class="user-info" aria-label="Informações do usuário">
-                <p><strong>Usuário:</strong> <%= user.nome %></p>
+                <p><strong>Usuário:</strong> 
+                    <% if (user.tipo === 'Morador') { %>
+                        <%= user.nome_completo %>
+                    <% } else { %>
+                        <%= user.nome_razao_social %>
+                        <% } %>
+                </p>
                 <p class="user-email"><strong>Email:</strong> <%= user.email %></p>
                 <p><strong>Tipo:</strong> <%= user.tipo %></p>
             </section>

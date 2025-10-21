@@ -1,3 +1,4 @@
+*.rest
 .env
 *.sql
 /node_modules
