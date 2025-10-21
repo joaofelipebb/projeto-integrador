@@ -1,13 +1,12 @@
 {
-  "name": "node",
-  "version": "22.0.0",
+  "name": "node-app",
+  "version": "1.0.0",
   "description": "",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
-    "devStart": "nodemon server.js"
+    "dev": "nodemon server.js"
   },
   "engines": {
     "node": "22.x"
@@ -20,9 +19,6 @@
   ],
   "author": "",
   "license": "ISC",
-  "engines": {
-    "node": ">=18.0.0"
-  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "dotenv": "^16.6.1",
