@@ -163,7 +163,6 @@ app.get('/suporte',(req,res)=>{
     }
 })
 
-
 // Cria os elementos da lista no html:
 
 async function listarProdutos(req,res) {

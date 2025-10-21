@@ -13,7 +13,7 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="/sistema" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+            <a href="/vitrine" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior');">
                 ← Voltar
             </a>
         </nav>
@@ -27,9 +27,9 @@
                 <div class="user-info" role="region" aria-label="Informações do prestador atual">
                     <h2>Dados do Prestador</h2>
                     
-                    <p><strong>Nome:</strong> <%= user.nome %> </p>
+                    <p><strong>Nome:</strong> <%= user.nome_razao_social %> </p>
                     <p><strong>Email:</strong> <%= user.email %> </p>
-                    <p><strong>Tipo:</strong> <%= user.produto_servico %> </p>
+                    <p><strong>Tipo:</strong> <%= user.tipo_servico %> </p>
                 </div>
 
                 <div class="form-section">
@@ -49,7 +49,10 @@
 
                     <div class="input-container">
                         <label for="valor" class="input-label required">Valor (R$)</label>
-                        <input type="text" 
+                        <input type="number"
+                                step="0.01"
+                                min="0"
+                                placeholder="0.00"
                                name="valor" 
                                id="valor"
                                class="input-field" 

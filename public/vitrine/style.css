@@ -160,6 +160,29 @@ header p {
 }
 
 /* Botão */
+
+.add-btn {
+  background-color: #004085;
+  vertical-align: middle;
+  border: none;
+  align-self: center;
+  border-radius: 15px;
+  padding: 12px;
+  width: 80%;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.add-btn a{
+    text-decoration: none;
+    padding: 12px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
 .action-btn {
   background-color: #004085;
   border: none;
