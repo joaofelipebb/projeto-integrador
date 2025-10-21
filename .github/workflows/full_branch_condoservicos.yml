@@ -60,4 +60,5 @@ jobs:
         with:
           app-name: 'condoservicos'
           slot-name: 'Production'
-          package: ./node-app
+          package: .
+          # package: ./node-app
