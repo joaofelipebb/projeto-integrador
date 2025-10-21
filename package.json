@@ -9,6 +9,9 @@
     "dev": "nodemon server.js",
     "devStart": "nodemon server.js"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "keywords": [
     "nodejs",
     "mysql",
@@ -31,8 +34,5 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
-  },
-  "engines": {
-  "node": "22.x"
-}
+  }
 }
