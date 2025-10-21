@@ -35,7 +35,8 @@ jobs:
         with:
           name: node-app
           # path: .
-          path: ./node-app
+          path: .
+          # path: ./node-app
 
   deploy:
     runs-on: ubuntu-latest
