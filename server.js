@@ -1,4 +1,4 @@
-// Update
+// // Update
 
 import express from 'express'
 import bcrypt from 'bcrypt'
@@ -80,6 +80,12 @@ async function checkDatabaseConnection(req, res, next) {
             message: 'Serviço temporariamente indisponível. Tente novamente em instantes.'
         })
     }
+}
+
+// Função auxiliar para gerar próximo ID
+async function getNextId(conn, tabela, campoId) {
+    const [result] = await conn.execute(`SELECT MAX(${campoId}) as maxId FROM ${tabela}`)
+    return (result[0].maxId || 0) + 1
 }
 
 // Rotas do node:
@@ -252,6 +258,9 @@ app.post('/criar_morador', async (req,res)=>{
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+        
+        // Gerar próximo ID
+        const nextId = await getNextId(conn, 'usuarios', 'id_usuarios')
 
         let [max_id] = await conn.execute('select max(id_usuarios) from usuarios')
         let id_user = max_id[0]['max(id_usuarios)'] + 1
