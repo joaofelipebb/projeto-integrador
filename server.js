@@ -1,4 +1,4 @@
-// Update
+// // Update
 
 import express from 'express'
 import bcrypt from 'bcrypt'
@@ -80,6 +80,12 @@ async function checkDatabaseConnection(req, res, next) {
             message: 'Serviço temporariamente indisponível. Tente novamente em instantes.'
         })
     }
+}
+
+// Função auxiliar para gerar próximo ID
+async function getNextId(conn, tabela, campoId) {
+    const [result] = await conn.execute(`SELECT MAX(${campoId}) as maxId FROM ${tabela}`)
+    return (result[0].maxId || 0) + 1
 }
 
 // Rotas do node:
@@ -252,12 +258,16 @@ app.post('/criar_morador', async (req,res)=>{
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+        
+        // Gerar próximo ID
+        const nextId = await getNextId(conn, 'usuarios', 'id_usuarios')
 
         const query = `INSERT INTO usuarios 
-            (nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            (id_usuarios, nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         
-       await conn.execute(query, [ 
+       await conn.execute(query, [
+            nextId,
             req.body.nome,
             req.body.email,
             hashedPassword,
@@ -289,11 +299,16 @@ app.post('/criar_fornecedor', async (req,res)=>{
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
-          const query = `INSERT INTO prestadores 
-            (nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        
+        // Gerar próximo ID
+        const nextId = await getNextId(conn, 'prestadores', 'id_prestadores')
+        
+        const query = `INSERT INTO prestadores 
+            (id_prestadores, nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
         
         await conn.execute(query, [
+            nextId,
             req.body.nome,
             req.body.produto_servico,
             req.body.descricao,
