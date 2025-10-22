@@ -210,6 +210,7 @@ app.post('/nova_avaliacao', async (req,res)=>{
 
         if (avalExist.length === 0){
             await conn.execute('INSERT INTO avaliacoes (usuario_id, prestador_id, data_inicio, data_fim, nota, comentario) VALUES (?, ?, ?, ?, ?, ?)',[newAvaliacao.usuario_id, newAvaliacao.prestador_id, newAvaliacao.data_inicio, newAvaliacao.data_fim, newAvaliacao.nota, newAvaliacao.comentario])
+            res.redirect('/vitrine')
         } else {
             error_page(res, '/vitrine', 'Você já avaliou este fornecedor!')
         }
@@ -249,8 +250,8 @@ async function listarProdutos(req,res) {
 
                 let aval = parseFloat(avalRaw[0][0]['avg(nota)']).toFixed(2)
 
-                if (!aval){
-                    item.avaliacaoStr = 'Sem avaliação'
+                if (isNaN(aval)){
+                    item.avaliacaoStr = '<p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de 5 estrelas">Sem avaliação.</span></p> '
                 } else {
                     item.avaliacao = aval
                     item.avaliacaoStr = `<p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>`
