@@ -33,9 +33,14 @@ jobs:
       - name: Create deployment package
         run: |
           mkdir deploy
-          cp -r node-app/* deploy/
+          cp -r node-app/. deploy/
+          cp -r views/. deploy/views/
+          cp -r public/. deploy/public/
           # Inclui README.md (ou outros arquivos da raiz)
           cp README.md deploy/
+          cp server.js deploy/
+          cp package.json deploy/
+          
 
       # Faz upload do artefato (pasta deploy)
       - name: Upload artifact for deployment job
