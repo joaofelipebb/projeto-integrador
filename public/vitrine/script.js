@@ -1,58 +1,4 @@
-// Dados dos prestadores de serviço
-// const produtos = [
-//     {
-//       nome: "João Silva",
-//       email: "joao@email.com",
-//       telefone: "(11) 99999-1111",
-//       categoria: "Manutenção",
-//       subcategoria: "Serviços Elétricos",
-//       valor: "R$ 150,00",
-//       avaliacao: "4.5"
-//     },
-//     {
-//       nome: "Maria Souza",
-//       email: "maria@email.com",
-//       telefone: "(11) 98888-2222",
-//       categoria: "Beleza",
-//       subcategoria: "Cabeleireira",
-//       valor: "R$ 80,00",
-//       avaliacao: "4.8"
-//     },
-//     {
-//       nome: "Carlos Pereira",
-//       email: "carlos@email.com",
-//       telefone: "(11) 97777-3333",
-//       categoria: "Reforma",
-//       subcategoria: "Serviços de Pintura",
-//       valor: "R$ 500,00",
-//       avaliacao: "4.7"
-//     }
-// ];
-
 let zoomLevel = 1.0;
-
-// function renderizarProdutos() {
-//     const lista = document.getElementById("produtos-lista");
-    
-//     produtos.forEach(prod => {
-//         card.className = "produto-card";
-       
-//         const buttonText = `Entrar em contato com ${prod.nome}, prestador de ${prod.subcategoria}`;
-       
-//         card.innerHTML = `
-//           <div>
-//               <h4>${prod.subcategoria}</h4>
-//               <p><strong>Prestador:</strong> ${prod.nome}</p>
-//               <p><strong>Contato:</strong> ${prod.telefone} | ${prod.email}</p>
-//               <p><strong>Categoria:</strong> ${prod.categoria}</p>
-//               <p><strong>Valor:</strong> ${prod.valor}</p>
-//               <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${prod.avaliacao} de 5 estrelas">⭐</span> ${prod.avaliacao}</p>
-//           </div>
-//           <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
-//         `;
-//         lista.appendChild(card);
-//     });
-// }
 
 function ajustarZoom(factor) {
     zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
@@ -82,6 +28,34 @@ function inicializarAcessibilidade() {
     
     zoomOutBtn.addEventListener("click", function() {
         ajustarZoom(-0.2);
+    });
+}
+
+function inicializarPesquisa() {
+    const searchInput = document.getElementById("search-input");
+    const clearBtn = document.getElementById("clear-search");
+    const cards = document.querySelectorAll(".produto-card");
+    
+    searchInput.addEventListener("input", function() {
+        const termo = this.value.toLowerCase().trim();
+        
+        clearBtn.classList.toggle("active", termo.length > 0);
+        
+        cards.forEach(card => {
+            const texto = card.textContent.toLowerCase();
+            if (texto.includes(termo)) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+    
+    clearBtn.addEventListener("click", function() {
+        searchInput.value = "";
+        clearBtn.classList.remove("active");
+        cards.forEach(card => card.style.display = "");
+        searchInput.focus();
     });
 }
 

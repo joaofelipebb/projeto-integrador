@@ -56,18 +56,9 @@ app.use(session({
         secure: process.env.NODE_ENV === 'production',
         maxAge: 24 * 60 * 60 * 1000,
         httpOnly: true,
-        sameSite: 'lax'
+        sameSite: 'strict'
     }
 }))
-
-
-// verificar autenticação
-function isAuthenticated(req, res, next) {
-    if (req.session.user) {
-        return next()
-    }
-    res.redirect('/login')
-}
 
 // verificar conexão com banco
 async function checkDatabaseConnection(req, res, next) {
@@ -128,9 +119,9 @@ app.get('/sistema',(req,res)=>{
 })
 
 app.get('/inserir_avaliacao', async (req,res)=>{
-    if (req.session.authorized){
-
-        res.render('inserir_avaliacao',{user: req.session.user,lista_prestadores: await listarFornecedores(req,res)})
+    let user = req.session.user
+    if (req.session.authorized && user.tipo === "Morador"){
+        res.render('inserir_avaliacao',{user,lista_prestadores: await listarFornecedores(req,res)})
     } else {
         res.redirect('/')
     }
@@ -241,9 +232,9 @@ async function listarProdutos(req,res) {
         let user = req.session.user
 
         if (user.tipo === 'Morador'){
-            [produtos] = await conn.execute('SELECT * FROM produto_servico LIMIT 10;');
+            [produtos] = await conn.execute('SELECT * FROM produto_servico LIMIT 20;');
         } else {
-            [produtos] = await conn.execute('SELECT * FROM produto_servico WHERE prestador_id = ? LIMIT 10;', [user.id_prestadores]);
+            [produtos] = await conn.execute('SELECT * FROM produto_servico WHERE prestador_id = ? LIMIT 20;', [user.id_prestadores])
         }
         
         let lista = '';
@@ -252,7 +243,18 @@ async function listarProdutos(req,res) {
         if (produtos && produtos.length > 0) {
             
             for (const item of produtos) {
-                let [prestadores] = await conn.execute('SELECT * FROM prestadores WHERE id_prestadores = ?;',[item.prestador_id]);
+                let [prestadores] = await conn.execute('SELECT * FROM prestadores WHERE id_prestadores = ?;',[item.prestador_id])
+
+                let avalRaw = await conn.execute('select avg(nota) from avaliacoes where prestador_id = ?;',[item.prestador_id])
+
+                let aval = parseFloat(avalRaw[0][0]['avg(nota)']).toFixed(2)
+
+                if (!aval){
+                    item.avaliacaoStr = 'Sem avaliação'
+                } else {
+                    item.avaliacao = aval
+                    item.avaliacaoStr = `<p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>`
+                }
                 
                 if (prestadores && prestadores.length > 0) {
                     const prest = prestadores[0];
@@ -264,8 +266,8 @@ async function listarProdutos(req,res) {
                             <p><strong>Prestador:</strong> ${prest.nome_razao_social}</p>
                             <p><strong>Contato:</strong> ${prest.telefone} | ${prest.email}</p>
                             <p><strong>Categoria:</strong> ${prest.tipo_servico}</p>
-                            <p><strong>Valor:</strong> R$ ${item.valor}</p>
-                            <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>
+                            <p><strong>Valor:</strong> R$ ${parseFloat(item.valor).toFixed(2)}</p>
+                            ${item.avaliacaoStr}
                         </div>
                         <a href="tel: ${prest.telefone}">
                         <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button></a>
