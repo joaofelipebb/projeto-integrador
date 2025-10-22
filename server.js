@@ -253,11 +253,17 @@ app.post('/criar_morador', async (req,res)=>{
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
 
-        const query = `INSERT INTO usuarios 
-            (nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        
-       await conn.execute(query, [ 
+        let [max_id] = await conn.execute('select max(id_usuarios) from usuarios')
+        let id_user = max_id[0]['max(id_usuarios)'] + 1
+
+        if (max_id.length === 0){
+            id_user = 1
+        } else {
+
+        const query = 'INSERT INTO usuarios (id_usuarios, nome_completo, email, senha, telefone, sexo, data_nascimento, cidade, estado, endereco, interesse) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+
+        await conn.execute(query, [
+            id_user, 
             req.body.nome,
             req.body.email,
             hashedPassword,
@@ -268,9 +274,10 @@ app.post('/criar_morador', async (req,res)=>{
             req.body.estado,
             req.body.endereco,
             req.body.interesse
-         ])
+            ])
+            res.redirect('/login')
+        }
         
-          res.redirect('/login')
     } catch (error) {
         console.error('Erro ao criar morador:', error)
         res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
@@ -289,20 +296,29 @@ app.post('/criar_fornecedor', async (req,res)=>{
 
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
-          const query = `INSERT INTO prestadores 
-            (nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
         
-        await conn.execute(query, [
-            req.body.nome,
-            req.body.produto_servico,
-            req.body.descricao,
-            req.body.telefone,
-            req.body.email,
-            JSON.stringify(req.body.dias_disponiveis) || '[]',
-            req.body.referencias,
-            hashedPassword
-        ])
+        let [max_id] = await conn.execute('select max(id_prestadores) from prestadores')
+        let id_user = max_id[0]['max(id_prestadores)'] + 1
+
+        if (max_id.length === 0){
+            id_user = 1
+        } else {
+        
+            const query = `INSERT INTO prestadores (id_prestadores, nome_razao_social, tipo_servico, descricao, telefone, email, disponibilidade, referencias, senha) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            
+            await conn.execute(query, [
+                id_user,
+                req.body.nome,
+                req.body.produto_servico,
+                req.body.descricao,
+                req.body.telefone,
+                req.body.email,
+                JSON.stringify(req.body.dias_disponiveis) || '[]',
+                req.body.referencias,
+                hashedPassword
+            ])
+        }
         
         res.redirect('/login')
     } catch (error) {
