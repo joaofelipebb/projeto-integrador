@@ -1,3 +1,5 @@
+// Update
+
 import express from 'express'
 import bcrypt from 'bcrypt'
 import path from 'path'
@@ -278,6 +280,7 @@ app.post('/criar_morador', async (req,res)=>{
 })
 
 //  criação de usuário tipo fornecedor
+//  teste
 
 app.post('/criar_fornecedor', async (req,res)=>{
     let conn
