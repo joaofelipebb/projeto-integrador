@@ -9,6 +9,7 @@ import ejs from 'ejs'
 import dotenv from 'dotenv'
 import mysql from 'mysql2/promise'
 import 'dotenv/config';
+import e from 'express'
 
 dotenv.config()
 
@@ -53,6 +54,7 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         secure: process.env.NODE_ENV === 'production',
+        maxAge: 24 * 60 * 60 * 1000,
         httpOnly: true,
         sameSite: 'lax'
     }
@@ -82,13 +84,9 @@ async function checkDatabaseConnection(req, res, next) {
     }
 }
 
-// Função auxiliar para gerar próximo ID
-async function getNextId(conn, tabela, campoId) {
-    const [result] = await conn.execute(`SELECT MAX(${campoId}) as maxId FROM ${tabela}`)
-    return (result[0].maxId || 0) + 1
-}
-
-// Rotas do node:
+/////////////////////////////////////////////////////////////
+////////////////////// Rotas do node: ///////////////////////
+/////////////////////////////////////////////////////////////
 
 app.get('/home',(req,res)=>{
     // Verificação de login realizado ou não
@@ -129,6 +127,14 @@ app.get('/sistema',(req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
+app.get('/inserir_avaliacao', async (req,res)=>{
+    if (req.session.authorized){
+
+        res.render('inserir_avaliacao',{user: req.session.user,lista_prestadores: await listarFornecedores(req,res)})
+    } else {
+        res.redirect('/')
+    }
+})
 
 app.get('/inserir_prod_serv',(req,res)=>{
 
@@ -140,35 +146,89 @@ app.get('/inserir_prod_serv',(req,res)=>{
     }
 })
 
-app.post('/new_prod_serv',async (req,res)=>{
-    let conn = await pool.getConnection()
-    try {
-            let user = req.session.user
-            let valorRaw = req.body.valor
-
-            let prod = {
-                email: user.email,
-                subcategoria : req.body.produto_servico,
-                valor: `R$ ${valorRaw.toString()}`}
-            let [produto_existe] = await conn.execute('SELECT email,subcategoria FROM produtos WHERE email = ? AND subcategoria = ?',[prod.email, prod.subcategoria])
-            
-            if (produto_existe.length === 0){
-                await conn.execute('INSERT INTO produtos (email, subcategoria, valor) VALUES (?, ?, ?)',[prod.email, prod.subcategoria, prod.valor])
-                res.redirect('/vitrine')
-            } else {
-                return error_page(res, '/inserir_prod_serv', 'Produto já cadastrado!');
-            }
-    } catch(e) {
-        res.status(902).send()
-    }
-})
-
 app.get('/suporte',(req,res)=>{
     if(req.session.authorized){
         res.render('suporte')
     } else {
         res.redirect('/')
     }
+})
+
+app.get('/vitrine',async (req,res)=>{
+    if(req.session.authorized){
+        res.render('vitrine', { lista_produtos: await listarProdutos(req, res) , user:req.session.user})
+    } else {
+        res.redirect('/')
+    }
+})
+
+app.get('/logout',(req,res)=>{
+    req.session.destroy()
+    res.redirect('/home')
+})
+
+function error_page(res, nxt_page, display_error) {
+    res.render('error', {res, nxt_page , display_error })
+}
+/////////////////////////////////////////////////////////////
+//////////////////////// Fim rotas //////////////////////////
+/////////////////////////////////////////////////////////////
+
+// Rota para adicionar produto no BD
+
+app.post('/new_prod_serv',async (req,res)=>{
+    let conn = await pool.getConnection()
+    try {
+            let user = req.session.user
+
+            let prod = {
+                prestador_id: user.id_prestadores,
+                nome_produto_servico : req.body.produto_servico,
+                valor: req.body.valor}
+            let [produto_existe] = await conn.execute('SELECT prestador_id, nome_produto_servico FROM produto_servico WHERE prestador_id = ? AND nome_produto_servico = ?',[prod.prestador_id, prod.nome_produto_servico])
+            if (produto_existe.length === 0){
+                await conn.execute('INSERT INTO produto_servico (prestador_id, nome_produto_servico, valor) VALUES (?, ?, ?)',[prod.prestador_id, prod.nome_produto_servico, prod.valor])
+                res.redirect('/vitrine')
+            } else {
+                return error_page(res, '/inserir_prod_serv', 'Produto já cadastrado!');
+            }
+    } catch(e) {
+        console.log(e)
+        res.status(902).send(e)
+    }
+})
+
+// Rota para adicionar avaliação no BD
+
+app.post('/nova_avaliacao', async (req,res)=>{
+    let conn
+    let user = req.session.user
+    try {
+        conn = await pool.getConnection()
+
+        let newAvaliacao = {
+            usuario_id : user.id_usuarios,
+            prestador_id : req.body.prestador_id,
+            data_inicio : req.body.data_inicio,
+            data_fim : req.body.data_fim,
+            nota: req.body.nota,
+            comentario: req.body.comentario
+        }
+
+        let [avalExist] = await conn.execute('SELECT usuario_id, prestador_id FROM avaliacoes WHERE usuario_id = ? AND prestador_id = ?', [newAvaliacao.usuario_id, newAvaliacao.prestador_id])
+
+        if (avalExist.length === 0){
+            await conn.execute('INSERT INTO avaliacoes (usuario_id, prestador_id, data_inicio, data_fim, nota, comentario) VALUES (?, ?, ?, ?, ?, ?)',[newAvaliacao.usuario_id, newAvaliacao.prestador_id, newAvaliacao.data_inicio, newAvaliacao.data_fim, newAvaliacao.nota, newAvaliacao.comentario])
+        } else {
+            error_page(res, '/vitrine', 'Você já avaliou este fornecedor!')
+        }
+    } catch(e) {
+        res.status(809).send(e)
+        console.log(e)
+    } finally {
+        if (conn) conn.release()
+    }
+    
 })
 
 // Cria os elementos da lista no html:
@@ -179,10 +239,11 @@ async function listarProdutos(req,res) {
         conn = await pool.getConnection();
         let produtos = []
         let user = req.session.user
+
         if (user.tipo === 'Morador'){
-            [produtos] = await conn.execute('SELECT * FROM produtos LIMIT 10;');
+            [produtos] = await conn.execute('SELECT * FROM produto_servico LIMIT 10;');
         } else {
-            [produtos] = await conn.execute('SELECT * FROM produtos WHERE email = ? LIMIT 10;', [user.email]);
+            [produtos] = await conn.execute('SELECT * FROM produto_servico WHERE prestador_id = ? LIMIT 10;', [user.id_prestadores]);
         }
         
         let lista = '';
@@ -191,20 +252,19 @@ async function listarProdutos(req,res) {
         if (produtos && produtos.length > 0) {
             
             for (const item of produtos) {
-                let [prestadores] = await conn.execute('SELECT * FROM prestadores WHERE email = ?;',[item.email]);
-
+                let [prestadores] = await conn.execute('SELECT * FROM prestadores WHERE id_prestadores = ?;',[item.prestador_id]);
                 
                 if (prestadores && prestadores.length > 0) {
                     const prest = prestadores[0];
                     
-                    let buttonText = `Entrar em contato com ${prest.nome_razao_social}, prestador de ${item.subcategoria}`;
+                    let buttonText = `Entrar em contato com ${prest.nome_razao_social}, prestador de ${prest.tipo_servico}`;
                     let novoitem = `<div class="produto-card">
                         <div>
-                            <h4>${item.subcategoria}</h4>
+                            <h4>${prest.tipo_servico}</h4>
                             <p><strong>Prestador:</strong> ${prest.nome_razao_social}</p>
-                            <p><strong>Contato:</strong> ${prest.telefone} | ${item.email}</p>
+                            <p><strong>Contato:</strong> ${prest.telefone} | ${prest.email}</p>
                             <p><strong>Categoria:</strong> ${prest.tipo_servico}</p>
-                            <p><strong>Valor:</strong> ${item.valor}</p>
+                            <p><strong>Valor:</strong> R$ ${item.valor}</p>
                             <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>
                         </div>
                         <a href="tel: ${prest.telefone}">
@@ -224,30 +284,42 @@ async function listarProdutos(req,res) {
         
     } catch (error) {
         console.error('💥 Erro ao listar produtos:', error);
+        res.status(905).send(e)
         throw error;
     } finally {
         if (conn) conn.release();
     }
 }
 
-app.get('/vitrine',async (req,res)=>{
-    if(req.session.authorized){
-        res.render('vitrine', { lista_produtos: await listarProdutos(req, res) , user:req.session.user})
-    } else {
-        res.redirect('/')
-    }
-})
+async function listarFornecedores(req,res) {
+    let conn
 
-app.get('/logout',(req,res)=>{
-    req.session.destroy()
-    res.redirect('/home')
-})
+    try {
+        conn = await pool.getConnection()
+
+        let [prestadores] = await conn.execute('select id_prestadores, nome_razao_social from prestadores')
+
+        let fornecedoresLista = ''
+
+        for (const item of prestadores) {
+            let novoitemFornecedor = `<option value="${item.id_prestadores}">${item.nome_razao_social}</option>
+            `
+            
+            fornecedoresLista += novoitemFornecedor
+        }
+        return fornecedoresLista
+
+    } catch (error) {
+        console.error('💥 Erro ao listar produtos:', error);
+        res.status(915).send(e)
+        throw error;
+    } finally {
+        if (conn) conn.release();
+    }
+}
 
 // Função de erro: (não vai possuir route para evitar bugs ou quedas)
 
-function error_page(res, nxt_page, display_error) {
-    res.render('error', {res, nxt_page , display_error })
-}
 
 // criação de usuário tipo morador
 
@@ -259,9 +331,6 @@ app.post('/criar_morador', async (req,res)=>{
         const salt = await bcrypt.genSalt(10)
         const hashedPassword = await bcrypt.hash(req.body.senha, salt)
         
-        // Gerar próximo ID
-        const nextId = await getNextId(conn, 'usuarios', 'id_usuarios')
-
         let [max_id] = await conn.execute('select max(id_usuarios) from usuarios')
         let id_user = max_id[0]['max(id_usuarios)'] + 1
 
@@ -296,7 +365,6 @@ app.post('/criar_morador', async (req,res)=>{
 })
 
 //  criação de usuário tipo fornecedor
-//  teste
 
 app.post('/criar_fornecedor', async (req,res)=>{
     let conn
@@ -376,6 +444,7 @@ app.post('/users/login', async (req, res) => {
                 usuarios[0].tipo = "Fornecedor"
             }
         }
+
         
         if (usuarios.length === 0) {
             return error_page(res, '/', 'Usuário não encontrado!')

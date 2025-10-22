@@ -57,11 +57,13 @@
                            aria-label="Alterar seus dados cadastrais como morador">
                             Alterar Cadastro
                         </a>
-                        <a class="botao" 
-                           href="inserir_avaliacao.php"
-                           aria-label="Inserir nova avaliação de produto ou serviço">
-                            Inserir Avaliação
-                        </a>
+                        <% if (user.tipo === "Morador") { %>
+                            <a class="botao" 
+                            href="/inserir_avaliacao"
+                            aria-label="Inserir nova avaliação de produto ou serviço">
+                                Inserir Avaliação
+                            </a>
+                        <% } %>
                         <a class="botao" 
                            href="altera_cadastro_fornecedor.php"
                            aria-label="Alterar seus dados cadastrais como fornecedor"

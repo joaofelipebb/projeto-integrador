@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 firstErrorField.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         } else {
+            form.submit();
             feedbackArea.innerHTML = `
                 <div class="success-message" role="status">
                     <strong>Avaliação enviada com sucesso!</strong>

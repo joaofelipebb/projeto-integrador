@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inserir Avaliação - Sistema Acessível</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/inserir_avaliacao/style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -13,14 +13,14 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="#" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+            <a href="/" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior');">
                 ← Voltar
             </a>
         </nav>
     </header>
 
     <main id="main-content" class="container">
-        <form action="" method="POST" novalidate>
+        <form action="/nova_avaliacao" method="POST" novalidate>
             <fieldset>
                 <legend>Formulário de Avaliação de Prestador</legend>
             
@@ -34,10 +34,8 @@
                     <label for="prestador_id" class="required">Selecione o Prestador</label>
                     <select name="prestador_id" id="prestador_id" required aria-describedby="prestador-help">
                         <option value="">-- Escolha um prestador --</option>
-                        <option value="1">Maria Santos Ltda</option>
-                        <option value="2">Carlos Pereira Serviços</option>
-                        <option value="3">Ana Costa Consultoria</option>
-                        <option value="4">Pedro Oliveira & Associados</option>
+                        <%- lista_prestadores %>
+                        
                     </select>
                     <div id="prestador-help" class="required-note">
                         Campo obrigatório. Selecione o prestador que você deseja avaliar.
@@ -112,7 +110,7 @@
                     <strong>Campos marcados com (*) são obrigatórios.</strong>
                 </p>
 
-                <button type="submit" name="submit" class="submit-btn" 
+                <button type="enviar" name="enviar" class="submit-btn" 
                         aria-describedby="submit-help">
                     Enviar Avaliação
                 </button>
@@ -139,7 +137,7 @@
         </div>
     </div>
 
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+<script src="/config.js"></script>
+<script src="/inserir_avaliacao/script.js"></script>
 </body>
 </html>
