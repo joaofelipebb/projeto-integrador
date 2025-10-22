@@ -199,7 +199,8 @@ async function listarProdutos(req,res) {
                             <p><strong>Valor:</strong> ${item.valor}</p>
                             <p><strong>Avaliação:</strong> <span role="img" aria-label="Avaliação de ${item.avaliacao} de 5 estrelas">⭐</span> ${item.avaliacao}</p>
                         </div>
-                        <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button>
+                        <a href="tel: ${prest.telefone}">
+                        <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button></a>
                     </div>`;
                     
                     lista += novoitem;

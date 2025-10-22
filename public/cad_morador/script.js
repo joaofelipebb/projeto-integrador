@@ -1,7 +1,7 @@
 const formElement = document.querySelector('form');
 const inputs = document.querySelectorAll('.form-input, .date-field, .select-field');
 const radioGroups = document.querySelectorAll('[role="radiogroup"]');
-const submitBtn = document.querySelector('.submit-button');
+const enviar = document.getElementById('enviar');
 const emailField = document.getElementById('email');
 
 // Validação e acessibilidade em JavaScript
@@ -213,9 +213,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (isFormValid) {
             // Atualiza o botão
-            if (submitBtn) {
-                submitBtn.textContent = 'Cadastrando...';
-                submitBtn.disabled = true;
+            if (enviar) {
+                enviar.textContent = 'Cadastrando...';
+                enviar.disabled = true;
             }
             formElement.submit();
         } else {
@@ -247,8 +247,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Anunciar mudanças importantes para leitores de tela
-    if (submitBtn) {
-        submitBtn.addEventListener('click', function() {
+    if (enviar) {
+        enviar.addEventListener('click', function() {
             this.setAttribute('aria-pressed', 'true');
             setTimeout(() => {
                 this.removeAttribute('aria-pressed');
