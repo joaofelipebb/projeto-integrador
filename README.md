@@ -18,7 +18,7 @@
 | André Perantoni Guigen            | 23207477   |
 | Eliton Mauro Nachbar              | 23207355   |
 | Feliphe Gomes Tebalde             | 23209995   |
-| Flavio Jorge de Medeiros          | 23205233x   |
+| Flavio Jorge de Medeiros          | 23205233   |
 | Gustavo Nunes Melo                | 23227579   |
 | João Felipe B. Brandão            | 23201444   |
 | Vinicius Santiago Ramos           | 23205584   |
