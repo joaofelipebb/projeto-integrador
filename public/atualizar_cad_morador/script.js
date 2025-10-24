@@ -8,36 +8,36 @@ document.addEventListener('DOMContentLoaded', () => {
         mensagemDiv.classList.remove(isError ? 'success-message' : 'error-message');
     };
 
-    const fetchUserData = async () => {
-        try {
-            // Simulação de dados do usuário para preencher o formulário
-            const data = {
-                nome_completo: "João Silva",
-                email: "joao.silva@condo.com",
-                senha: "senha_segura123", // Em um cenário real, a senha não seria pré-preenchida
-                telefone: "(11) 99876-5432",
-                data_nascimento: "1990-05-20",
-                condominio: "Condomínio Exemplo",
-                rua: "Rua das Rosas",
-                numero_casa: "456"
-            };
+    // const fetchUserData = async () => {
+    //     try {
+    //         // Simulação de dados do usuário para preencher o formulário
+    //         const data = {
+    //             nome_completo: "João Silva",
+    //             email: "joao.silva@condo.com",
+    //             senha: "senha_segura123", // Em um cenário real, a senha não seria pré-preenchida
+    //             telefone: "(11) 99876-5432",
+    //             data_nascimento: "1990-05-20",
+    //             condominio: "Condomínio Exemplo",
+    //             rua: "Rua das Rosas",
+    //             numero_casa: "456"
+    //         };
             
-            document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_completo}!`;
-            document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
-            document.getElementById('nome').value = data.nome_completo || "";
-            document.getElementById('email').value = data.email || "";
-            document.getElementById('senha').value = data.senha || "";
-            document.getElementById('telefone').value = data.telefone || "";
-            document.getElementById('data_nascimento').value = data.data_nascimento || "";
-            document.getElementById('condominio').value = data.condominio || "";
-            document.getElementById('rua').value = data.rua || "";
-            document.getElementById('numero_casa').value = data.numero_casa || "";
+    //         document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_completo}!`;
+    //         document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
+    //         document.getElementById('nome').value = data.nome_completo || "";
+    //         document.getElementById('email').value = data.email || "";
+    //         document.getElementById('senha').value = data.senha || "";
+    //         document.getElementById('telefone').value = data.telefone || "";
+    //         document.getElementById('data_nascimento').value = data.data_nascimento || "";
+    //         document.getElementById('condominio').value = data.condominio || "";
+    //         document.getElementById('rua').value = data.rua || "";
+    //         document.getElementById('numero_casa').value = data.numero_casa || "";
 
-        } catch (error) {
-            console.error('Erro:', error);
-            showMessage(error.message, true);
-        }
-    };
+    //     } catch (error) {
+    //         console.error('Erro:', error);
+    //         showMessage(error.message, true);
+    //     }
+    // };
 
     const handleFormSubmit = async (event) => {
         event.preventDefault();
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     form.addEventListener('submit', handleFormSubmit);
-    fetchUserData();
+    // fetchUserData();
     
     // JavaScript para a funcionalidade de acessibilidade
     const acessibilityBox = document.getElementById("acessibilityBox");

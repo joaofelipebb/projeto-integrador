@@ -1,5 +1,3 @@
-// // Update
-
 import express from 'express'
 import bcrypt from 'bcrypt'
 import path from 'path'
@@ -118,6 +116,22 @@ app.get('/sistema',(req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
+app.get('/update_forn', (req,res)=>{
+    let user = req.session.user
+    if (req.session.authorized){
+        res.render('atualizar_cad_fornecedor',{authorized:true, user})
+    }
+    else {res.render('home',{authorized:false})}
+})
+
+app.get('/update_mora', (req,res)=>{
+    let user = req.session.user
+    if (req.session.authorized){
+        res.render('atualizar_cad_morador',{authorized:true, user})
+    }
+    else {res.render('home',{authorized:false})}
+})
+
 app.get('/inserir_avaliacao', async (req,res)=>{
     let user = req.session.user
     if (req.session.authorized && user.tipo === "Morador"){
@@ -158,12 +172,15 @@ app.get('/logout',(req,res)=>{
     res.redirect('/home')
 })
 
+/////////////////////////////////////////////////////////////
+////////////////////// Fim rotas GET ////////////////////////
+/////////////////////////////////////////////////////////////
+
+// Função de erro: (não vai possuir route para evitar bugs ou quedas)
+
 function error_page(res, nxt_page, display_error) {
     res.render('error', {res, nxt_page , display_error })
 }
-/////////////////////////////////////////////////////////////
-//////////////////////// Fim rotas //////////////////////////
-/////////////////////////////////////////////////////////////
 
 // Rota para adicionar produto no BD
 
@@ -321,7 +338,6 @@ async function listarFornecedores(req,res) {
     }
 }
 
-// Função de erro: (não vai possuir route para evitar bugs ou quedas)
 
 
 // criação de usuário tipo morador
@@ -426,6 +442,24 @@ app.post('/check-email', async (req, res) => {
     }
 })
 
+// rota de atualização de info
+
+app.post('/update_user',async (req,res)=>{
+    let user = req.session.user
+
+    if (user.tipo === "Morador") {
+        
+    } else {
+        newData = {
+            nome_razao_social : req.body.nome_razao_social,
+            tipo_servico : req.body.tipo_servico,
+            descricao : req.body.descricao,
+            email : req.body.email,
+            dias_disponiveis : req.body.disponibilidade,
+            referencias : req.body.referencias
+        }
+    }
+})
 
 // login de usuário
 

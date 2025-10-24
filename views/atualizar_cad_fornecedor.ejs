@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Atualizar Cadastro - CONDOSERVIÇOS</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/atualizar_cad_fornecedor/style.css">
 </head>
 <body>
 
@@ -12,7 +12,7 @@
 
 <header role="banner">
     <nav aria-label="Navegação principal" role="navigation">
-        <a aria-label="Voltar para a página inicial" class="back-link" href="#" onclick="alert('Link para página inicial'); return false;">
+        <a aria-label="Voltar para a página inicial" class="back-link" href="/" onclick="alert('Link para página inicial'); ">
             ← Voltar
         </a>
     </nav>
@@ -24,15 +24,15 @@
             <legend>Atualizar Cadastro - Fornecedor</legend>
 
             <div class="user-info">
-                <h2 id="user-name">Bem-vindo, Carregando...</h2>
-                <p id="user-email"><strong>Email:</strong> Carregando...</p>
+                <h2 id="user-name">Bem-vindo, <%= user.nome_razao_social %></h2>
+                <p id="user-email"><strong>Email:</strong> <%= user.email %></p>
             </div>
 
             <div aria-live="polite" class="mensagem" id="mensagem" role="status"></div>
 
             <div class="info user-info">
-                <p><strong>Nome ou Razão Social:</strong> <span id="info-nome"></span></p>
-                <p><strong>Tipo de Serviço:</strong> <span id="info-servico"></span></p>
+                <p><strong>Nome ou Razão Social:</strong> <%= user.nome_razao_social %> </p>
+                <p><strong>Tipo de Serviço:</strong> <%= user.tipo_servico %></p>
             </div>
 
             <div class="input-container">
@@ -77,7 +77,7 @@
                 <input class="input-field" id="senha" name="senha" required="" type="password"/>
             </div>
 
-            <button class="submit-btn" id="submit" type="submit">Atualizar</button>
+            <button class="submit-btn" id="enviar" type="submit">Atualizar</button>
         </fieldset>
     </form>
 </main>
@@ -94,8 +94,30 @@
         <p>Esta página permite aos fornecedores de serviços atualizarem suas informações de cadastro, incluindo nome, tipo de serviço, descrição, contato, disponibilidade e referências. O formulário é a principal interface para essa atualização.</p>
     </div>
 </div>
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const nomeInput = document.getElementById("nome_razao_social");
+        const tipoInput = document.getElementById("tipo_servico");
+        const descricaoInput = document.getElementById("descricao");
+        const telInput = document.getElementById("telefone");
+        const emailInput = document.getElementById("email");
+        const disponInput = document.getElementById("disponibilidade");
+        const refInput = document.getElementById("referencias");
+
+        nomeInput.value = <%- JSON.stringify(user.nome_razao_social) %>;
+        tipoInput.value = <%- JSON.stringify(user.tipo_servico) %>;
+        descricaoInput.value = <%- JSON.stringify(user.descricao) %>;
+        telInput.value = <%- JSON.stringify(user.telefone) %>;
+        emailInput.value = <%- JSON.stringify(user.email) %>;
+        disponInput.value = <%- JSON.stringify(user.disponibilidade) %>;
+        refInput.value = <%- JSON.stringify(user.referencias) %>;
+        
+    });
+</script>
+
+<script src="/config.js"></script>
+<script src="/atualizar_cad_fornecedor/script.js"></script>
 </body>
 </html>
 

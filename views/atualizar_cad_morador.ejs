@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/atualizar_cad_morador/style.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
     
 <header role="banner">
     <nav role="navigation" aria-label="Navegação principal">
-        <a href="#" class="back-link" aria-label="Voltar para a página inicial" onclick="alert('Link para página inicial'); return false;">
+        <a href="/" class="back-link" aria-label="Voltar para a página inicial" onclick="alert('Link para página inicial');">
             ← Voltar
         </a>
     </nav>
@@ -27,8 +27,8 @@
             <legend>Atualizar Cadastro - Morador</legend>
             
             <div class="user-info">
-                <h2 id="user-name">Bem-vindo, Carregando...</h2>
-                <p id="user-email"><strong>Email:</strong> Carregando...</p>
+                <h2 id="user-name">Bem-vindo, <%= user.nome_completo %></h2>
+                <p id="user-email"><strong>Email:</strong> <%= user.email %></p>
             </div>
 
             <div id="mensagem" class="status-message" role="status" aria-live="polite"></div>
@@ -64,16 +64,16 @@
             </div>
 
             <div class="input-container">
-                <label for="rua" class="input-label">Nome da Rua</label>
-                <input type="text" id="rua" name="rua" class="input-field" required aria-required="true">
+                <label for="rua" class="input-label">Endereço</label>
+                <input type="text" id="endereco" name="endereco" class="input-field" required aria-required="true">
             </div>
 
             <div class="input-container">
-                <label for="numero_casa" class="input-label">N° da Casa</label>
-                <input type="text" id="numero_casa" name="numero_casa" class="input-field" required aria-required="true">
+                <label for="numero_casa" class="input-label">Cidade - Estado</label>
+                <input type="text" id="cidade" name="cidade" class="input-field" required aria-required="true">
             </div>
             
-            <button type="submit" id="submit" class="submit-btn">
+            <button type="submit" id="enviar" class="submit-btn">
                 Atualizar<span class="sr-only"> suas informações</span>
             </button>
         </fieldset>
@@ -93,7 +93,28 @@
     </div>
 </div>
 
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded",()=>{
+        const nomeInput = document.getElementById('nome');
+        const emailInput = document.getElementById('email');
+        const telInput = document.getElementById('telefone');
+        const nascInput = document.getElementById('data_nascimento');
+        const enderecoInput = document.getElementById('endereco');
+
+        nascInput.addEventListener("click",()=>{
+            console.log(nascInput.value)
+        })
+
+        nomeInput.value = <%- JSON.stringify(user.nome_completo) %>;
+        emailInput.value = <%- JSON.stringify(user.email) %>;
+        telInput.value = <%- JSON.stringify(user.telefone) %>;
+        nascInput.value = <%- JSON.stringify(user.data_nascimento.split('T')[0]) %>;
+        enderecoInput.value = <%- JSON.stringify(user.endereco) %>;
+    })
+</script>
+
+<script src="/config.js"></script>
+<script src="/atualizar_cad_morador/script.js"></script>
 </body>
 </html>

@@ -60,40 +60,40 @@ document.addEventListener('DOMContentLoaded', () => {
         mensagemDiv.classList.remove(isError ? 'success-message' : 'error-message');
     };
 
-    // Função para buscar os dados do usuário
-    const fetchUserData = async () => {
-        try {
-            // Simulação de dados do usuário para preencher o formulário
-            const data = {
-                nome_razao_social: "Maria Oliveira",
-                email: "maria.oliveria@email.com",
-                tipo_servico: "Serviços de Pintura",
-                descricao: "Especialista em pintura residencial e comercial, com 10 anos de experiência.",
-                telefone: "(11) 98765-4321",
-                disponibilidade: "Segunda a sexta, das 8h às 18h",
-                referencias: "Link para o portfólio no Behance: behance.net/maria.o",
-                senha: "senha_segura123" // Em um cenário real, a senha não seria pré-preenchida
-            };
+    // // Função para buscar os dados do usuário
+    // const fetchUserData = async () => {
+    //     try {
+    //         // Simulação de dados do usuário para preencher o formulário
+    //         const data = {
+    //             nome_razao_social: "Maria Oliveira",
+    //             email: "maria.oliveria@email.com",
+    //             tipo_servico: "Serviços de Pintura",
+    //             descricao: "Especialista em pintura residencial e comercial, com 10 anos de experiência.",
+    //             telefone: "(11) 98765-4321",
+    //             disponibilidade: "Segunda a sexta, das 8h às 18h",
+    //             referencias: "Link para o portfólio no Behance: behance.net/maria.o",
+    //             senha: "senha_segura123" // Em um cenário real, a senha não seria pré-preenchida
+    //         };
             
-            // Preenche os campos do formulário com os dados recebidos
-            document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_razao_social}!`;
-            document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
-            document.getElementById('info-nome').textContent = data.nome_razao_social;
-            document.getElementById('info-servico').textContent = data.tipo_servico;
-            document.getElementById('nome_razao_social').value = data.nome_razao_social || "";
-            document.getElementById('tipo_servico').value = data.tipo_servico || "";
-            document.getElementById('descricao').value = data.descricao || "";
-            document.getElementById('telefone').value = data.telefone || "";
-            document.getElementById('email').value = data.email || "";
-            document.getElementById('disponibilidade').value = data.disponibilidade || "";
-            document.getElementById('referencias').value = data.referencias || "";
-            document.getElementById('senha').value = data.senha || "";
+    //         // Preenche os campos do formulário com os dados recebidos
+    //         document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome_razao_social}!`;
+    //         document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
+    //         document.getElementById('info-nome').textContent = data.nome_razao_social;
+    //         document.getElementById('info-servico').textContent = data.tipo_servico;
+    //         document.getElementById('nome_razao_social').value = data.nome_razao_social || "";
+    //         document.getElementById('tipo_servico').value = data.tipo_servico || "";
+    //         document.getElementById('descricao').value = data.descricao || "";
+    //         document.getElementById('telefone').value = data.telefone || "";
+    //         document.getElementById('email').value = data.email || "";
+    //         document.getElementById('disponibilidade').value = data.disponibilidade || "";
+    //         document.getElementById('referencias').value = data.referencias || "";
+    //         document.getElementById('senha').value = data.senha || "";
 
-        } catch (error) {
-            console.error('Erro:', error);
-            showMessage("Erro ao buscar os dados do usuário.", true);
-        }
-    };
+    //     } catch (error) {
+    //         console.error('Erro:', error);
+    //         showMessage("Erro ao buscar os dados do usuário.", true);
+    //     }
+    // };
 
     // Função para enviar os dados atualizados
     const handleFormSubmit = async (event) => {
@@ -115,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
+            form.submit()
             // Simulação de sucesso
             const result = { message: 'Atualizado com sucesso!' };
             
@@ -134,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', handleFormSubmit);
 
     // Carrega os dados do usuário ao iniciar
-    fetchUserData();
+    // fetchUserData();
 
     // JavaScript para a funcionalidade de acessibilidade
     const acessibilityBox = document.getElementById("acessibilityBox");

@@ -52,30 +52,27 @@
                 <section class="nav-section">
                     <h3>Suas Opções</h3>
                     <div class="botoes">
-                        <a class="botao" 
-                           href="alterar_cadastro_morador.php"
-                           aria-label="Alterar seus dados cadastrais como morador">
-                            Alterar Cadastro
-                        </a>
+
                         <% if (user.tipo === "Morador") { %>
+                            <a class="botao" 
+                            href="/update_mora"
+                            aria-label="Alterar seus dados cadastrais como morador">
+                            Alterar Cadastro
+                            </a>
+                            
                             <a class="botao" 
                             href="/inserir_avaliacao"
                             aria-label="Inserir nova avaliação de produto ou serviço">
-                                Inserir Avaliação
+                            Inserir Avaliação
+                            </a>
+                        <% } else { %>
+                            <a class="botao" 
+                            href="/update_forn"
+                            aria-label="Alterar seus dados cadastrais como fornecedor">
+                            Alterar Cadastro
                             </a>
                         <% } %>
-                        <a class="botao" 
-                           href="altera_cadastro_fornecedor.php"
-                           aria-label="Alterar seus dados cadastrais como fornecedor"
-                           style="display: none;">
-                            Alterar Cadastro
-                        </a>
-                        <a class="botao" 
-                           href="inserir_produto_servico.php"
-                           aria-label="Inserir novo produto ou serviço na vitrine"
-                           style="display: none;">
-                            Inserir Produto ou Serviço
-                        </a>
+
                     </div>
                 </section>
             </nav>
