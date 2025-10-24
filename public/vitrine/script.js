@@ -7,15 +7,11 @@ function ajustarZoom(factor) {
 
 function inicializarPesquisa() {
     const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clear-search");
     const cards = document.querySelectorAll(".produto-card");
     
     searchInput.addEventListener("input", function() {
-        console.log('eae lek');
         const termo = this.value.toLowerCase().trim();
         
-        clearBtn.classList.toggle("active", termo.length > 0);
-        console.log(cards);
         cards.forEach(card => {
             const texto = card.textContent.toLowerCase();
             if (texto.includes(termo)) {
