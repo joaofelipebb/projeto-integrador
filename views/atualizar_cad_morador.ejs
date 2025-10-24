@@ -22,7 +22,7 @@
 </header>
 
 <main id="main-content" class="container">
-    <form id="updateForm" autocomplete="on">
+    <form action="/update_mora/send" id="updateForm" autocomplete="on" method="post">
         <fieldset>
             <legend>Atualizar Cadastro - Morador</legend>
             
@@ -58,19 +58,20 @@
                 <input type="date" id="data_nascimento" name="data_nascimento" class="input-field" required aria-required="true">
             </div>
 
-            <div class="input-container">
-                <label for="condominio" class="input-label">Nome do Condomínio</label>
-                <input type="text" id="condominio" name="condominio" class="input-field" required aria-required="true">
-            </div>
 
             <div class="input-container">
-                <label for="rua" class="input-label">Endereço</label>
+                <label for="endereco" class="input-label">Endereço</label>
                 <input type="text" id="endereco" name="endereco" class="input-field" required aria-required="true">
             </div>
 
             <div class="input-container">
-                <label for="numero_casa" class="input-label">Cidade - Estado</label>
+                <label for="cidade" class="input-label">Cidade</label>
                 <input type="text" id="cidade" name="cidade" class="input-field" required aria-required="true">
+            </div>
+            
+            <div class="input-container">
+                <label for="estado" class="input-label">Estado</label>
+                <input type="text" id="estado" name="estado" class="input-field" required aria-required="true">
             </div>
             
             <button type="submit" id="enviar" class="submit-btn">
@@ -96,21 +97,21 @@
 
 <script>
     document.addEventListener("DOMContentLoaded",()=>{
-        const nomeInput = document.getElementById('nome');
-        const emailInput = document.getElementById('email');
-        const telInput = document.getElementById('telefone');
-        const nascInput = document.getElementById('data_nascimento');
-        const enderecoInput = document.getElementById('endereco');
-
-        nascInput.addEventListener("click",()=>{
-            console.log(nascInput.value)
-        })
+        let nomeInput = document.getElementById('nome');
+        let emailInput = document.getElementById('email');
+        let telInput = document.getElementById('telefone');
+        let nascInput = document.getElementById('data_nascimento');
+        let enderecoInput = document.getElementById('endereco');
+        let cidInput = document.getElementById('cidade');
+        let estadInput = document.getElementById('estado');
 
         nomeInput.value = <%- JSON.stringify(user.nome_completo) %>;
         emailInput.value = <%- JSON.stringify(user.email) %>;
         telInput.value = <%- JSON.stringify(user.telefone) %>;
         nascInput.value = <%- JSON.stringify(user.data_nascimento.split('T')[0]) %>;
         enderecoInput.value = <%- JSON.stringify(user.endereco) %>;
+        cidInput.value = <%- JSON.stringify(user.cidade) %>;
+        estadInput.value = <%- JSON.stringify(user.estado) %>;
     })
 </script>
 

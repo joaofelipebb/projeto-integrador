@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showMessage(result.message);
             document.getElementById('user-name').textContent = `Bem-vindo, ${data.nome}!`;
             document.getElementById('user-email').innerHTML = `<strong>Email:</strong> ${data.email}`;
+            form.submit();
 
         } catch (error) {
             console.error('Erro:', error);

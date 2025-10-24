@@ -5,6 +5,35 @@ function ajustarZoom(factor) {
     document.body.style.zoom = zoomLevel
 }
 
+function inicializarPesquisa() {
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clear-search");
+    const cards = document.querySelectorAll(".produto-card");
+    
+    searchInput.addEventListener("input", function() {
+        console.log('eae lek');
+        const termo = this.value.toLowerCase().trim();
+        
+        clearBtn.classList.toggle("active", termo.length > 0);
+        console.log(cards);
+        cards.forEach(card => {
+            const texto = card.textContent.toLowerCase();
+            if (texto.includes(termo)) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+    
+    clearBtn.addEventListener("click", function() {
+        searchInput.value = "";
+        clearBtn.classList.remove("active");
+        cards.forEach(card => card.style.display = "");
+        searchInput.focus();
+    });
+}
+
 function inicializarAcessibilidade() {
     const acessibilityBox = document.getElementById("acessibilityBox");
     const toggleButton = document.querySelector(".acessibility-toggle-btn");
@@ -31,36 +60,9 @@ function inicializarAcessibilidade() {
     });
 }
 
-function inicializarPesquisa() {
-    const searchInput = document.getElementById("search-input");
-    const clearBtn = document.getElementById("clear-search");
-    const cards = document.querySelectorAll(".produto-card");
-    
-    searchInput.addEventListener("input", function() {
-        const termo = this.value.toLowerCase().trim();
-        
-        clearBtn.classList.toggle("active", termo.length > 0);
-        
-        cards.forEach(card => {
-            const texto = card.textContent.toLowerCase();
-            if (texto.includes(termo)) {
-                card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
-        });
-    });
-    
-    clearBtn.addEventListener("click", function() {
-        searchInput.value = "";
-        clearBtn.classList.remove("active");
-        cards.forEach(card => card.style.display = "");
-        searchInput.focus();
-    });
-}
-
 // Apenas a inicialização dentro do DOMContentLoaded
 document.addEventListener("DOMContentLoaded", function() {
     // renderizarProdutos();
     inicializarAcessibilidade();
+    inicializarPesquisa();
 });
