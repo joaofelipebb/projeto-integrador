@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Produto ou Serviço - Sistema Acessível</title>
+    <link rel="stylesheet" href="/editar_prod_serv/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <h1>Sistema de Edição de Produtos e Serviços</h1>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="/vitrine" class="back-link" aria-label="Voltar para a página anterior">
+                ← Voltar
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="container">
+        <form method="POST" action="/update_prod_serv/<%= produto.id %>" novalidate>
+            <fieldset>
+                <legend>Editar Produto ou Serviço</legend>
+
+                <div class="user-info" role="region" aria-label="Informações do prestador atual">
+                    <h2>Dados do Prestador</h2>
+                    <p><strong>Nome:</strong> <%= user.nome_razao_social %></p>
+                    <p><strong>Email:</strong> <%= user.email %></p>
+                    <p><strong>Tipo:</strong> <%= user.tipo_servico %></p>
+                </div>
+
+                <div class="form-section">
+                    <div class="input-container">
+                        <label for="produto_servico" class="input-label required">Nome do Produto ou Serviço</label>
+                        <input type="text" 
+                               name="produto_servico" 
+                               id="produto_servico"
+                               class="input-field" 
+                               required 
+                               aria-describedby="produto-help"
+                               maxlength="100"
+                               value="<%= produto.nome %>">
+                        <div id="produto-help" class="field-help">
+                            Campo obrigatório. Digite o nome do produto ou serviço (máximo 100 caracteres).
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label for="descricao" class="input-label">Descrição</label>
+                        <textarea name="descricao" 
+                                  id="descricao"
+                                  class="textarea-field" 
+                                  aria-describedby="descricao-help"
+                                  maxlength="500"
+                                  rows="5"><%= produto.descricao || '' %></textarea>
+                        <div id="descricao-help" class="field-help">
+                            Opcional. Descreva detalhes sobre o produto ou serviço (máximo 500 caracteres).
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <label for="valor" class="input-label required">Valor (R$)</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               placeholder="0.00"
+                               name="valor" 
+                               id="valor"
+                               class="input-field" 
+                               required 
+                               aria-describedby="valor-help"
+                               pattern="^\d+([.,]\d{2})?$"
+                               title="Digite um valor válido (ex: 100,00 ou 100.00)"
+                               value="<%= produto.valor %>">
+                        <div id="valor-help" class="field-help">
+                            Campo obrigatório. Digite o valor no formato 00,00 ou 00.00
+                        </div>
+                    </div>
+                </div>
+
+                <p class="required-note">
+                    <strong>Campos marcados com (*) são obrigatórios.</strong>
+                </p>
+
+                <div class="button-group">
+                    <button type="submit" 
+                            name="atualizar" 
+                            class="submit-btn"
+                            aria-describedby="submit-help">
+                        Atualizar Produto/Serviço
+                    </button>
+                    
+                    <button type="button" 
+                            id="deleteBtn"
+                            class="delete-btn"
+                            aria-describedby="delete-help">
+                        Excluir Produto/Serviço
+                    </button>
+                </div>
+                
+                <div id="submit-help" class="field-help" style="text-align: center;">
+                    Clique em Atualizar para salvar as alterações ou em Excluir para remover o produto.
+                </div>
+            </fieldset>
+
+            <div role="status" aria-live="polite" id="feedback-area"></div>
+        </form>
+
+        <div id="deleteModal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+            <div class="modal-content">
+                <h2 id="modal-title">Confirmar Exclusão</h2>
+                <p>Tem certeza que deseja excluir este produto/serviço? Esta ação não pode ser desfeita.</p>
+                <div class="modal-buttons">
+                    <form method="POST" action="/delete_prod_serv/<%= produto.id %>" style="display: inline;">
+                        <button type="submit" class="confirm-delete-btn">Sim, Excluir</button>
+                    </form>
+                    <button id="cancelBtn" class="cancel-btn">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="acessibility-box" id="acessibilityBox">
+        <div class="acessibility-menu">
+            <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+            <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+            <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+                <span aria-hidden="true">💡</span>
+            </button>
+        </div>
+        <div class="acessibility-content" id="acessibility-content">
+            <p>Esta página permite editar um produto ou serviço já cadastrado. Você pode alterar o nome, descrição e o valor, atualizar as informações ou excluir o item do sistema. Os campos marcados com asterisco são obrigatórios.</p>
+        </div>
+    </div>
+
+<script src="/config.js"></script>
+<script src="/editar_prod_serv/script.js"></script>
+</body>
+</html>
