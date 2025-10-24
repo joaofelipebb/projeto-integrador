@@ -240,7 +240,7 @@ app.post('/nova_avaliacao', async (req,res)=>{
     
 })
 
-/ Processar atualização de cadastro de morador
+// Processar atualização de cadastro de morador
 app.post('/sistema/atualizar_morador', async (req, res) => {
     let conn
     try {
