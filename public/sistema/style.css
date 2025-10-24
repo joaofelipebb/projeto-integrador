@@ -180,7 +180,7 @@ legend {
 
 .botao[href*="vitrine"]::before { content: "🏪"; }
 .botao[href*="update_mora"]::before { content: "⚙️"; }
-.botao[href*="avaliar"]::before { content: "⭐"; }
+.botao[href*="inserir_avaliacao"]::before { content: "⭐"; }
 .botao[href*="update_forn"]::before { content: "⚙️"; }
 .botao[href*="inserir_produto_servico"]::before { content: "📦"; }
 .botao-suporte::before { content: "💬"; }
