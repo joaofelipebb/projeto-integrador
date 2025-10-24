@@ -132,7 +132,7 @@ app.get('/update_mora', (req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
-app.get('/avaliar', async (req,res)=>{
+app.get('/inserir_avaliacao', async (req,res)=>{
     let user = req.session.user
     if (req.session.authorized && user.tipo === "Morador"){
         res.render('inserir_avaliacao',{user,lista_prestadores: await listarFornecedores(req,res)})
@@ -239,6 +239,152 @@ app.post('/nova_avaliacao', async (req,res)=>{
     }
     
 })
+
+/ Processar atualização de cadastro de morador
+app.post('/sistema/atualizar_morador', async (req, res) => {
+    let conn
+    try {
+        if (!req.session.authorized || req.session.user.tipo !== "Morador") {
+            return res.status(401).json({ success: false, message: 'Não autorizado' })
+        }
+
+        conn = await pool.getConnection()
+        const user = req.session.user
+
+        let updateQuery
+        let params
+
+        // Se a senha foi informada, atualizar também
+        if (req.body.senha && req.body.senha.trim() !== '') {
+            const salt = await bcrypt.genSalt(10)
+            const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+            
+            updateQuery = `UPDATE usuarios 
+                          SET nome_completo = ?, telefone = ?, sexo = ?, 
+                              cidade = ?, estado = ?, endereco = ?, 
+                              interesse = ?, senha = ?
+                          WHERE id_usuarios = ?`
+            
+            params = [
+                req.body.nome,
+                req.body.telefone,
+                req.body.genero,
+                req.body.cidade,
+                req.body.estado,
+                req.body.endereco,
+                req.body.interesse,
+                hashedPassword,
+                user.id_usuarios
+            ]
+        } else {
+            updateQuery = `UPDATE usuarios 
+                          SET nome_completo = ?, telefone = ?, sexo = ?, 
+                              cidade = ?, estado = ?, endereco = ?, 
+                              interesse = ?
+                          WHERE id_usuarios = ?`
+            
+            params = [
+                req.body.nome,
+                req.body.telefone,
+                req.body.genero,
+                req.body.cidade,
+                req.body.estado,
+                req.body.endereco,
+                req.body.interesse,
+                user.id_usuarios
+            ]
+        }
+
+        await conn.execute(updateQuery, params)
+
+        // Atualizar sessão
+        const [updatedUser] = await conn.execute(
+            'SELECT * FROM usuarios WHERE id_usuarios = ?',
+            [user.id_usuarios]
+        )
+        
+        req.session.user = { ...updatedUser[0], tipo: "Morador" }
+        
+        res.json({ success: true, message: 'Cadastro atualizado com sucesso!' })
+        
+    } catch (error) {
+        console.error('Erro ao atualizar cadastro:', error)
+        res.status(500).json({ success: false, message: 'Erro ao atualizar cadastro' })
+    } finally {
+        if (conn) conn.release()
+    }
+})
+
+// Processar atualização de cadastro de fornecedor
+app.post('/sistema/atualizar_fornecedor', async (req, res) => {
+    let conn
+    try {
+        if (!req.session.authorized || req.session.user.tipo !== "Fornecedor") {
+            return res.status(401).json({ success: false, message: 'Não autorizado' })
+        }
+
+        conn = await pool.getConnection()
+        const user = req.session.user
+
+        let updateQuery
+        let params
+
+        if (req.body.senha && req.body.senha.trim() !== '') {
+            const salt = await bcrypt.genSalt(10)
+            const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+            
+            updateQuery = `UPDATE prestadores 
+                          SET nome_razao_social = ?, tipo_servico = ?, descricao = ?,
+                              telefone = ?, disponibilidade = ?, referencias = ?, senha = ?
+                          WHERE id_prestadores = ?`
+            
+            params = [
+                req.body.nome,
+                req.body.produto_servico,
+                req.body.descricao,
+                req.body.telefone,
+                JSON.stringify(req.body.dias_disponiveis) || '[]',
+                req.body.referencias,
+                hashedPassword,
+                user.id_prestadores
+            ]
+        } else {
+            updateQuery = `UPDATE prestadores 
+                          SET nome_razao_social = ?, tipo_servico = ?, descricao = ?,
+                              telefone = ?, disponibilidade = ?, referencias = ?
+                          WHERE id_prestadores = ?`
+            
+            params = [
+                req.body.nome,
+                req.body.produto_servico,
+                req.body.descricao,
+                req.body.telefone,
+                JSON.stringify(req.body.dias_disponiveis) || '[]',
+                req.body.referencias,
+                user.id_prestadores
+            ]
+        }
+
+        await conn.execute(updateQuery, params)
+
+        // Atualizar sessão
+        const [updatedUser] = await conn.execute(
+            'SELECT * FROM prestadores WHERE id_prestadores = ?',
+            [user.id_prestadores]
+        )
+        
+        req.session.user = { ...updatedUser[0], tipo: "Fornecedor" }
+        
+        res.json({ success: true, message: 'Cadastro atualizado com sucesso!' })
+        
+    } catch (error) {
+        console.error('Erro ao atualizar cadastro:', error)
+        res.status(500).json({ success: false, message: 'Erro ao atualizar cadastro' })
+    } finally {
+        if (conn) conn.release()
+    }
+})
+
 
 // Cria os elementos da lista no html:
 
