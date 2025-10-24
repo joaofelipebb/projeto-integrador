@@ -32,35 +32,30 @@ function inicializarAcessibilidade() {
 }
 
 function inicializarPesquisa() {
-    const searchInput = document.getElementById("search-input");
-    const clearBtn = document.getElementById("clear-search");
-    const cards = document.querySelectorAll(".produto-card");
+    const searchInput = document.getElementById("searchInput");
+    const produtosLista = document.getElementById("produtos-lista");
     
-    searchInput.addEventListener("input", function() {
-        const termo = this.value.toLowerCase().trim();
-        
-        clearBtn.classList.toggle("active", termo.length > 0);
-        
-        cards.forEach(card => {
-            const texto = card.textContent.toLowerCase();
-            if (texto.includes(termo)) {
-                card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
+    if (searchInput && produtosLista) {
+        searchInput.addEventListener("input", function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const produtoCards = produtosLista.querySelectorAll(".produto-card");
+            
+            produtoCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                
+                if (cardText.includes(searchTerm)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
         });
-    });
-    
-    clearBtn.addEventListener("click", function() {
-        searchInput.value = "";
-        clearBtn.classList.remove("active");
-        cards.forEach(card => card.style.display = "");
-        searchInput.focus();
-    });
+    }
 }
 
 // Apenas a inicialização dentro do DOMContentLoaded
 document.addEventListener("DOMContentLoaded", function() {
     // renderizarProdutos();
     inicializarAcessibilidade();
+    inicializarPesquisa();
 });
