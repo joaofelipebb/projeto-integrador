@@ -132,10 +132,10 @@ app.get('/update_mora', (req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
-app.get('/inserir_avaliacao', async (req,res)=>{
+app.get('/avaliar', async (req,res)=>{
     let user = req.session.user
     if (req.session.authorized && user.tipo === "Morador"){
-        res.render('inserir_avaliacao',{user,lista_prestadores: await listarFornecedores(req,res)})
+        res.render('avaliar',{user,lista_prestadores: await listarFornecedores(req,res)})
     } else {
         res.redirect('/')
     }
