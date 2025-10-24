@@ -150,6 +150,14 @@ app.get('/inserir_prod_serv',(req,res)=>{
     }
 })
 
+app.get('/caixa_entrada',(req,res)=>{
+    if(req.session.authorized){
+        res.render('caixa_entrada')
+    } else {
+        res.redirect('/')
+    }
+})
+
 app.get('/suporte',(req,res)=>{
     if(req.session.authorized){
         res.render('suporte')
@@ -239,7 +247,7 @@ app.post('/nova_avaliacao', async (req,res)=>{
     
 })
 
-// Cria os elementos da lista no html:
+// Cria os elementos de lista no ejs:
 
 async function listarProdutos(req,res) {
     let conn;
