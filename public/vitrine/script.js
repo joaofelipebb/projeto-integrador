@@ -60,6 +60,28 @@ function inicializarAcessibilidade() {
     });
 }
 
+function inicializarPesquisa() {
+    const searchInput = document.getElementById("searchInput");
+    const produtosLista = document.getElementById("produtos-lista");
+    
+    if (searchInput && produtosLista) {
+        searchInput.addEventListener("input", function(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const produtoCards = produtosLista.querySelectorAll(".produto-card");
+            
+            produtoCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                
+                if (cardText.includes(searchTerm)) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    }
+}
+
 // Apenas a inicialização dentro do DOMContentLoaded
 document.addEventListener("DOMContentLoaded", function() {
     // renderizarProdutos();
