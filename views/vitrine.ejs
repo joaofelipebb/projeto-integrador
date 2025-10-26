@@ -7,8 +7,10 @@
   <link rel="stylesheet" href="/vitrine/style.css">
 </head>
 <body>
+    <!-- Campo hidden para armazenar o tipo de usuário -->
+    <input type="hidden" id="user-type" value="<%= user.tipo %>">
+    
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-
     <header>
       <div class="header-nav">
           <a href="/" class="back-link" aria-label="Voltar para o painel de controle" onclick="alert('Link para painel de controle');">
@@ -21,7 +23,6 @@
       </div>
       <p>Sua vitrine de soluções para condomínios</p>
     </header>
-
     <main id="main-content" class="vitrine-container" aria-labelledby="vitrine-heading">
       <h2 id="vitrine-heading" class="vitrine-header">Catálogo de Prestadores</h2>
       
@@ -34,21 +35,20 @@
           aria-label="Pesquisar fornecedores"
         >
       </div>
-
       <div class="produtos-grid" id="produtos-lista">
             <%- lista_produtos %>
             <% if (user.tipo === 'Fornecedor'){ %>
                 <div class="produto-card">
-                    <button class="add-btn" aria-label=""><a href="/inserir_prod_serv">Adicionar um Produto</a></button>
+                    <button class="add-btn" aria-label="Adicionar novo produto ao catálogo">
+                        <a href="/inserir_prod_serv">Adicionar um Produto</a>
+                    </button>
                 </div>
-                <% } %>
+            <% } %>
         </div>
     </main>
-
     <footer>
       <p>Condoserviços | © 2025 - Todos os direitos reservados</p>
     </footer>
-
     <div class="acessibility-box" id="acessibilityBox">
         <div class="acessibility-menu">
             <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
@@ -61,7 +61,6 @@
             <p>Esta página é uma vitrine de soluções para condomínios, onde você pode encontrar e entrar em contato com prestadores de serviços como eletricistas, pintores e cabeleireiros, listados em cards com informações detalhadas e avaliações.</p>
         </div>
     </div>
-
 <script src="/config.js"></script>
 <script src="/vitrine/script.js"></script>
 </body>
