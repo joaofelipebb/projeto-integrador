@@ -2,32 +2,7 @@ let zoomLevel = 1.0;
 
 function ajustarZoom(factor) {
     zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
-    document.body.style.zoom = zoomLevel
-}
-
-function inicializarPesquisa() {
-    const searchInput = document.getElementById("searchInput");
-    const cards = document.querySelectorAll(".produto-card");
-    
-    searchInput.addEventListener("input", function() {
-        const termo = this.value.toLowerCase().trim();
-        
-        cards.forEach(card => {
-            const texto = card.textContent.toLowerCase();
-            if (texto.includes(termo)) {
-                card.style.display = "";
-            } else {
-                card.style.display = "none";
-            }
-        });
-    });
-    
-    clearBtn.addEventListener("click", function() {
-        searchInput.value = "";
-        clearBtn.classList.remove("active");
-        cards.forEach(card => card.style.display = "");
-        searchInput.focus();
-    });
+    document.body.style.zoom = zoomLevel;
 }
 
 function inicializarAcessibilidade() {
@@ -35,25 +10,31 @@ function inicializarAcessibilidade() {
     const toggleButton = document.querySelector(".acessibility-toggle-btn");
     const zoomInBtn = document.getElementById("zoomInBtn");
     const zoomOutBtn = document.getElementById("zoomOutBtn");
-
+    
     console.log("acessibilityBox:", acessibilityBox);
     console.log("toggleButton:", toggleButton);
     console.log("zoomInBtn:", zoomInBtn);
     console.log("zoomOutBtn:", zoomOutBtn);
     
-    toggleButton.addEventListener("click", function() {
-        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
-        this.setAttribute("aria-expanded", !isExpanded);
-        acessibilityBox.classList.toggle("active");
-    });
+    if (toggleButton) {
+        toggleButton.addEventListener("click", function() {
+            const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+            this.setAttribute("aria-expanded", !isExpanded);
+            acessibilityBox.classList.toggle("active");
+        });
+    }
     
-    zoomInBtn.addEventListener("click", function() {
-        ajustarZoom(0.2);
-    });
+    if (zoomInBtn) {
+        zoomInBtn.addEventListener("click", function() {
+            ajustarZoom(0.2);
+        });
+    }
     
-    zoomOutBtn.addEventListener("click", function() {
-        ajustarZoom(-0.2);
-    });
+    if (zoomOutBtn) {
+        zoomOutBtn.addEventListener("click", function() {
+            ajustarZoom(-0.2);
+        });
+    }
 }
 
 function inicializarPesquisa() {
@@ -78,9 +59,40 @@ function inicializarPesquisa() {
     }
 }
 
-// Apenas a inicialização dentro do DOMContentLoaded
+function verificarTipoUsuario() {
+    // Verifica se existe a variável user no contexto (passada pelo EJS)
+    // Assumindo que o user.tipo está disponível globalmente ou pode ser acessado
+    
+    // Opção 1: Se o tipo de usuário está em um elemento hidden na página
+    const userTypeElement = document.getElementById("user-type");
+    const userType = userTypeElement ? userTypeElement.value : null;
+    
+    // Opção 2: Se você passar o tipo via data-attribute no body ou outro elemento
+    // const userType = document.body.dataset.userType;
+    
+    console.log("Tipo de usuário detectado:", userType);
+    
+    // Se for fornecedor, desabilita os botões de contato
+    if (userType === 'Fornecedor' || userType === 'fornecedor') {
+        desabilitarBotoesContato();
+    }
+}
+
+function desabilitarBotoesContato() {
+    const botoesContato = document.querySelectorAll(".action-btn");
+    
+    botoesContato.forEach(botao => {
+        // Verifica se é um botão de "Entrar em Contato"
+        if (botao.textContent.includes("Entrar em Contato")) {
+            // Ocultar completamente o botão
+            botao.style.display = "none";
+        }
+    });
+}
+
+// Inicialização quando o DOM estiver pronto
 document.addEventListener("DOMContentLoaded", function() {
-    // renderizarProdutos();
     inicializarAcessibilidade();
     inicializarPesquisa();
+    verificarTipoUsuario();
 });
