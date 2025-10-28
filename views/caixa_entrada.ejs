@@ -11,7 +11,7 @@
 
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="/" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior'); return false;">
+            <a href="/" class="back-link" aria-label="Voltar para a página anterior" onclick="alert('Link para página anterior');">
                 ← Voltar
             </a>
         </nav>
@@ -23,6 +23,9 @@
         <div class="chat-main">
             <aside class="conversations-list" aria-label="Lista de conversas">
                 <h2>Conversas</h2>
+                <% if (strConversas != null) { %>
+                    <%- strConversas %>
+                <% } %>
                 <a href="#" class="conversation-item" data-id="1" tabindex="0">
                     <span class="sr-only">Nova mensagem de </span>João Silva
                     <span class="conversation-meta">Serviços Elétricos</span>
@@ -36,6 +39,8 @@
                     <span class="conversation-meta">Jardinagem</span>
                 </a>
             </aside>
+
+            
             
             <div class="chat-container">
                 <div class="chat-header" id="chat-header">
@@ -62,7 +67,11 @@
                         Enviar
                     </button>
                 </div>
+                <% if (strChat != null) { %>
+                    <%- strChat %>
+                <% } %>
             </div>
+            
         </div>
     </main>
 

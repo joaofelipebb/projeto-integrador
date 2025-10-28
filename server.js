@@ -80,9 +80,9 @@ async function checkDatabaseConnection(req, res, next) {
 app.get('/home',(req,res)=>{
     // Verificação de login realizado ou não
     if (req.session.authorized){
-        res.render('home',{authorized:true})
+        res.redirect('/sistema')
     }
-    else {res.render('home',{authorized:false})}
+    else {res.render('home')}
 })
 
 app.get('/',(req,res)=>{
@@ -113,7 +113,7 @@ app.get('/sistema',(req,res)=>{
     if (req.session.authorized){
         res.render('sistema',{authorized:true,user:req.session.user})
     }
-    else {res.render('home',{authorized:false})}
+    else {res.redirect('/')}
 })
 
 app.get('/update_forn', (req,res)=>{
@@ -150,9 +150,49 @@ app.get('/inserir_prod_serv',(req,res)=>{
     }
 })
 
-app.get('/caixa_entrada',(req,res)=>{
+app.get('/caixa_entrada', async (req,res)=>{
     if(req.session.authorized){
-        res.render('caixa_entrada')
+        let user = req.session.user
+        let prest = await procura_prestador(req, res, req.query.id_prestadores)
+        console.log(prest)
+        if (user.tipo === "Morador" && prest != null){
+            // carrega a conversa com dados do BD do morador
+            let strConversas = `<a href="#" class="conversation-item" data-id="${prest.id_prestadores}" tabindex="0">
+                                <span class="sr-only">Nova mensagem de </span>${prest.nome_razao_social}
+                                <span class="conversation-meta">${prest.tipo_servico}</span>
+                            </a>`
+        let strChat = `
+                        <div class="chat-header" id="chat-header">
+                            Chat com ${prest.nome_razao_social}
+                        </div>
+                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                            <div class="chat-message message-received" tabindex="0" aria-label="Mensagem recebida de ${prest.nome_razao_social}">
+                                <div class="message-content">Olá, como posso ajudar?</div>
+                            </div>
+                            <div class="chat-message message-sent" tabindex="0" aria-label="Mensagem enviada para ${prest.nome_razao_social}">
+                                <div class="message-content">Olá! Gostaria de um orçamento para consultoria em TI.</div>
+                            </div>
+                        </div>
+                        <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
+                            <textarea 
+                                id="message-input" 
+                                class="chat-input-field" 
+                                placeholder="Digite sua mensagem..." 
+                                aria-label="Campo para digitar a mensagem"></textarea>
+                                <input type="hidden" value="${prest.id_prestadores}">
+                            <button 
+                                id="send-btn" 
+                                class="send-btn" 
+                                aria-label="Enviar mensagem">
+                                <a href="/enviar_msg"> Enviar </a>
+                            </button>
+                        </div>`
+                         res.render('caixa_entrada',{user, strConversas, strChat})
+        } else {
+            res.render('caixa_entrada',{user})
+        }
+       
+        
     } else {
         res.redirect('/')
     }
@@ -247,8 +287,38 @@ app.post('/nova_avaliacao', async (req,res)=>{
     
 })
 
-// Cria os elementos de lista no ejs:
 
+// route de fetch tests
+app.get('/consulta', (req, res)=>{
+    res.json({mes:'vc me consultou'})
+})
+
+// função de busca de fornecedor para envio de mensagem
+
+async function procura_prestador(req, res, id_prestadores) {
+    let conn = await pool.getConnection()
+    let user = req.session.user
+    
+    try{
+        if (user.tipo === "Morador"){
+                let [newConversa] = await conn.execute('select id_prestadores, nome_razao_social, tipo_servico FROM prestadores where id_prestadores = ?',[id_prestadores])
+                newConversa = newConversa[0]
+                console.log(newConversa)
+                if (newConversa.length === 0){
+                res.redirect('/caixa_entrada')
+            } else {
+                return newConversa
+            } 
+        }
+
+    } catch(e) {
+        console.log(e)
+        res.status(808).send(e)
+    }
+}
+
+// Cria os elementos de lista no ejs:
+    
 async function listarProdutos(req,res) {
     let conn;
     try {
@@ -293,10 +363,15 @@ async function listarProdutos(req,res) {
                             <p><strong>Categoria:</strong> ${prest.tipo_servico}</p>
                             <p><strong>Valor:</strong> R$ ${parseFloat(item.valor).toFixed(2)}</p>
                             ${item.avaliacaoStr}
-                        </div>
-                        <a href="tel: ${prest.telefone}">
-                        <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button></a>
-                    </div>`;
+                        </div>`
+                        
+                    if (user.tipo === "Morador"){
+                        novoitem += `<a href="/caixa_entrada?id_prestadores=${prest.id_prestadores}">
+                                        <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button></a>
+                        </div>`;
+                    } else {
+                        novoitem += `</div>`
+                    }
                     
                     lista += novoitem;
                 } else {
@@ -430,11 +505,12 @@ app.post('/criar_fornecedor', async (req,res)=>{
     }
 })
 
+// Atualizar cadastros
+
 app.post('/update_mora/send', async (req, res)=>{
     let conn = await pool.getConnection()
 
     let atualUser = req.session.user
-    console.log(atualUser)
 
     if (atualUser.tipo === "Morador") {
         try {
