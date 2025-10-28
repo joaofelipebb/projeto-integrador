@@ -21,55 +21,12 @@
         <div class="chat-main">
             <aside class="conversations-list" aria-label="Lista de conversas">
                 <h2>Conversas</h2>
-                <% if (strConversas != null) { %>
                     <%- strConversas %>
-                <% } %>
-                <a href="#" class="conversation-item" data-id="1" tabindex="0">
-                    <span class="sr-only">Nova mensagem de </span>João Silva
-                    <span class="conversation-meta">Serviços Elétricos</span>
-                </a>
-                <a href="#" class="conversation-item active" data-id="2" tabindex="0" aria-current="true">
-                    Maria Santos
-                    <span class="conversation-meta">Consultoria em TI</span>
-                </a>
-                <a href="#" class="conversation-item" data-id="3" tabindex="0">
-                    Carlos Oliveira
-                    <span class="conversation-meta">Jardinagem</span>
-                </a>
             </aside>
 
-            
-            
             <div class="chat-container">
-                <div class="chat-header" id="chat-header">
-                    Chat com Maria Santos
-                </div>
-                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-                    <div class="chat-message message-received" tabindex="0" aria-label="Mensagem recebida de Maria Santos">
-                        <div class="message-content">Olá, como posso ajudar?</div>
-                    </div>
-                    <div class="chat-message message-sent" tabindex="0" aria-label="Mensagem enviada para Maria Santos">
-                        <div class="message-content">Olá! Gostaria de um orçamento para consultoria em TI.</div>
-                    </div>
-                </div>
-                <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
-                    <textarea 
-                        id="message-input" 
-                        class="chat-input-field" 
-                        placeholder="Digite sua mensagem..." 
-                        aria-label="Campo para digitar a mensagem"></textarea>
-                    <button 
-                        id="send-btn" 
-                        class="send-btn" 
-                        aria-label="Enviar mensagem">
-                        Enviar
-                    </button>
-                </div>
-                <% if (strChat != null) { %>
                     <%- strChat %>
-                <% } %>
             </div>
-            
         </div>
     </main>
 

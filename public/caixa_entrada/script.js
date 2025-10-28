@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     const conversationsList = document.querySelector('.conversations-list');
     const conversationItems = document.querySelectorAll('.conversation-item');
     const chatHeader = document.getElementById('chat-header');
@@ -44,11 +44,21 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 100);
         }
     }
+
+    async function busca_mensagens(id_prestador) {            
+        const resposta = await fetch(`/busca_mensagens?id_prestadores=${id_prestador}`);
+        const mensagens = await resposta.json();
+        return mensagens
+    }
+        
     
     // Lógica para alternar conversas
     conversationItems.forEach(item => {
-        item.addEventListener('click', function(e) {
+        item.addEventListener('click', async function(e) {
+
             e.preventDefault();
+
+            
             
             // Remove a classe 'active' de todos os itens
             conversationItems.forEach(i => i.classList.remove('active'));
@@ -58,21 +68,21 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Atualiza o cabeçalho do chat
             const prestadorNome = this.childNodes[0].textContent.trim();
+            
             chatHeader.textContent = `Chat com ${prestadorNome}`;
             
             // Simulação de carregamento de novas mensagens
             chatMessages.innerHTML = '';
-            const simulatedMessages = [
-                { type: 'received', text: `Olá, como posso ajudar com ${this.querySelector('.conversation-meta').textContent.toLowerCase()}?` },
-                { type: 'sent', text: `Oi! Gostaria de saber mais sobre seus serviços.` }
-            ];
+
+            const mensagens = await busca_mensagens(this.dataset.id);
+            console.log(mensagens);
             
-            simulatedMessages.forEach(msg => {
+            mensagens.forEach(msg => {
                 const messageDiv = document.createElement('div');
-                messageDiv.className = `chat-message message-${msg.type}`;
+                messageDiv.className = `chat-message message-${JSON.stringify(msg.direct)}`;
                 messageDiv.setAttribute('tabindex', '0');
-                messageDiv.setAttribute('aria-label', `Mensagem ${msg.type === 'sent' ? 'enviada' : 'recebida'}: ${msg.text}`);
-                messageDiv.innerHTML = `<div class="message-content">${msg.text}</div>`;
+                messageDiv.setAttribute('aria-label', `Mensagem ${msg.direct === 0 ? 'enviada' : 'recebida'}: ${msg.conteudo}`);
+                messageDiv.innerHTML = `<div class="message-content">${msg.conteudo}</div>`;
                 chatMessages.appendChild(messageDiv);
             });
             
@@ -85,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
     const zoomInBtn = document.getElementById("zoomInBtn");
     const zoomOutBtn = document.getElementById("zoomOutBtn");
-
+ 
     let zoomLevel = 1.0;
 
     function adjustZoom(factor) {

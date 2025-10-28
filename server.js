@@ -154,11 +154,9 @@ app.get('/caixa_entrada', async (req,res)=>{
     if(req.session.authorized){
         let user = req.session.user
         let prest = await procura_prestador(req, res, req.query.id_prestadores)
-        console.log(prest)
         if (user.tipo === "Morador" && prest != null){
             // carrega a conversa com dados do BD do morador
-            let strConversas = `<a href="#" class="conversation-item" data-id="${prest.id_prestadores}" tabindex="0">
-                                <span class="sr-only">Nova mensagem de </span>${prest.nome_razao_social}
+        let strConversas = `<a href="#" class="conversation-item active" data-id="${prest.id_prestadores}"  tabindex="0"  aria-current="true">${prest.nome_razao_social}
                                 <span class="conversation-meta">${prest.tipo_servico}</span>
                             </a>`
         let strChat = `
@@ -167,19 +165,20 @@ app.get('/caixa_entrada', async (req,res)=>{
                         </div>
                         <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
                             <div class="chat-message message-received" tabindex="0" aria-label="Mensagem recebida de ${prest.nome_razao_social}">
-                                <div class="message-content">Olá, como posso ajudar?</div>
+                                <div class="message-content">Olá, como posso ajudar com ${prest.tipo_servico}?</div>
                             </div>
                             <div class="chat-message message-sent" tabindex="0" aria-label="Mensagem enviada para ${prest.nome_razao_social}">
                                 <div class="message-content">Olá! Gostaria de um orçamento para consultoria em TI.</div>
                             </div>
                         </div>
+
                         <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
                             <textarea 
                                 id="message-input" 
                                 class="chat-input-field" 
                                 placeholder="Digite sua mensagem..." 
                                 aria-label="Campo para digitar a mensagem"></textarea>
-                                <input type="hidden" value="${prest.id_prestadores}">
+                                <input id="id_prestador" type="hidden" value="${prest.id_prestadores}">
                             <button 
                                 id="send-btn" 
                                 class="send-btn" 
@@ -187,12 +186,12 @@ app.get('/caixa_entrada', async (req,res)=>{
                                 <a href="/enviar_msg"> Enviar </a>
                             </button>
                         </div>`
-                         res.render('caixa_entrada',{user, strConversas, strChat})
+        res.render('caixa_entrada',{user, strConversas, strChat})
         } else {
-            res.render('caixa_entrada',{user})
+            let strConversas = ''
+            let strChat = ''
+            res.render('caixa_entrada',{user, strConversas, strChat})
         }
-       
-        
     } else {
         res.redirect('/')
     }
@@ -287,10 +286,24 @@ app.post('/nova_avaliacao', async (req,res)=>{
     
 })
 
+// route de fetch mensagens do BD
 
-// route de fetch tests
-app.get('/consulta', (req, res)=>{
-    res.json({mes:'vc me consultou'})
+app.get('/busca_mensagens', async (req, res)=>{
+    try {
+        if(req.session.authorized === true){
+        let conn = await pool.getConnection()
+        let user = req.session.user
+        let id_prestadores = req.query.id_prestadores
+
+        let [mensagens] = await conn.execute('select conteudo, enviada_em, direct from mensagens where id_usuarios= ? and id_prestadores= ? ORDER BY enviada_em',[user.id_usuarios, id_prestadores])
+        console.log('enviado com sucesso')
+        res.json(mensagens)
+        } else {
+        error_page(res, '/', 'Você precisa estar logado')
+        }
+    }catch(e) {
+        console.log(e)
+    }
 })
 
 // função de busca de fornecedor para envio de mensagem
@@ -300,20 +313,16 @@ async function procura_prestador(req, res, id_prestadores) {
     let user = req.session.user
     
     try{
-        if (user.tipo === "Morador"){
-                let [newConversa] = await conn.execute('select id_prestadores, nome_razao_social, tipo_servico FROM prestadores where id_prestadores = ?',[id_prestadores])
-                newConversa = newConversa[0]
-                console.log(newConversa)
-                if (newConversa.length === 0){
-                res.redirect('/caixa_entrada')
+        if (user.tipo === "Morador" && id_prestadores != null ){
+            let [newConversa] = await conn.execute('select id_prestadores, nome_razao_social, tipo_servico FROM prestadores where id_prestadores = ?',[id_prestadores])
+            newConversa = newConversa[0]
+            return newConversa
             } else {
-                return newConversa
-            } 
-        }
-
-    } catch(e) {
-        console.log(e)
-        res.status(808).send(e)
+                return null
+            }
+        } catch(e) {
+            console.log(e)
+            res.status(808).send(e)
     }
 }
 

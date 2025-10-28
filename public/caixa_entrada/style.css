@@ -175,17 +175,17 @@ header {
     max-width: 80%;
 }
 
-.message-sent {
+.message-1 {
     justify-content: flex-end;
 }
 
-.message-sent .message-content {
+.message-1 .message-content {
     background-color: #004085;
     color: #ffffff;
     border-bottom-right-radius: 4px;
 }
 
-.message-received .message-content {
+.message-0 .message-content {
     background-color: #e9ecef;
     color: #212529;
     border-bottom-left-radius: 4px;
