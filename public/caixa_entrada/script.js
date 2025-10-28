@@ -58,8 +58,6 @@ document.addEventListener('DOMContentLoaded', async function() {
 
             e.preventDefault();
 
-            
-            
             // Remove a classe 'active' de todos os itens
             conversationItems.forEach(i => i.classList.remove('active'));
             
