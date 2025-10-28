@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         if (messageText !== "") {
             // Simulação de envio
             const newMessage = document.createElement('div');
-            newMessage.className = 'chat-message message-sent';
+            newMessage.className = 'chat-message message-0';
             newMessage.setAttribute('tabindex', '0');
             newMessage.setAttribute('aria-label', `Mensagem enviada: ${messageText}`);
             newMessage.innerHTML = `<div class="message-content">${messageText}</div>`;
