@@ -31,13 +31,13 @@
           type="text" 
           id="searchInput" 
           class="search-input" 
-          placeholder="Pesquisar fornecedores..." 
-          aria-label="Pesquisar fornecedores"
+          placeholder="Pesquisar prestadores..." 
+          aria-label="Pesquisar prestadores"
         >
       </div>
       <div class="produtos-grid" id="produtos-lista">
             <%- lista_produtos %>
-            <% if (user.tipo === 'Fornecedor'){ %>
+            <% if (user.tipo === 'Prestador'){ %>
                 <div class="produto-card">
                     <button class="add-btn" aria-label="Adicionar novo produto ao catálogo">
                         <a href="/inserir_prod_serv">Adicionar um Produto</a>

@@ -144,28 +144,73 @@ app.get('/inserir_prod_serv',(req,res)=>{
 
     let user = req.session.user
     if (req.session.authorized){
-        res.render('inserir_prod_serv', { user })
+        return res.render('inserir_prod_serv', { user })
     } else {
-        res.redirect('/')
+        return res.redirect('/')
     }
 })
 
-app.get('/caixa_entrada', async (req,res)=>{
-    if(req.session.authorized){
-        let user = req.session.user
-        let prest
-        if (req.query.id_prestadores != undefined){
-            prest = await procura_prestador(req, res, req.query.id_prestadores)
-        }
-        let chats = await buscar_chats(req, res, req.query.id_prestadores)
-        let strConversas = ''
-        let chatExiste = false
-        let strChat = `<div class="chat-header" id="chat-header">
-                            Selecione um chat
-                        </div>
-                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-                        </div>
+app.get('/caixa_entrada/morador', async (req,res)=>{
+    let user = req.session.user
+    try{
+        if(req.session.authorized && user.tipo === "Morador"){
+            let prest
+            if (req.query.id_prestadores != undefined){
+                prest = await procura_prestador(req, res, req.query.id_prestadores)
+            }
+            let chats = await buscar_chats(req, res)
+            let strConversas = ''
+            let chatExiste = false
+            let strChat = `<div class="chat-header" id="chat-header">
+                                Selecione um chat
+                            </div>
+                            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                            </div>
 
+                            <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
+                                <textarea 
+                                    id="message-input" 
+                                    class="chat-input-field" 
+                                    placeholder="Digite sua mensagem..." 
+                                    aria-label="Campo para digitar a mensagem"></textarea>
+                                <button 
+                                    id="send-btn" 
+                                    class="send-btn" 
+                                    aria-label="Enviar mensagem">
+                                    Enviar
+                                </button>
+                            </div>`
+
+            if (chats.length > 0){
+                for(const chat of chats){
+                    // Só adiciona 'active' se for o chat selecionado
+                    const isActive = prest && chat.id_prestadores === prest.id_prestadores;
+                    const activeClass = isActive ? 'active' : '';
+                    
+                    strConversas += `<a href="#" class="conversation-item ${activeClass}" data-id="${chat.id_prestadores}" tabindex="0" aria-current="${isActive ? 'true' : 'false'}">${chat.nome_razao_social}
+                                        <span class="conversation-meta">${chat.tipo_servico}</span>
+                                    </a>`
+                    
+                    if (isActive && !chatExiste){
+                        chatExiste = true
+                        let mensagens = await busca_mensagens(res, req, chat.id_prestadores)
+                        strChat = `<div class="chat-header" id="chat-header">
+                                Chat com ${chat.nome_razao_social}
+                            </div>
+                            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                            `
+                        for(const mensagem of mensagens){
+                            if (mensagem.direct === 0){
+                                strChat += `<div class="chat-message message-0" tabindex="0" aria-label="Mensagem recebida de ${chat.nome_razao_social}">
+                                        <div class="message-content">${mensagem.conteudo}</div>
+                                    </div>`
+                            } else {
+                                strChat +=`<div class="chat-message message-1" tabindex="0" aria-label="Mensagem enviada para ${chat.nome_razao_social}">
+                                    <div class="message-content">${mensagem.conteudo}</div>
+                                </div>`
+                            }
+                        }
+                        strChat += `</div>
                         <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
                             <textarea 
                                 id="message-input" 
@@ -179,61 +224,55 @@ app.get('/caixa_entrada', async (req,res)=>{
                                 Enviar
                             </button>
                         </div>`
-
-        if (chats.length > 0){
-            for(const chat of chats){
-                // Só adiciona 'active' se for o chat selecionado
-                const isActive = prest && chat.id_prestadores === prest.id_prestadores;
-                const activeClass = isActive ? 'active' : '';
-                
-                strConversas += `<a href="#" class="conversation-item ${activeClass}" data-id="${chat.id_prestadores}" tabindex="0" aria-current="${isActive ? 'true' : 'false'}">${chat.nome_razao_social}
-                                    <span class="conversation-meta">${chat.tipo_servico}</span>
-                                </a>`
-                
-                if (isActive && !chatExiste){
-                    chatExiste = true
-                    let mensagens = await busca_mensagens(res, req, chat.id_prestadores)
-                    strChat = `<div class="chat-header" id="chat-header">
-                            Chat com ${chat.nome_razao_social}
-                        </div>
-                        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
-                        `
-                    for(const mensagem of mensagens){
-                        if (mensagem.direct === 0){
-                            strChat += `<div class="chat-message message-0" tabindex="0" aria-label="Mensagem recebida de ${chat.nome_razao_social}">
-                                    <div class="message-content">${mensagem.conteudo}</div>
-                                </div>`
-                        } else {
-                            strChat +=`<div class="chat-message message-1" tabindex="0" aria-label="Mensagem enviada para ${chat.nome_razao_social}">
-                                <div class="message-content">${mensagem.conteudo}</div>
-                            </div>`
-                        }
                     }
-                    strChat += `</div>
-                    <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
-                        <textarea 
-                            id="message-input" 
-                            class="chat-input-field" 
-                            placeholder="Digite sua mensagem..." 
-                            aria-label="Campo para digitar a mensagem"></textarea>
-                            <input id="id_prestador" type="hidden" value="${prest.id_prestadores}">
-                        <button 
-                            id="send-btn" 
-                            class="send-btn" 
-                            aria-label="Enviar mensagem">
-                            Enviar
-                        </button>
-                    </div>`
                 }
             }
-        }
 
-        if (user.tipo === "Morador" && prest != null && chatExiste === false){
-            strConversas += `<a href="#" class="conversation-item active" data-id="${prest.id_prestadores}" tabindex="0" aria-current="true">${prest.nome_razao_social}
-                                    <span class="conversation-meta">${prest.tipo_servico}</span>
-                                </a>`
-            strChat = `<div class="chat-header" id="chat-header">
-                                Chat com ${prest.nome_razao_social}
+            if (user.tipo === "Morador" && prest != null && chatExiste === false){
+                strConversas += `<a href="#" class="conversation-item active" data-id="${prest.id_prestadores}" tabindex="0" aria-current="true">${prest.nome_razao_social}
+                                        <span class="conversation-meta">${prest.tipo_servico}</span>
+                                    </a>`
+                strChat = `<div class="chat-header" id="chat-header">
+                                    Chat com ${prest.nome_razao_social}
+                                </div>
+                                <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                                </div>
+
+                                <div class="chat-input" role="form" aria-label="Área de envio de mensagens">
+                                    <textarea 
+                                        id="message-input" 
+                                        class="chat-input-field" 
+                                        placeholder="Digite sua mensagem..." 
+                                        aria-label="Campo para digitar a mensagem"></textarea>
+                                        <input id="id_prestador" type="hidden" value="${prest.id_prestadores}">
+                                    <button 
+                                        id="send-btn" 
+                                        class="send-btn" 
+                                        aria-label="Enviar mensagem">
+                                        Enviar
+                                    </button>
+                                </div>`
+            }
+            
+            return res.render('caixa_entrada',{user, strConversas, strChat, id_prestadores : req.query.id_prestadores})
+        } else {
+            return res.redirect('/')
+        }
+    } catch(e) {
+        console.log(e)
+        return res.status(999).send(e)
+    }
+})
+
+app.get('/caixa_entrada/prestador', async (req,res)=>{
+    let user = req.session.user
+    try{
+        if(req.session.authorized && user.tipo === "Prestador"){
+            let chats = await buscar_chats(req, res)
+            let strConversas = ''
+            let chatExiste = false
+            let strChat = `<div class="chat-header" id="chat-header">
+                                Selecione um chat
                             </div>
                             <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
                             </div>
@@ -244,7 +283,6 @@ app.get('/caixa_entrada', async (req,res)=>{
                                     class="chat-input-field" 
                                     placeholder="Digite sua mensagem..." 
                                     aria-label="Campo para digitar a mensagem"></textarea>
-                                    <input id="id_prestador" type="hidden" value="${prest.id_prestadores}">
                                 <button 
                                     id="send-btn" 
                                     class="send-btn" 
@@ -252,11 +290,21 @@ app.get('/caixa_entrada', async (req,res)=>{
                                     Enviar
                                 </button>
                             </div>`
+
+            if (chats.length > 0){
+                for(const chat of chats){
+                    
+                    strConversas += `<a href="#" class="conversation-item " data-id="${chat.id_usuarios}" tabindex="0" aria-current="false">${chat.nome_completo}
+                                    </a>`
+                }
+            }
+            return res.render('caixa_entrada',{user, strConversas, strChat, id_prestadores : req.query.id_prestadores})
+        } else {
+            return res.redirect('/')
         }
-        
-        res.render('caixa_entrada',{user, strConversas, strChat})
-    } else {
-        res.redirect('/')
+    } catch(e) {
+        console.log(e)
+        return res.status(999).send(e)
     }
 })
 
@@ -338,7 +386,7 @@ app.post('/nova_avaliacao', async (req,res)=>{
             await conn.execute('INSERT INTO avaliacoes (usuario_id, prestador_id, data_inicio, data_fim, nota, comentario) VALUES (?, ?, ?, ?, ?, ?)',[newAvaliacao.usuario_id, newAvaliacao.prestador_id, newAvaliacao.data_inicio, newAvaliacao.data_fim, newAvaliacao.nota, newAvaliacao.comentario])
             res.redirect('/vitrine')
         } else {
-            error_page(res, '/vitrine', 'Você já avaliou este fornecedor!')
+            error_page(res, '/vitrine', 'Você já avaliou este prestador!')
         }
     } catch(e) {
         res.status(809).send(e)
@@ -350,16 +398,17 @@ app.post('/nova_avaliacao', async (req,res)=>{
 })
 
 // route de fetch mensagens do BD
-async function busca_mensagens(res,req,id_prestadores){
-    let conn
+async function busca_mensagens(res, req, id){
+    let conn = await pool.getConnection()
     try {
-
-        conn = await pool.getConnection()
         let user = req.session.user
-
-        let [mensagens] = await conn.execute('select conteudo, enviada_em, direct from mensagens where id_usuarios= ? and id_prestadores= ? ORDER BY enviada_em',[user.id_usuarios, id_prestadores])
-        return mensagens
-
+        if(user.tipo === "Morador"){
+            let [mensagens] = await conn.execute('select conteudo, enviada_em, direct from mensagens where id_usuarios= ? and id_prestadores= ? ORDER BY enviada_em',[user.id_usuarios, id])
+            return mensagens
+        } else{
+            let [mensagens] = await conn.execute('select conteudo, enviada_em, direct from mensagens where id_usuarios= ? and id_prestadores= ? ORDER BY enviada_em',[id, user.id_prestadores])
+            return mensagens
+        }
         } catch(e) {
             console.log(e)
     } finally {
@@ -368,15 +417,63 @@ async function busca_mensagens(res,req,id_prestadores){
 }
 
 app.get('/busca_mensagens', async (req, res)=>{
+    let user = req.session.user
     try {
-        if(req.session.authorized === true){
+        if(req.session.authorized === true && user.tipo === "Morador"){
             let mensagens = await busca_mensagens(res, req, req.query.id_prestadores)
-            res.json(mensagens)
+            return res.json(mensagens)
+        } if(req.session.authorized === true && user.tipo === "Prestador"){
+            let mensagens = await busca_mensagens(res, req, req.query.id_usuarios)
+            return res.json(mensagens)
         } else {
-            error_page(res, '/', 'Você precisa estar logado')
+            return error_page(res, '/', 'Você precisa estar logado')
         }
     }catch(e) {
         console.log(e)
+    }
+})
+
+app.post('/caixa_entrada/morador/enviar_nova_mensagem', async (req,res)=>{
+    let user = req.session.user
+    if (req.session.authorized === true && user.tipo === "Morador"){
+        let conn = await pool.getConnection()
+        
+        try {
+            let newMsg = {
+                id_prestadores: req.body.id_prestadores,
+                conteudo: req.body.conteudo,
+                id_usuarios: user.id_usuarios
+            }
+            await conn.execute (`INSERT INTO mensagens (id_usuarios, id_prestadores, direct, conteudo) VALUES (?, ?, 0, ?);`,[newMsg.id_usuarios, newMsg.id_prestadores, newMsg.conteudo])
+            return res.json("sucesso!")
+        } catch(e) {
+            console.log(e)
+            res.status(506).send(e)
+        }
+    } else {
+        error_page(res, '/', 'Você precisa estar logado como morador!')
+    }
+})
+
+app.post('/caixa_entrada/prestador/enviar_nova_mensagem', async (req,res)=>{
+    let user = req.session.user
+    if (req.session.authorized === true && user.tipo === "Prestador"){
+        let conn = await pool.getConnection()
+        console.log(req.body)
+        try {
+            let newMsg = {
+                id_usuarios: req.body.id_usuarios,
+                conteudo: req.body.conteudo,
+                id_prestadores: user.id_prestadores
+            }
+            await conn.execute (`INSERT INTO mensagens (id_usuarios, id_prestadores, direct, conteudo) VALUES (?, ?, 1, ?);`,[newMsg.id_usuarios, newMsg.id_prestadores, newMsg.conteudo])
+            return res.json("sucesso!")
+        } catch(e) {
+            console.log(e)
+            res.status(506).send(e)
+        }
+    } else {
+        error_page(res, '/', 'Você precisa estar logado como prestador!')
     }
 })
 
@@ -404,11 +501,10 @@ async function procura_prestador(req, res, id_prestadores) {
 
 async function buscar_chats (req, res){
     let conn
+    let user = req.session.user
     try {
-        if(req.session.authorized === true){
+        if(req.session.authorized === true && user.tipo === "Morador"){
             conn = await pool.getConnection()
-            let user = req.session.user
-
             let [chats] = await conn.execute('SELECT id_prestadores FROM mensagens WHERE id_usuarios = ? GROUP BY id_prestadores;',[user.id_usuarios])
             
             for (const chat of chats){
@@ -416,6 +512,16 @@ async function buscar_chats (req, res){
                 chatData = chatData[0]
                 chat.nome_razao_social = chatData.nome_razao_social
                 chat.tipo_servico = chatData.tipo_servico
+            }
+            return chats
+        } if(req.session.authorized === true && user.tipo === "Prestador"){
+            conn = await pool.getConnection()
+            let [chats] = await conn.execute('SELECT id_usuarios FROM mensagens WHERE id_prestadores = ? GROUP BY id_usuarios;',[user.id_prestadores])
+            
+            for (const chat of chats){
+                let [chatData] = await conn.execute('select nome_completo from usuarios where id_usuarios= ?',[chat.id_usuarios])
+                chatData = chatData[0]
+                chat.nome_completo = chatData.nome_completo
             }
             return chats
         } else {
@@ -477,7 +583,7 @@ async function listarProdutos(req,res) {
                         </div>`
                         
                     if (user.tipo === "Morador"){
-                        novoitem += `<a href="/caixa_entrada?id_prestadores=${prest.id_prestadores}">
+                        novoitem += `<a href="/caixa_entrada/morador?id_prestadores=${prest.id_prestadores}">
                                         <button class="action-btn" aria-label="${buttonText}">Entrar em Contato</button></a>
                         </div>`;
                     } else {
@@ -576,7 +682,7 @@ app.post('/criar_morador', async (req,res)=>{
 
 //  criação de usuário tipo fornecedor
 
-app.post('/criar_fornecedor', async (req,res)=>{
+app.post('/criar_prestador', async (req,res)=>{
     let conn
     try {
         conn = await pool.getConnection()
@@ -609,7 +715,7 @@ app.post('/criar_fornecedor', async (req,res)=>{
         
         res.redirect('/login')
     } catch (error) {
-        console.error('Erro ao criar fornecedor:', error)
+        console.error('Erro ao criar prestador:', error)
         res.status(500).send('Erro ao criar conta. Verifique os dados e tente novamente.')
     } finally {
         conn.release()
@@ -709,7 +815,7 @@ app.post('/users/login', async (req, res) => {
         if (usuarios.length === 0) {
             [usuarios] = await connection.execute('SELECT * FROM prestadores WHERE email = ?',[req.body.email])
             if (usuarios.length > 0) {
-                usuarios[0].tipo = "Fornecedor"
+                usuarios[0].tipo = "Prestador"
             }
         }
 

@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="user-type" content=<%= user.tipo %>>
+    <% if (id_prestadores) { %>
+        <meta name="id_conversa" content= <%= id_prestadores %>>
+    <% } else { %>
+        <meta name="id_conversa" content= "nao_contem">
+    <% } %>
     <title>Caixa de Entrada - Condoserviços</title>
     <link rel="stylesheet" href="/caixa_entrada/style.css">
 </head>

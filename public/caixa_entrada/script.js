@@ -5,6 +5,16 @@ document.addEventListener('DOMContentLoaded', async function() {
     const chatMessages = document.getElementById('chat-messages');
     const messageInput = document.getElementById('message-input');
     const sendBtn = document.getElementById('send-btn');
+    const userType = document.querySelector('meta[name="user-type"]').content
+    let id_convAtiva = document.querySelector('meta[name="id_conversa"]').content;
+
+    if (id_convAtiva === 'nao_contem') {
+        id_convAtiva = null;
+        messageInput.disabled = true;
+    } else {
+        id_convAtiva = parseInt(id_convAtiva);
+        messageInput.disabled = false;
+    }
     
     // Foco inicial no campo de texto
     messageInput.focus();
@@ -25,6 +35,30 @@ document.addEventListener('DOMContentLoaded', async function() {
     function sendMessage() {
         const messageText = messageInput.value.trim();
         if (messageText !== "") {
+            if (userType === "Morador") {
+                fetch('/caixa_entrada/morador/enviar_nova_mensagem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    conteudo : messageText,
+                    id_prestadores : id_convAtiva
+                })
+            });
+            } else {
+                fetch('/caixa_entrada/prestador/enviar_nova_mensagem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    conteudo : messageText,
+                    id_usuarios : id_convAtiva
+                })
+            });
+            }
+            
             // Simulação de envio
             const newMessage = document.createElement('div');
             newMessage.className = 'chat-message message-0';
@@ -45,12 +79,19 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     }
 
-    async function busca_mensagens(id_prestador) {            
-        const resposta = await fetch(`/busca_mensagens?id_prestadores=${id_prestador}`);
-        const mensagens = await resposta.json();
-        return mensagens
+    async function busca_mensagens(id) { 
+        if (userType === "Morador") {          
+            const resposta = await fetch(`/busca_mensagens?id_prestadores=${id}`);
+            const mensagens = await resposta.json();
+            id_convAtiva = id;
+            return mensagens;
+        } else {
+            const resposta = await fetch(`/busca_mensagens?id_usuarios=${id}`);
+            const mensagens = await resposta.json();
+            id_convAtiva = id;
+            return mensagens;
+        }
     }
-        
     
     // Lógica para alternar conversas
     conversationItems.forEach(item => {
@@ -58,6 +99,10 @@ document.addEventListener('DOMContentLoaded', async function() {
 
             e.preventDefault();
 
+            if (messageInput.disabled === true){
+                messageInput.disabled = false;
+            }
+        
             // Remove a classe 'active' de todos os itens
             conversationItems.forEach(i => i.classList.remove('active'));
             
@@ -65,9 +110,8 @@ document.addEventListener('DOMContentLoaded', async function() {
             this.classList.add('active');
             
             // Atualiza o cabeçalho do chat
-            const prestadorNome = this.childNodes[0].textContent.trim();
-            
-            chatHeader.textContent = `Chat com ${prestadorNome}`;
+            const Nome = this.childNodes[0].textContent.trim();
+            chatHeader.textContent = `Chat com ${Nome}`;
             
             // Simulação de carregamento de novas mensagens
             chatMessages.innerHTML = '';
@@ -76,8 +120,22 @@ document.addEventListener('DOMContentLoaded', async function() {
             console.log(mensagens);
             
             mensagens.forEach(msg => {
+                let direcao
+                console.log(userType)
+                if (msg.direct === 0 && userType === "Morador"){
+                    direcao = '0';
+                } if (msg.direct === 1 && userType === "Morador"){
+                    direcao = '1';
+                } if (msg.direct === 0 && userType === "Prestador"){
+                    direcao = '1';
+                } if (msg.direct === 0 && userType === "Prestador"){
+                    direcao = '0';
+                }
+
+                console.log(direcao)
+
                 const messageDiv = document.createElement('div');
-                messageDiv.className = `chat-message message-${JSON.stringify(msg.direct)}`;
+                messageDiv.className = `chat-message message-${direcao}`;
                 messageDiv.setAttribute('tabindex', '0');
                 messageDiv.setAttribute('aria-label', `Mensagem ${msg.direct === 0 ? 'enviada' : 'recebida'}: ${msg.conteudo}`);
                 messageDiv.innerHTML = `<div class="message-content">${msg.conteudo}</div>`;
