@@ -759,6 +759,49 @@ app.post('/update_mora/send', async (req, res)=>{
     } catch(e) {
         console.log(e)
         res.status(405).send(e)
+    }finally{
+        if (conn) conn.release()
+    }}
+})
+
+app.post('/update_forn/send', async (req, res)=>{
+    let conn = await pool.getConnection()
+
+    let atualUser = req.session.user
+
+    if (atualUser.tipo === "Prestador") {
+        try {
+            const salt = await bcrypt.genSalt(10)
+            const hashedPassword = await bcrypt.hash(req.body.senha, salt)
+
+            let newPrest = {
+                nome_razao_social : req.body.nome_razao_social,
+                tipo_servico: req.body.tipo_servico,
+                descricao: req.body.descricao,
+                email: req.body.email,
+                tel : req.body.telefone,
+                disponibilidade : req.body.disponibilidade,
+                referencias : req.body.referencias,
+                senha : hashedPassword,
+            }
+
+            console.log(newPrest)
+            
+            conn.execute('UPDATE prestadores SET nome_razao_social = ?, email = ?, senha = ?, tipo_servico = ?, telefone = ?, disponibilidade = ?, referencias = ? WHERE id_prestadores = ?',[newPrest.nome_razao_social, newPrest.email, newPrest.senha, newPrest.tipo_servico, newPrest.tel, newPrest.disponibilidade, newPrest.referencias, atualUser.id_prestadores])
+
+            req.session.user.nome_razao_social = newPrest.nome_razao_social
+            req.session.user.email = newPrest.email
+            req.session.user.telefone = newPrest.tel
+            req.session.user.tipo_servico = newPrest.tipo_servico
+            req.session.user.disponibilidade = newPrest.disponibilidade
+            req.session.user.referencias = newPrest.referencias
+
+            return res.redirect('/')
+    } catch(e) {
+        console.log(e)
+        return res.status(405).send(e)
+    }finally{
+        if (conn) conn.release()
     }}
 })
 
@@ -776,25 +819,6 @@ app.post('/check-email', async (req, res) => {
         res.status(489).send(e)
     } finally {
         if (conn) conn.release()
-    }
-})
-
-// rota de atualização de info
-
-app.post('/update_user',async (req,res)=>{
-    let user = req.session.user
-
-    if (user.tipo === "Morador") {
-        
-    } else {
-        newData = {
-            nome_razao_social : req.body.nome_razao_social,
-            tipo_servico : req.body.tipo_servico,
-            descricao : req.body.descricao,
-            email : req.body.email,
-            dias_disponiveis : req.body.disponibilidade,
-            referencias : req.body.referencias
-        }
     }
 })
 
