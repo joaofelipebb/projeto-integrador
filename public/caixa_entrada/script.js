@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                     direcao = '1';
                 } if (msg.direct === 0 && userType === "Prestador"){
                     direcao = '1';
-                } if (msg.direct === 0 && userType === "Prestador"){
+                } if (msg.direct === 1 && userType === "Prestador"){
                     direcao = '0';
                 }
 

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Atualizar Cadastro - CONDOSERVIÇOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+<header role="banner">
+    <nav aria-label="Navegação principal" role="navigation">
+        <a aria-label="Voltar para a página inicial" class="back-link" href="#" onclick="alert('Link para página inicial'); return false;">
+            ← Voltar
+        </a>
+    </nav>
+</header>
+
+<main class="container" id="main-content">
+    <form id="updateForm">
+        <fieldset>
+            <legend>Atualizar Cadastro - Fornecedor</legend>
+
+            <div class="user-info">
+                <h2 id="user-name">Bem-vindo, Carregando...</h2>
+                <p id="user-email"><strong>Email:</strong> Carregando...</p>
+            </div>
+
+            <div aria-live="polite" class="mensagem" id="mensagem" role="status"></div>
+
+            <div class="info user-info">
+                <p><strong>Nome ou Razão Social:</strong> <span id="info-nome"></span></p>
+                <p><strong>Tipo de Serviço:</strong> <span id="info-servico"></span></p>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="nome_razao_social">Nome ou Razão Social</label>
+                <input class="input-field" id="nome_razao_social" name="nome_razao_social" required="" type="text"/>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="tipo_servico">Tipo de Serviço</label>
+                <select class="input-field" id="tipo_servico" name="tipo_servico" required="">
+                    <option disabled="" selected="" value="">Selecione o tipo de serviço</option>
+                </select>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="descricao">Descrição do Serviço</label>
+                <textarea class="input-field" id="descricao" name="descricao" required="" rows="4"></textarea>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="telefone">Telefone</label>
+                <input class="input-field" id="telefone" name="telefone" required="" type="text"/>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="email">Email</label>
+                <input class="input-field" id="email" name="email" required="" type="email"/>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="disponibilidade">Disponibilidade</label>
+                <textarea class="input-field" id="disponibilidade" name="disponibilidade" required="" rows="2"></textarea>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="referencias">Referências</label>
+                <input class="input-field" id="referencias" name="referencias" type="text"/>
+            </div>
+
+            <div class="input-container">
+                <label class="input-label" for="senha">Senha</label>
+                <input class="input-field" id="senha" name="senha" required="" type="password"/>
+            </div>
+
+            <button class="submit-btn" id="submit" type="submit">Atualizar</button>
+        </fieldset>
+    </form>
+</main>
+
+<div class="acessibility-box" id="acessibilityBox">
+    <div class="acessibility-menu">
+        <button id="zoomInBtn" aria-label="Aumentar zoom da página">+</button>
+        <button id="zoomOutBtn" aria-label="Diminuir zoom da página">-</button>
+        <button class="acessibility-toggle-btn" aria-expanded="false" aria-controls="acessibility-content" aria-label="Abrir ou fechar a descrição da página para acessibilidade">
+            <span aria-hidden="true">💡</span>
+        </button>
+    </div>
+    <div class="acessibility-content" id="acessibility-content">
+        <p>Esta página permite aos fornecedores de serviços atualizarem suas informações de cadastro, incluindo nome, tipo de serviço, descrição, contato, disponibilidade e referências. O formulário é a principal interface para essa atualização.</p>
+    </div>
+</div>
+<script src="../../config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+

@@ -17,7 +17,7 @@
     </header> 
 
 <main class="container" id="main-content">
-    <form id="updateForm">
+    <form id="updateForm" action="/update_forn/send" method="post">
         <fieldset>
             <legend>Atualizar Cadastro - Fornecedor</legend>
 
@@ -42,6 +42,43 @@
                 <label class="input-label" for="tipo_servico">Tipo de Serviço</label>
                 <select class="input-field" id="tipo_servico" name="tipo_servico" required="">
                     <option disabled="" selected="" value="">Selecione o tipo de serviço</option>
+                    <option value="Serviços Elétricos">Serviços Elétricos</option>
+                    <option value="Serviços Hidráulicos">Serviços Hidráulicos</option>
+                    <option value="Reforma em Geral">Reforma em Geral</option>
+                    <option value="Jardinagem">Jardinagem</option>
+                    <option value="Limpeza">Limpeza</option>
+                    <option value="Pequenos Reparos (Marido de Aluguel)">Pequenos Reparos (Marido de Aluguel)</option>
+                    <option value="Cabeleireira">Cabeleireira</option>
+                    <option value="Barbearia">Barbearia</option>
+                    <option value="Manicure e Pedicure">Manicure e Pedicure</option>
+                    <option value="Massagem e Estética">Massagem e Estética</option>
+                    <option value="Aulas Particulares">Aulas Particulares</option>
+                    <option value="Personal Trainer">Personal Trainer</option>
+                    <option value="Passeador de Cães / Pet Sitter">Passeador de Cães / Pet Sitter</option>
+                    <option value="Técnico de Informática">Técnico de Informática</option>
+                    <option value="Conserto de Eletrodomésticos">Conserto de Eletrodomésticos</option>
+                    <option value="Costureira / Ajustes de Roupas">Costureira / Ajustes de Roupas</option>
+                    <option value="Serviços de Pintura">Serviços de Pintura</option>
+                    <option value="Montador de Móveis">Montador de Móveis</option>
+                    <option value="Gesseiro">Gesseiro</option>
+                    <option value="Encanador">Encanador</option>
+                    <option value="Soldador">Soldador</option>
+                    <option value="Fotografia e Filmagem">Fotografia e Filmagem</option>
+                    <option value="Transporte / Frete / Carretos">Transporte / Frete / Carretos</option>
+                    <option value="Serviços de Chaveiro">Serviços de Chaveiro</option>
+                    <option value="Cuidador de Idosos">Cuidador de Idosos</option>
+                    <option value="Babá / Cuidadora Infantil">Babá / Cuidadora Infantil</option>
+                    <option value="Doces e Bolos">Doces e Bolos</option>
+                    <option value="Marmitas / Comida Caseira">Marmitas / Comida Caseira</option>
+                    <option value="Produtos Naturais / Fitoterápicos">Produtos Naturais / Fitoterápicos</option>
+                    <option value="Artesanato / Produtos Artesanais">Artesanato / Produtos Artesanais</option>
+                    <option value="Bijuterias / Acessórios">Bijuterias / Acessórios</option>
+                    <option value="Cosméticos">Cosméticos</option>
+                    <option value="Roupas e Calçados">Roupas e Calçados</option>
+                    <option value="Produtos de Limpeza">Produtos de Limpeza</option>
+                    <option value="Utensílios Domésticos">Utensílios Domésticos</option>
+                    <option value="Plantas e Vasos">Plantas e Vasos</option>
+                    <option value="Brinquedos Educativos">Brinquedos Educativos</option>
                 </select>
             </div>
 
@@ -102,15 +139,16 @@
         const emailInput = document.getElementById("email");
         const disponInput = document.getElementById("disponibilidade");
         const refInput = document.getElementById("referencias");
-
-        nomeInput.value = <%- JSON.stringify(user.nome_razao_social) %>;
-        tipoInput.value = <%- JSON.stringify(user.tipo_servico) %>;
-        descricaoInput.value = <%- JSON.stringify(user.descricao) %>;
-        telInput.value = <%- JSON.stringify(user.telefone) %>;
-        emailInput.value = <%- JSON.stringify(user.email) %>;
-        disponInput.value = <%- JSON.stringify(user.disponibilidade) %>;
-        refInput.value = <%- JSON.stringify(user.referencias) %>;
+        let user = <%- JSON.stringify(user) %>;
         
+        nomeInput.value = user.nome_razao_social;
+        tipoInput.value = user.tipo_servico;
+        console.log(tipoInput.value);
+        descricaoInput.value = user.descricao;
+        telInput.value = user.telefone;
+        emailInput.value = user.email;
+        disponInput.value = user.disponibilidade;
+        refInput.value = user.referencias;
     });
 </script>
 
