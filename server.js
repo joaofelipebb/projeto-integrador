@@ -842,7 +842,6 @@ app.post('/update_forn/send', async (req, res)=>{
 app.post('/update_prod_serv/send', async (req,res) =>{
     let conn = await pool.getConnection()
     let produto = req.body
-    console.log(produto)
     let user = req.session.user
 
     if (user.tipo === "Prestador") {
@@ -861,7 +860,6 @@ app.post('/update_prod_serv/send', async (req,res) =>{
 app.post('/update_prod_serv/send/delete', async (req,res) =>{
     let conn = await pool.getConnection()
     let produto = req.body
-    console.log(produto)
     let user = req.session.user
 
     if (user.tipo === "Prestador") {
@@ -876,7 +874,6 @@ app.post('/update_prod_serv/send/delete', async (req,res) =>{
         if (conn) conn.release()
     }}
 })
-
 
 // Verificação de duplicação
 
