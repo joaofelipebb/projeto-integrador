@@ -8,6 +8,7 @@ import dotenv from 'dotenv'
 import mysql from 'mysql2/promise'
 import 'dotenv/config';
 import e from 'express'
+import crypto from 'crypto'
 
 dotenv.config()
 
@@ -328,6 +329,262 @@ app.get('/logout',(req,res)=>{
     req.session.destroy()
     res.redirect('/')
 })
+
+// ============================================================
+// ROTAS DE RECUPERAÇÃO DE SENHA
+// ============================================================
+
+// Rota GET - Exibir formulário de recuperação de senha
+app.get('/recuperar-senha', (req, res) => {
+    if (req.session.authorized) {
+        return res.redirect('/sistema')
+    }
+    res.render('recuperar_senha', { 
+        error: null, 
+        success: null 
+    })
+})
+
+// Rota POST - Processar solicitação de recuperação
+app.post('/recuperar-senha/solicitar', async (req, res) => {
+    let conn
+    try {
+        conn = await pool.getConnection()
+        
+        const { tipo_usuario, email, data_nascimento, ultimos_4_digitos_telefone } = req.body
+
+        // Validação básica
+        if (!tipo_usuario || !email || !ultimos_4_digitos_telefone) {
+            return res.render('recuperar_senha', {
+                error: 'Todos os campos obrigatórios devem ser preenchidos.',
+                success: null
+            })
+        }
+
+        // Validar formato dos 4 dígitos
+        if (!/^\d{4}$/.test(ultimos_4_digitos_telefone)) {
+            return res.render('recuperar_senha', {
+                error: 'Os últimos 4 dígitos do telefone devem conter apenas números.',
+                success: null
+            })
+        }
+
+        let usuario = null
+        let tipoUsuarioValidado = ''
+
+        // Buscar usuário baseado no tipo
+        if (tipo_usuario === 'morador') {
+            // Morador: precisa validar data de nascimento também
+            if (!data_nascimento) {
+                return res.render('recuperar_senha', {
+                    error: 'Data de nascimento é obrigatória para moradores.',
+                    success: null
+                })
+            }
+
+            const [moradores] = await conn.execute(
+                'SELECT * FROM usuarios WHERE email = ? AND data_nascimento = ?',
+                [email, data_nascimento]
+            )
+
+            if (moradores.length > 0) {
+                usuario = moradores[0]
+                tipoUsuarioValidado = 'Morador'
+            }
+        } else if (tipo_usuario === 'prestador') {
+            // Prestador: não precisa de data de nascimento
+            const [prestadores] = await conn.execute(
+                'SELECT * FROM prestadores WHERE email = ?',
+                [email]
+            )
+
+            if (prestadores.length > 0) {
+                usuario = prestadores[0]
+                tipoUsuarioValidado = 'Prestador'
+            }
+        }
+
+        // Verificar se usuário foi encontrado
+        if (!usuario) {
+            return res.render('recuperar_senha', {
+                error: 'Não foi possível encontrar um usuário com os dados informados.',
+                success: null
+            })
+        }
+
+        // Verificar últimos 4 dígitos do telefone
+        const telefoneUsuario = usuario.telefone || ''
+        const ultimos4Telefone = telefoneUsuario.slice(-4)
+
+        if (ultimos4Telefone !== ultimos_4_digitos_telefone) {
+            return res.render('recuperar_senha', {
+                error: 'Os últimos 4 dígitos do telefone não correspondem ao cadastro.',
+                success: null
+            })
+        }
+
+        // Gerar token único e seguro
+        const token = crypto.randomBytes(32).toString('hex')
+        const expiraEm = new Date(Date.now() + 30 * 60 * 1000) // 30 minutos
+
+        // Verificar se já existe um token não usado para este email
+        await conn.execute(
+            'DELETE FROM tokens_recuperacao WHERE email = ? AND usado = FALSE',
+            [email]
+        )
+
+        // Salvar token no banco
+        await conn.execute(
+            'INSERT INTO tokens_recuperacao (email, token, tipo_usuario, expira_em) VALUES (?, ?, ?, ?)',
+            [email, token, tipoUsuarioValidado, expiraEm]
+        )
+
+        // Redirecionar para página de redefinição com token
+        res.redirect(`/redefinir-senha?token=${token}`)
+
+    } catch (error) {
+        console.error('Erro ao processar recuperação de senha:', error)
+        return res.render('recuperar_senha', {
+            error: 'Erro ao processar solicitação. Tente novamente.',
+            success: null
+        })
+    } finally {
+        if (conn) conn.release()
+    }
+})
+
+// Rota GET - Exibir formulário de nova senha (com token)
+app.get('/redefinir-senha', async (req, res) => {
+    let conn
+    try {
+        const { token } = req.query
+
+        if (!token) {
+            return res.redirect('/recuperar-senha')
+        }
+
+        conn = await pool.getConnection()
+
+        // Validar token
+        const [tokens] = await conn.execute(
+            'SELECT * FROM tokens_recuperacao WHERE token = ? AND usado = FALSE AND expira_em > NOW()',
+            [token]
+        )
+
+        if (tokens.length === 0) {
+            return res.render('recuperar_senha', {
+                error: 'Link inválido ou expirado. Solicite uma nova recuperação de senha.',
+                success: null
+            })
+        }
+
+        res.render('redefinir_senha', {
+            token,
+            error: null,
+            success: null
+        })
+
+    } catch (error) {
+        console.error('Erro ao validar token:', error)
+        return res.redirect('/recuperar-senha')
+    } finally {
+        if (conn) conn.release()
+    }
+})
+
+// Rota POST - Salvar nova senha
+app.post('/redefinir-senha/salvar', async (req, res) => {
+    let conn
+    try {
+        const { token, nova_senha, confirmar_senha } = req.body
+
+        // Validações
+        if (!token || !nova_senha || !confirmar_senha) {
+            return res.render('redefinir_senha', {
+                token,
+                error: 'Todos os campos são obrigatórios.',
+                success: null
+            })
+        }
+
+        if (nova_senha !== confirmar_senha) {
+            return res.render('redefinir_senha', {
+                token,
+                error: 'As senhas não coincidem.',
+                success: null
+            })
+        }
+
+        if (nova_senha.length < 6) {
+            return res.render('redefinir_senha', {
+                token,
+                error: 'A senha deve ter no mínimo 6 caracteres.',
+                success: null
+            })
+        }
+
+        conn = await pool.getConnection()
+
+        // Validar token
+        const [tokens] = await conn.execute(
+            'SELECT * FROM tokens_recuperacao WHERE token = ? AND usado = FALSE AND expira_em > NOW()',
+            [token]
+        )
+
+        if (tokens.length === 0) {
+            return res.render('redefinir_senha', {
+                token,
+                error: 'Link inválido ou expirado.',
+                success: null
+            })
+        }
+
+        const tokenData = tokens[0]
+
+        // Hash da nova senha
+        const salt = await bcrypt.genSalt(10)
+        const hashedPassword = await bcrypt.hash(nova_senha, salt)
+
+        // Atualizar senha no banco correto
+        if (tokenData.tipo_usuario === 'Morador') {
+            await conn.execute(
+                'UPDATE usuarios SET senha = ? WHERE email = ?',
+                [hashedPassword, tokenData.email]
+            )
+        } else {
+            await conn.execute(
+                'UPDATE prestadores SET senha = ? WHERE email = ?',
+                [hashedPassword, tokenData.email]
+            )
+        }
+
+        // Marcar token como usado
+        await conn.execute(
+            'UPDATE tokens_recuperacao SET usado = TRUE WHERE token = ?',
+            [token]
+        )
+
+        // Redirecionar para login com mensagem de sucesso
+        res.render('login', {
+            success: 'Senha redefinida com sucesso! Faça login com sua nova senha.',
+            error: null
+        })
+
+    } catch (error) {
+        console.error('Erro ao redefinir senha:', error)
+        return res.render('redefinir_senha', {
+            token: req.body.token,
+            error: 'Erro ao redefinir senha. Tente novamente.',
+            success: null
+        })
+    } finally {
+        if (conn) conn.release()
+    }
+})
+
+// ============================================================
+// FIM DAS ROTAS DE RECUPERAÇÃO DE SENHA
+// ============================================================
 
 /////////////////////////////////////////////////////////////
 ////////////////////// Fim rotas GET ////////////////////////

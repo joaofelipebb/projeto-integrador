@@ -122,7 +122,8 @@ label {
 select,
 input[type="email"],
 input[type="date"],
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
     width: 100%;
     padding: 12px 8px 8px 8px;
     border: 2px solid #6c757d;
