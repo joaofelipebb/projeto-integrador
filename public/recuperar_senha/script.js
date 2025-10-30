@@ -65,8 +65,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const dataNascimentoGroup = document.getElementById('data_nascimento_group');
     const dataNascimentoInput = document.getElementById('data_nascimento');
 
-    dataNascimentoGroup.classList.add('hidden-accessible');
-    dataNascimentoInput.setAttribute('aria-hidden', 'true');
+    if (dataNascimentoGroup && dataNascimentoInput) {
+        dataNascimentoGroup.classList.add('hidden-accessible');
+        dataNascimentoInput.setAttribute('aria-hidden', 'true');
+    }
 
     // Adiciona listeners de validação
     const inputs = document.querySelectorAll('input, select');
@@ -80,32 +82,43 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Foco no primeiro elemento do formulário
-    document.querySelector('select[name="tipo_usuario"]').focus();
+    const tipoUsuarioSelect = document.querySelector('select[name="tipo_usuario"]');
+    if (tipoUsuarioSelect) {
+        tipoUsuarioSelect.focus();
+    }
 
     // JavaScript para a funcionalidade de acessibilidade
     const acessibilityBox = document.getElementById("acessibilityBox");
-    const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
-    const zoomInBtn = document.getElementById("zoomInBtn");
-    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    if (acessibilityBox) {
+        const toggleButton = acessibilityBox.querySelector(".acessibility-toggle-btn");
+        const zoomInBtn = document.getElementById("zoomInBtn");
+        const zoomOutBtn = document.getElementById("zoomOutBtn");
 
-    let zoomLevel = 1.0;
+        let zoomLevel = 1.0;
 
-    function adjustZoom(factor) {
-        zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
-        document.body.style.fontSize = `${zoomLevel * 100}%`;
+        function adjustZoom(factor) {
+            zoomLevel = Math.max(0.8, Math.min(2.0, zoomLevel + factor));
+            document.body.style.fontSize = `${zoomLevel * 100}%`;
+        }
+
+        if (toggleButton) {
+            toggleButton.addEventListener("click", function() {
+                const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
+                this.setAttribute("aria-expanded", !isExpanded);
+                acessibilityBox.classList.toggle("active");
+            });
+        }
+
+        if (zoomInBtn) {
+            zoomInBtn.addEventListener("click", function() {
+                adjustZoom(0.2);
+            });
+        }
+
+        if (zoomOutBtn) {
+            zoomOutBtn.addEventListener("click", function() {
+                adjustZoom(-0.2);
+            });
+        }
     }
-
-    toggleButton.addEventListener("click", function() {
-        const isExpanded = this.getAttribute("aria-expanded") === "true" || false;
-        this.setAttribute("aria-expanded", !isExpanded);
-        acessibilityBox.classList.toggle("active");
-    });
-
-    zoomInBtn.addEventListener("click", function() {
-        adjustZoom(0.2);
-    });
-
-    zoomOutBtn.addEventListener("click", function() {
-        adjustZoom(-0.2);
-    });
 });

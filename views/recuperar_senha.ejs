@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recuperar Senha - Sistema de Condomínio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/recuperar_senha_style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -13,20 +13,33 @@
 
     <header role="banner">
         <nav aria-label="Navegação principal" role="navigation">
-            <a class="back-link" href="#" onclick="alert('Link para a página inicial'); return false;">
-                ← Voltar
+            <a class="back-link" href="/login">
+                ← Voltar para Login
             </a>
         </nav>
     </header>
 
     <main id="main-content" class="container" role="main">
-        <form method="post" action="" novalidate aria-label="Formulário de recuperação de senha">
+        <form method="post" action="/recuperar-senha/solicitar" novalidate aria-label="Formulário de recuperação de senha">
             <fieldset>
                 <legend>Recuperar Senha</legend>
                 <p class="page-description">
                     Preencha os dados abaixo para recuperar o acesso à sua conta.
                     Todos os campos marcados com * são obrigatórios.
                 </p>
+
+                <!-- Mensagens de erro/sucesso -->
+                <% if (error) { %>
+                    <div class="message error" role="alert">
+                        <%= error %>
+                    </div>
+                <% } %>
+
+                <% if (success) { %>
+                    <div class="message success" role="alert">
+                        <%= success %>
+                    </div>
+                <% } %>
 
                 <div class="form-group">
                     <label for="tipo_usuario" class="required">Tipo de usuário</label>
@@ -126,7 +139,6 @@
         </div>
     </div>
 
-<script src="../../config.js"></script>
-<script src="script.js"></script>
+<script src="/recuperar_senha_script.js"></script>
 </body>
 </html>
