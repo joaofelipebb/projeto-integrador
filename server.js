@@ -131,6 +131,19 @@ app.get('/update_mora', async (req,res)=>{
     else {res.render('home',{authorized:false})}
 })
 
+app.get('/update_prod_serv', async (req,res)=>{
+    if (req.session.authorized){
+        let produto = await buscar_produto(req,res,req.query.id_servicos)
+        if (produto != null){
+            return res.render('edit_prod',{authorized:true, user : req.session.user, produto})
+        } else {
+            return error_page(res, '/sistema', 'Não autorizado!')
+        }}
+    else {
+        return res.redirect('/')
+    }
+})
+
 app.get('/avaliar', async (req,res)=>{
     let user = req.session.user
     if (req.session.authorized && user.tipo === "Morador"){
@@ -534,22 +547,43 @@ async function buscar_chats (req, res){
     }
 }
 
+async function buscar_produto(req,res,id_servicos) {
+    
+    const conn = await pool.getConnection()
+    const user = req.session.user
+    try{
+        let [prod_serv] = await conn.execute('select * from produto_servico where id_servicos=?',[id_servicos])
+        prod_serv = prod_serv[0]
+        if (prod_serv.prestador_id === user.id_prestadores && req.session.authorized ===true){
+            return prod_serv
+        } else {
+            prod_serv = null
+            return null
+        }
+    } catch(e) {
+        return console.log(e)
+    } finally {
+        if (conn) conn.release()
+    }
+
+}
+
 // Cria os elementos de lista no ejs:
     
 async function listarProdutos(req,res) {
     let conn;
     try {
-        conn = await pool.getConnection();
+        conn = await pool.getConnection()
         let produtos = []
         let user = req.session.user
 
         if (user.tipo === 'Morador'){
-            [produtos] = await conn.execute('SELECT * FROM produto_servico LIMIT 20;');
+            [produtos] = await conn.execute('SELECT * FROM produto_servico LIMIT 20;')
         } else {
             [produtos] = await conn.execute('SELECT * FROM produto_servico WHERE prestador_id = ? LIMIT 20;', [user.id_prestadores])
         }
         
-        let lista = '';
+        let lista = ''
 
         
         if (produtos && produtos.length > 0) {
@@ -572,9 +606,9 @@ async function listarProdutos(req,res) {
                     const prest = prestadores[0];
                     
                     let buttonText = `Entrar em contato com ${prest.nome_razao_social}, prestador de ${prest.tipo_servico}`;
-                    let novoitem = `<div class="produto-card">
+                    let novoitem = `<div class="produto-card" data-id_servicos="${item.id_servicos}">
                         <div>
-                            <h4>${prest.tipo_servico}</h4>
+                            <h4>${item.nome_produto_servico}</h4>
                             <p><strong>Prestador:</strong> ${prest.nome_razao_social}</p>
                             <p><strong>Contato:</strong> ${prest.telefone} | ${prest.email}</p>
                             <p><strong>Categoria:</strong> ${prest.tipo_servico}</p>
@@ -804,6 +838,45 @@ app.post('/update_forn/send', async (req, res)=>{
         if (conn) conn.release()
     }}
 })
+
+app.post('/update_prod_serv/send', async (req,res) =>{
+    let conn = await pool.getConnection()
+    let produto = req.body
+    console.log(produto)
+    let user = req.session.user
+
+    if (user.tipo === "Prestador") {
+        try {          
+            conn.execute('UPDATE produto_servico SET nome_produto_servico = ?, valor = ? WHERE id_servicos = ? and prestador_id = ?',[produto.nome_produto_servico, produto.valor, produto.id_servicos, user.id_prestadores])
+
+            res.redirect('/vitrine')
+    } catch(e) {
+        console.log(e)
+        res.status(405).send(e)
+    }finally{
+        if (conn) conn.release()
+    }}
+})
+
+app.post('/update_prod_serv/send/delete', async (req,res) =>{
+    let conn = await pool.getConnection()
+    let produto = req.body
+    console.log(produto)
+    let user = req.session.user
+
+    if (user.tipo === "Prestador") {
+        try {          
+            conn.execute('delete from produto_servico WHERE id_servicos = ? and prestador_id = ?',[produto.id_servicos, user.id_prestadores])
+
+            res.redirect('/vitrine')
+    } catch(e) {
+        console.log(e)
+        res.status(405).send(e)
+    }finally{
+        if (conn) conn.release()
+    }}
+})
+
 
 // Verificação de duplicação
 

@@ -2,56 +2,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('updateForm');
     const mensagemDiv = document.getElementById('mensagem');
-    const selectServico = document.getElementById('tipo_servico');
-
-    // Opções de serviço
-    const opcoesServico = [
-        "Serviços Elétricos",
-        "Serviços Hidráulicos",
-        "Reforma em Geral",
-        "Jardinagem",
-        "Limpeza",
-        "Pequenos Reparos (Marido de Aluguel)",
-        "Cabeleireira",
-        "Barbearia",
-        "Manicure e Pedicure",
-        "Massagem e Estética",
-        "Aulas Particulares (reforço escolar, idiomas)",
-        "Personal Trainer",
-        "Passeador de Cães / Pet Sitter",
-        "Técnico de Informática",
-        "Conserto de Eletrodomésticos",
-        "Costureira / Ajustes de Roupas",
-        "Serviços de Pintura",
-        "Montador de Móveis",
-        "Gesseiro",
-        "Encanador",
-        "Soldador",
-        "Fotografia e Filmagem",
-        "Transporte / Frete / Carretos",
-        "Serviços de Chaveiro",
-        "Cuidador de Idosos",
-        "Babá / Cuidadora Infantil",
-        "Doces e Bolos",
-        "Marmitas / Comida Caseira",
-        "Produtos Naturais / Fitoterápicos",
-        "Artesanato / Produtos Artesanais",
-        "Bijuterias / Acessórios",
-        "Cosméticos",
-        "Roupas e Calçados",
-        "Produtos de Limpeza",
-        "Utensílios Domésticos",
-        "Plantas e Vasos",
-        "Brinquedos Educativos"
-    ];
-
-    // Popula o select com as opções
-    opcoesServico.forEach(opcao => {
-        const option = document.createElement('option');
-        option.value = opcao;
-        option.textContent = opcao;
-        selectServico.appendChild(option);
-    });
 
     // Função para exibir mensagem de status
     const showMessage = (message, isError = false) => {

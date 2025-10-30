@@ -182,7 +182,7 @@ legend {
     margin-top: 30px;
 }
 
-.submit-btn {
+.enviar-update {
     width: 100%;
     padding: 16px;
     background-color: #004085;
@@ -195,18 +195,18 @@ legend {
     transition: all 0.3s ease;
 }
 
-.submit-btn:hover {
+.enviar-update:hover {
     background-color: #002752;
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.submit-btn:focus {
+.enviar-update:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(0, 64, 133, 0.3);
 }
 
-.submit-btn:active {
+.enviar-update:active {
     transform: translateY(0);
 }
 
@@ -401,7 +401,7 @@ legend {
 
 .input-field:focus,
 .textarea-field:focus,
-.submit-btn:focus,
+.enviar-update:focus,
 .delete-btn:focus,
 .back-link:focus {
     position: relative;

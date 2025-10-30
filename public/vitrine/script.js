@@ -42,9 +42,25 @@ function inicializarPesquisa() {
     const produtosLista = document.getElementById("produtos-lista");
     
     if (searchInput && produtosLista) {
+        
+        const produtoCards = produtosLista.querySelectorAll(".produto-card");
+        const userType = document.querySelector('meta[name="user-type"]').content;
+
+        if (userType === 'Prestador'){
+            produtoCards.forEach(card => {
+                    console.log(card)
+                    let editBtn = document.createElement('a');
+                    let iconEdit = document.createElement('i');
+                    editBtn.setAttribute('href',`/update_prod_serv?id_servicos=${card.dataset.id_servicos}`);
+                    editBtn.setAttribute('class','editBtn');
+                    iconEdit.setAttribute('class',"bi bi-pencil-square");
+                    editBtn.appendChild(iconEdit)
+                    card.prepend(editBtn);
+                })
+            };
+
         searchInput.addEventListener("input", function(e) {
             const searchTerm = e.target.value.toLowerCase().trim();
-            const produtoCards = produtosLista.querySelectorAll(".produto-card");
             
             produtoCards.forEach(card => {
                 const cardText = card.textContent.toLowerCase();

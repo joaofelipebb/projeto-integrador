@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Produto ou Serviço - Sistema Acessível</title>
-    <link rel="stylesheet" href="/editar_prod_serv/style.css">
+    <link rel="stylesheet" href="/edit_prod/style.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
@@ -13,12 +13,12 @@
     
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="/" class="back-link" aria-label="Voltar para a página inicial do sistema">← Voltar</a>
+            <a href="/vitrine" class="back-link" aria-label="Voltar para a página inicial do sistema">← Voltar</a>
         </nav>
     </header> 
 
     <main id="main-content" class="container">
-        <form method="POST" action="/update_prod_serv/<%= produto.id %>" novalidate>
+        <form method="POST" action="/update_prod_serv/send" novalidate>
             <fieldset>
                 <legend>Editar Produto ou Serviço</legend>
 
@@ -31,15 +31,16 @@
 
                 <div class="form-section">
                     <div class="input-container">
-                        <label for="produto_servico" class="input-label required">Nome do Produto ou Serviço</label>
+                        <label for="nome_produto_servico" class="input-label required">Nome do Produto ou Serviço</label>
+                        <input type="hidden" name="id_servicos" id="id_servicos" value= <%= produto.id_servicos %>>
                         <input type="text" 
-                               name="produto_servico" 
-                               id="produto_servico"
+                               name="nome_produto_servico" 
+                               id="nome_produto_servico"
                                class="input-field" 
                                required 
                                aria-describedby="produto-help"
                                maxlength="100"
-                               value="<%= produto.nome %>">
+                               value="<%= produto.nome_produto_servico %>">
                         <div id="produto-help" class="field-help">
                             Campo obrigatório. Digite o nome do produto ou serviço (máximo 100 caracteres).
                         </div>
@@ -85,15 +86,15 @@
                 <div class="button-group">
                     <button type="submit" 
                             name="atualizar" 
-                            class="submit-btn"
-                            aria-describedby="submit-help">
+                            class="enviar-update"
+                            aria-describedby="submit-help" value="update" formaction="/update_prod_serv/send">
                         Atualizar Produto/Serviço
                     </button>
                     
-                    <button type="button" 
+                    <button type="submit" 
                             id="deleteBtn"
                             class="delete-btn"
-                            aria-describedby="delete-help">
+                            aria-describedby="delete-help" value="delete" formaction="/update_prod_serv/send/delete">
                         Excluir Produto/Serviço
                     </button>
                 </div>
@@ -134,6 +135,6 @@
     </div>
 
 <script src="/config.js"></script>
-<script src="/editar_prod_serv/script.js"></script>
+<script src="/edit_prod/script.js"></script>
 </body>
 </html>
