@@ -367,10 +367,7 @@ app.get('/suporte', (req, res) => {
 
 // Rota GET - Exibir formulário de recuperação de senha
 app.get('/recuperar-senha', (req, res) => {
-    if (req.session.authorized) {
-        return res.redirect('/sistema')
-    }
-    res.render('recuperar_senha', { 
+        res.render('recuperar_senha', { 
         error: null, 
         success: null 
     })
