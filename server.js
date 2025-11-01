@@ -45,8 +45,10 @@ const dbConfig = {
     queueLimit: 0,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
-    connectTimeout: 30000
-
+    connectTimeout: 30000,
+    ssl: {
+       rejectUnauthorized: true
+    }
 }
 const pool = mysql.createPool(dbConfig)
 
