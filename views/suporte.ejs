@@ -5,32 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suporte e Ajuda - Condoserviços</title>
     <link rel="stylesheet" href="/suporte/style.css">
+    <style>
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .user-info {
+            background-color: #e6f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #004085;
+        }
+        .user-info p {
+            margin: 5px 0;
+            color: #004085;
+        }
+    </style>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
     <header role="banner">
         <nav role="navigation" aria-label="Navegação principal">
-            <a href="javascript:history.back()" class="back-link" aria-label="Voltar para a página anterior">← Voltar</a>
+            <a href="/" class="back-link" aria-label="Voltar para o sistema">← Voltar ao Sistema</a>
         </nav>
     </header> 
 
     <main id="main-content" class="container" role="main">
         <h1>Suporte e Ajuda</h1>
         
-        <div class="tabs" role="tablist">
-            <button class="tab-btn active" id="morador-tab" role="tab" aria-selected="true" aria-controls="morador-content" tabindex="0">
-                Para Morador
-            </button>
-            <button class="tab-btn" id="prestador-tab" role="tab" aria-selected="false" aria-controls="prestador-content" tabindex="-1">
-                Para Prestador de Serviço
-            </button>
+        <!-- Informações do usuário logado -->
+        <div class="user-info">
+            <p><strong>Usuário:</strong> <%= user.tipo === "Morador" ? user.nome_completo : user.nome_razao_social %></p>
+            <p><strong>Tipo:</strong> <%= user.tipo %></p>
+            <p><strong>Email:</strong> <%= user.email %></p>
         </div>
-        
-        <div class="tab-content active" id="morador-content" role="tabpanel" aria-labelledby="morador-tab">
-            <div class="faq-section">
-                <h2>Perguntas Frequentes (FAQ)</h2>
-                
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Perguntas Frequentes (FAQ)</h2>
+            
+            <% if (user.tipo === "Morador") { %>
+                <!-- FAQ para Morador -->
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" aria-controls="faq1">
                         Como faço para encontrar um prestador de serviço?
@@ -48,75 +77,66 @@
                         <p>No painel principal (Dashboard), clique em "Alterar Cadastro". Você será redirecionado para uma página onde poderá editar suas informações.</p>
                     </div>
                 </div>
-            </div>
-            
-            <div class="form-section">
-                <h2>Ainda precisa de ajuda?</h2>
-                <p>Preencha o formulário abaixo e entraremos em contato.</p>
-                <form id="contact-form-morador">
-                    <div class="form-group">
-                        <label for="nome_morador" class="required">Seu Nome</label>
-                        <input type="text" id="nome_morador" name="nome_morador" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email_morador" class="required">Seu Email</label>
-                        <input type="email" id="email_morador" name="email_morador" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="mensagem_morador" class="required">Sua Mensagem</label>
-                        <textarea id="mensagem_morador" name="mensagem_morador" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">
-                        Enviar Mensagem
-                    </button>
-                </form>
-            </div>
-        </div>
-        
-        <div class="tab-content" id="prestador-content" role="tabpanel" aria-labelledby="prestador-tab">
-            <div class="faq-section">
-                <h2>Perguntas Frequentes (FAQ)</h2>
-                
+
                 <div class="faq-item">
                     <button class="faq-question" aria-expanded="false" aria-controls="faq3">
-                        Como faço para cadastrar meu serviço na plataforma?
+                        Como faço para avaliar um prestador?
                     </button>
                     <div id="faq3" class="faq-answer">
-                        <p>Após se cadastrar como prestador, vá ao painel principal (Dashboard) e clique em "Inserir Produto ou Serviço". Preencha as informações necessárias para que seu serviço seja visível na vitrine.</p>
+                        <p>No painel principal, clique em "Avaliar Prestador". Selecione o prestador, informe as datas de início e fim do serviço, dê uma nota e deixe seu comentário.</p>
+                    </div>
+                </div>
+            <% } else { %>
+                <!-- FAQ para Prestador -->
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+                        Como faço para cadastrar meu serviço na plataforma?
+                    </button>
+                    <div id="faq1" class="faq-answer">
+                        <p>Após fazer login como prestador, vá ao painel principal (Dashboard) e clique em "Inserir Produto ou Serviço". Preencha as informações necessárias para que seu serviço seja visível na vitrine.</p>
                     </div>
                 </div>
 
                 <div class="faq-item">
-                    <button class="faq-question" aria-expanded="false" aria-controls="faq4">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq2">
                         Como recebo os pagamentos dos meus serviços?
                     </button>
-                    <div id="faq4" class="faq-answer">
+                    <div id="faq2" class="faq-answer">
                         <p>A plataforma atualmente não processa pagamentos. O cliente negocia e efetua o pagamento diretamente com o prestador, de acordo com o combinado entre as partes.</p>
                     </div>
                 </div>
-            </div>
-            
-            <div class="form-section">
-                <h2>Ainda precisa de ajuda?</h2>
-                <p>Preencha o formulário abaixo e entraremos em contato.</p>
-                <form id="contact-form-prestador">
-                    <div class="form-group">
-                        <label for="nome_prestador" class="required">Seu Nome/Razão Social</label>
-                        <input type="text" id="nome_prestador" name="nome_prestador" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email_prestador" class="required">Seu Email</label>
-                        <input type="email" id="email_prestador" name="email_prestador" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="mensagem_prestador" class="required">Sua Mensagem</label>
-                        <textarea id="mensagem_prestador" name="mensagem_prestador" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">
-                        Enviar Mensagem
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq3">
+                        Como edito ou removo meus produtos/serviços?
                     </button>
-                </form>
-            </div>
+                    <div id="faq3" class="faq-answer">
+                        <p>Na página "Vitrine", você verá seus produtos listados. Clique no produto que deseja editar e faça as alterações necessárias.</p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        
+        <!-- Formulário de contato -->
+        <div class="form-section">
+            <h2>Ainda precisa de ajuda?</h2>
+            <p>Preencha o formulário abaixo e entraremos em contato pelo email cadastrado.</p>
+            
+            <% if (typeof mensagem !== 'undefined' && mensagem) { %>
+                <div class="alert alert-<%= tipo_mensagem %>">
+                    <%= mensagem %>
+                </div>
+            <% } %>
+            
+            <form id="contact-form" method="POST" action="/suporte/enviar">
+                <div class="form-group">
+                    <label for="mensagem" class="required">Sua Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" rows="8" required placeholder="Descreva detalhadamente sua dúvida ou problema..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Enviar Mensagem
+                </button>
+            </form>
         </div>
     </main>
 
@@ -129,11 +149,11 @@
             </button>
         </div>
         <div class="acessibility-content" id="acessibility-content">
-            <p>Esta página é a central de ajuda e suporte. Ela é dividida em seções para Moradores e Prestadores de Serviço, contendo perguntas frequentes e um formulário de contato para cada tipo de usuário.</p>
+            <p>Esta página é a central de ajuda e suporte. Ela contém perguntas frequentes específicas para <%= user.tipo === "Morador" ? "moradores" : "prestadores de serviço" %> e um formulário de contato.</p>
         </div>
     </div>
 
-<script src="/config.js"></script>
-<script src="/suporte/script.js"></script>
+    <script src="/config.js"></script>
+    <script src="/suporte/script.js"></script>
 </body>
 </html>
