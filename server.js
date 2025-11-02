@@ -9,6 +9,8 @@ import mysql from 'mysql2/promise'
 import 'dotenv/config';
 import e from 'express'
 import crypto from 'crypto'
+import nodemailer from 'nodemailer'
+
 
 dotenv.config()
 
@@ -17,6 +19,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express()
+
+//configuracao email
+const transporter = nodemailer.createTransport({
+  service: 'gmail', 
+  auth: {
+    user: "condoservicos@gmail.com", 
+    pass: "awgzccglbgganscd"  
+  },
+  tls: {
+    rejectUnauthorized: true  
+  }  
+});
+
 
 // configuração do mysql 
 const dbConfig = {
@@ -30,11 +45,11 @@ const dbConfig = {
     queueLimit: 0,
     enableKeepAlive: true,
     keepAliveInitialDelay: 0,
+    connectTimeout: 30000,
     ssl: {
-        rejectUnauthorized: false  // Para desenvolvimento - aceita certificados auto-assinados
+       rejectUnauthorized: true
     }
 }
-
 const pool = mysql.createPool(dbConfig)
 
 // configuração do ejs:
@@ -322,14 +337,6 @@ app.get('/caixa_entrada/prestador', async (req,res)=>{
     }
 })
 
-app.get('/suporte',(req,res)=>{
-    if(req.session.authorized){
-        res.render('suporte')
-    } else {
-        res.redirect('/')
-    }
-})
-
 app.get('/vitrine',async (req,res)=>{
     if(req.session.authorized){
         res.render('vitrine', { lista_produtos: await listarProdutos(req, res) , user:req.session.user})
@@ -343,6 +350,19 @@ app.get('/logout',(req,res)=>{
     res.redirect('/')
 })
 
+app.get('/suporte', (req, res) => {
+    // Verifica se o usuário está logado
+    if (!req.session.authorized) {
+        return res.redirect('/login');
+    }
+    const user = req.session.user;
+
+    res.render('suporte', { 
+        user,
+        mensagem: undefined,
+        tipo_mensagem: undefined 
+    });
+});
 // ============================================================
 // ROTAS DE RECUPERAÇÃO DE SENHA
 // ============================================================
@@ -1197,6 +1217,97 @@ app.post('/users/login', async (req, res) => {
         connection.release()
     }
 })
+
+// POST - Envio de e-mail suporte
+app.post('/suporte/enviar', async (req, res) => {
+  try {
+    // Verifica se o usuário está logado
+    if (!req.session.authorized) {
+      return res.status(401).json({
+        status: 'error',
+        message: 'Você precisa estar logado para enviar uma mensagem.'
+      });
+    }
+
+    const user = req.session.user;
+    const { mensagem } = req.body;
+
+    // Validação básica
+    if (!mensagem || mensagem.trim() === '') {
+      console.log('❌ Mensagem vazia');
+      return res.status(400).json({
+        status: 'error',
+        message: 'Por favor, escreva uma mensagem.'
+      });
+    }
+
+    // Define tipo de usuário e pega informações da sessão
+    const tipo_usuario = user.tipo; // "Morador" ou "Prestador"
+    const nome = user.tipo === "Morador" 
+      ? user.nome_completo 
+      : user.nome_razao_social;
+    const email = user.email;
+
+    // Assunto do e-mail
+    const assunto = tipo_usuario === 'Morador'
+      ? '📩 Suporte - Morador'
+      : '📩 Suporte - Prestador de Serviço';
+
+    // Log para debug
+    console.log('📤 Tentando enviar email...');
+    console.log('De:', nome, '-', email);
+    console.log('Tipo:', tipo_usuario);
+
+    // Corpo do e-mail
+    const mailOptions = {
+      from: '"Condoserviços - Suporte" <condoservicos@gmail.com>',
+      to: "condoservicos@gmail.com", // ✅ Email hardcoded aqui
+      replyTo: email,
+      subject: `${assunto} - ${nome}`,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">
+            Nova Mensagem de Suporte
+          </h2>
+          
+          <div style="background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0;">
+            <p><strong>Tipo de Usuário:</strong> ${tipo_usuario}</p>
+            <p><strong>Nome:</strong> ${nome}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>ID:</strong> ${user.tipo === "Morador" ? user.id_usuarios : user.id_prestadores}</p>
+          </div>
+          
+          <div style="background-color: #fff; padding: 20px; border-left: 4px solid #007bff; margin: 20px 0;">
+            <h3 style="color: #333; margin-top: 0;">Mensagem:</h3>
+            <p style="color: #666; line-height: 1.6; white-space: pre-wrap;">${mensagem}</p>
+          </div>
+          
+          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; color: #999; font-size: 12px;">
+            <p>Este email foi enviado através do formulário de suporte do Condoserviços.</p>
+            <p>Data: ${new Date().toLocaleString('pt-BR')}</p>
+          </div>
+        </div>
+      `
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+    console.log('✅ Email enviado! Message ID:', info.messageId);
+
+    return res.status(200).json({
+      status: 'success',
+      message: 'Sua mensagem foi enviada com sucesso! Entraremos em contato em breve.'
+    })
+
+  } catch (error) {
+    console.error('❌ Erro ao enviar email:', error.message);
+    console.error('Stack completo:', error.stack);
+
+    return res.status(500).json({
+      status: 'error',
+      message: 'Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente mais tarde.'
+    });
+  }
+});
 
 app.listen(port, ()=>{
     console.log(`App rodando em http://localhost:${port}`)
