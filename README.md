@@ -39,21 +39,21 @@
 ---
 
 <details>
-<summary>🟡 <strong>Sobre o desafio encontrado</strong></summary>
+<summary>⚠️ <strong>Sobre o desafio encontrado</strong></summary>
 <br/>
 
-🔍 Conseguirmos solucionar as dificuldades de disponibilidade e gerencia das informações de prestadores de serviço de forma centralizada, acessível e segura em condomínios com um sistema web de cadastro e acesso de serviços e produtos para moradores.
+🔍 Conseguimos solucionar as dificuldades de disponibilidade e ter um gerenciamento das informações de prestadores de serviço de forma centralizada, acessível e segura em condomínios com um sistema web de cadastro e acesso de serviços e produtos para moradores.
 
-Porém foi notado uma de perda de dados e indisponibilidade devido a falhas na infraestrutura física, e nem sempre há suporte barato e rápido para atender a gestão deste ambiente local, então o desafio proposto foi modernizar o sistema existente para possuir funcionamento em nuvem.
+Porém foi notado uma perda de dados e indisponibilidade no sistema devido a falhas na infraestrutura física, e nem sempre há suporte barato e rápido para atender a gestão de um ambiente local, então o desafio proposto foi modernizar o sistema existente para que tenha funcionamento em nuvem.
 
-Nesse contexto, propomos o desenvolvimento de uma plataforma web em nuvem, acessível por múltiplos dispositivos e com integração de banco de dados, permitindo um gerenciamento seguro e colaborativo de prestadores, produtos e serviços.
+Nesse contexto, propusemos o desenvolvimento de uma plataforma web em nuvem, acessível por múltiplos dispositivos e com integração de banco de dados, permitindo um gerenciamento seguro e colaborativo para moradores clientes, prestadores, produtos e serviços.
 
 </details>
 
 ---
 
 <details>
-<summary>🟡 <strong>Solução implementada</strong></summary>
+<summary>🎯 <strong>Solução implementada</strong></summary>
 <br/>
 
 ✅ Desenvolver um software com framework web em nuvem que utilize banco de dados, inclua script web (Javascript), nuvem (Microsoft Azure), uso de API, acessibilidade, controle de versão e testes. 
@@ -70,7 +70,7 @@ Permitindo o acesso independente do lugar, pelos moradores quanto as funcionalid
 ---
 
 <details>
-<summary>🟡 <strong>Estrutura do projeto</strong></summary>
+<summary>⚙️ <strong>Estrutura do projeto</strong></summary>
 <br/>
 
 O sistema foi estruturado no modelo **cliente-servidor em nuvem**, com interface web conectada a uma API REST e banco de dados hospedado na **plataforma Azure**.
@@ -96,17 +96,9 @@ Navegue para o diretório do projeto clonado usando o comando:
 
 </br>
 
-✅ **Rodando:**  
- .
+📄 O sistema está disponível no navegador em:
 
-</br>
-
-📄 <b>Baixe o arquivo aqui:</b>  
-.
-
-📄 Após a execução, o sistema estará disponível no navegador em:
-
-👉
+👉 https://condoservicos-b4dabdgwd3gscbe9.canadacentral-01.azurewebsites.net/
 
 </details>
 
