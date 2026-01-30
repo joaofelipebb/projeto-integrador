@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="https://user-images.githubusercontent.com/50468352/141820811-412e9364-7f5c-4889-826a-fcba23b92e23.png" width="350" alt="Logo do Projeto" />
 </p>
@@ -10,14 +9,22 @@
 
 ---
 
+## 📌 Observação sobre a Duplicação
+Este repositório é uma cópia técnica (mirror) do projeto original desenvolvido em grupo para fins de composição de portfólio pessoal.
+
+* **Integridade dos Dados**: Todos os arquivos de código, branches de desenvolvimento (`main`, `dev`, `feature/novo-frontend`, etc.) e o histórico completo de commits foram integralmente preservados.
+* **Limitações de Plataforma**: Metadados exclusivos da plataforma GitHub, como o histórico de discussões em Pull Requests e revisões do repositório de origem, não foram transferidos devido às políticas de segurança e integridade de dados da plataforma (referências de sistema `refs/pull/`).
+
+---
+
 ## 👥 Integrantes do grupo
 
-| Nome                              | RA         |
+| Nome                               | RA         |
 |-----------------------------------|------------|
 | Alexandre dos Reis                | 23215840   |
 | André Perantoni Guigen            | 23207477   |
 | Eliton Mauro Nachbar              | 23207355   |
-| Feliphe Gomes Tebalde             | 23209995   |
+| Feliphe Gomes Tebalde              | 23209995   |
 | Flavio Jorge de Medeiros          | 23205233   |
 | Gustavo Nunes Melo                | 23227579   |
 | João Felipe B. Brandão            | 23201444   |
@@ -50,7 +57,6 @@
 Permitindo o acesso independente do lugar, pelos moradores quanto as funcionalidades de cadastro e consulta de prestadores; controle de documentação e da base de dados e de seus respectivos históricos e acesso por múltiplos dispositivos.
 
 <p align="center">
-<! --  <img src="projeto_integrador_1/vitrine.jpg" width="600" alt="Imagem da Vitrine Web">
 </p>
 
 </details>
@@ -69,21 +75,16 @@ Em desenvolvimento.
 <summary>🛠️ <strong>Como rodar o projeto localmente</strong></summary>
 <br/>
 
-✅ **Clonar o projeto para a máquina local:**  
-<code>git clone https://github.com/tomnachbar/projeto_integrador2.git</code>
+✅ **Clonar o projeto para a máquina local:** <code>git clone https://github.com/joaofelipebb/projeto-integrador.git</code>
 
 </br>
 
-✅ **Acesse o diretório do projeto:**  
-Navegue para o diretório do projeto clonado usando o comando:  
-<code>cd projeto_integrador2</code>
+✅ **Acesse o diretório do projeto:** Navegue para o diretório do projeto clonado usando o comando:  
+<code>cd projeto-integrador</code>
 
 </br>
 
-✅ **Rodando:**  
-
-
-</br>
+✅ **Rodando:** </br>
 
 📄 <b>Baixe o arquivo aqui:</b>  
  Em breve
